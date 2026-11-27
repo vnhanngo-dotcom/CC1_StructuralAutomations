@@ -1,0 +1,23 @@
+# Đầu ra build .NET
+bin/
+obj/
+publish/
+TestResults/
+*.nupkg
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# File tạm của Excel và Word
+~$*
+
+# Hệ điều hành
+Thumbs.db
+Desktop.ini
+
+# Cài đặt riêng của máy, không đưa lên kho
+.claude/settings.local.json
+.env
