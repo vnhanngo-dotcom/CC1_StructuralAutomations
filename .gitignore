@@ -21,3 +21,12 @@ Desktop.ini
 # Cài đặt riêng của máy, không đưa lên kho
 .claude/settings.local.json
 .env
+
+# Môi trường Python của skill, tạo lại từ requirements.txt
+.claude/skills/*/.venv/
+__pycache__/
+
+# Tiêu chuẩn (có bản quyền, dung lượng lớn): giữ trên máy, không đưa lên kho
+docs/tieu-chuan/**/*.pdf
+docs/tieu-chuan/**/*.md
+!docs/tieu-chuan/README.md
