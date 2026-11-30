@@ -22,7 +22,7 @@ Nguyên tắc chung: **làm đúng chữ TCVN 5574:2018**, kể cả khi khác D
 | Mã biến | Ý nghĩa | Nguồn |
 |---|---|---|
 | `Q` | Lực cắt lớn nhất trong vùng (Start, Mid, End), lấy trị tuyệt đối | Nội lực (bước nhập nội lực) |
-| `b`, `h0` | Bề rộng, chiều cao làm việc | Phần 1. Lấy `h0` theo phía thép chịu kéo của mặt cắt đó |
+| `b`, `h0` | Bề rộng, chiều cao làm việc | **Quan điểm DCE (anh Huy chốt 30/11/2026):** `h0 = h − c_trên − d_đai/2`, không phụ thuộc thép dọc. Phần tính uốn vẫn lấy a tới trọng tâm thép chịu kéo |
 | `nw` | Số nhánh đai | Người nhập (mặc định theo bề rộng dầm, như bảng đai của DCE) |
 | `dw` | Đường kính đai | Người nhập |
 | `sw` | Bước đai | Người nhập |

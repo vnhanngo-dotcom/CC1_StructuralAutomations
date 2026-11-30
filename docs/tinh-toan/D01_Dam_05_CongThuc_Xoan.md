@@ -29,7 +29,7 @@
 | `T2` | Biên chịu kéo là **cạnh bên**: `Z1 = h`, `Z2 = b`, `As1 = As_ben` | `Tsw1 + Ts1` | (111) | 77 |
 | `Mu` | Khả năng chịu uốn của tiết diện theo dấu M_T | Phần 1 (34)/(39) | 8.1.2.3.2 | 57 |
 | `Tm` | Xoắn + uốn | `T1·√(1 − (M_T/Mu)²)` | (114) | 78 |
-| `Q0` | Khả năng chịu cắt tiết diện nghiêng | Vế phải (93) như phần 2 (có điều khoản gần gối và hệ số 0,75) | (93), 8.1.4.4.2 | 72, 79 |
+| `Q0` | Khả năng chịu cắt tiết diện nghiêng | Vế phải (93) như phần 2 (có điều khoản gần gối và hệ số 0,75), **tính tại tiết diện có T lớn nhất**: a0 lấy ở dòng T của LocNoiLuc (cột 41/47/53, như DCE), không dùng [Q] của phần cắt. Bản 11 trở về trước dùng nhầm [Q]; sửa ở bản 12 (30/11/2026) | (93), 8.1.4.4.2 | 72, 79 |
 | `TQ` | Xoắn + cắt (tiết diện không gian) | `T2·(1 − Q_T/Q0)` | (115), 8.1.4.4.2 | 79 |
 | `TQ_bt` | Xoắn + cắt (bê tông giữa các tiết diện không gian) | `T_bt·(1 − Q_T/(0,3·Rb·b·h0))` | (115), 8.1.4.4.1 | 79 |
 | `KT_xoan` | Kiểm tra | `T ≤ T_bt`, `T ≤ Tm`, `T ≤ TQ`, `T ≤ TQ_bt` | | |

@@ -11,7 +11,7 @@
 | C1 | Nguồn công thức | Tự viết theo TCVN 5574:2018. DCE chỉ làm mẫu bố cục và đối chiếu kết quả |
 | C2 | Cấp B22.5 | **Giữ**, giá trị nội suy tuyến tính giữa B20 và B25, ô đánh dấu nền `AMBLT` và ghi "nội suy, không có trong bảng TCVN 5574:2018" |
 | C3 | Hai cách tính | Tham số `HS_CachTinhFS`: **As** (tính cốt đơn, ra As yêu cầu, FS = As chọn / As cần đặt) hoặc **Mu** (tính cốt kép, ra Mu, FS = Mu / \|M\|). Bảng tính cả As yêu cầu và Mu; cột FS lấy theo cách đã chọn; cột của cách kia bị ẩn. Giống DCE |
-| C4 | Mu khi x < 2a' | Quy tắc 2 mục 5 (bỏ thép nén, dùng (39) với a' = x/2). Khớp DCE |
+| C4 | Mu khi có thép nén | **Sửa 30/11/2026** sau khi đối chiếu dầm 2 lớp thép: theo đúng chữ TCVN 5574:2018, `x > 0` → (34), (35) với `x ≤ ξR·h0` (bản 2018 không có điều kiện `x ≥ 2a'`); `x ≤ 0` → (39), a' thay bằng x0/2 khi x0 < 2a' (8.1.2.3.6). Khớp DCE ở file mẫu, file test 2 và file TL |
 
 ## 1. Đơn vị
 
@@ -83,12 +83,12 @@ Vùng kéo theo dấu mô men: M < 0 (ETABS M3 âm) thì thép **trên** chịu 
 
 **Quy tắc chọn x và Mu (đề xuất, cần kỹ sư duyệt):**
 
-1. Nếu `x1 ≥ 2a'`: `x = min(x1, xiR·h0)`; `Mu = Rb·b·x·(h0 − 0,5x) + Rsc·As'·(h0 − a')` — (34), giới hạn `x ≤ xiR·h0` theo 8.1.2.3.5.
-2. Nếu `x1 < 2a'` (thép nén không đạt Rsc):
-   - nếu `x0 < 2a'`: `Mu = Rs·As·(h0 − x0/2)` — (39) với a' thay bằng x/2, 8.1.2.3.6;
-   - nếu `x0 ≥ 2a'`: `Mu = Rb·b·x0·(h0 − 0,5·x0)`, bỏ qua thép nén, với `x0 ≤ xiR·h0`.
+1. Nếu `x1 > 0`: `x = min(x1, xiR·h0)`; `Mu = Rb·b·x·(h0 − 0,5x) + Rsc·As'·(h0 − a')` — (34), (35), giới hạn `x ≤ xiR·h0` theo 8.1.2.3.5. TCVN 5574:2018 không đặt điều kiện `x ≥ 2a'` cho (34).
+2. Nếu `x1 ≤ 0` (thép nén bằng hoặc lớn hơn thép kéo quy đổi, 8.1.2.3.6):
+   - nếu `x0 < 2a'`: `Mu = Rs·As·(h0 − x0/2)` — (39) với a' thay bằng x/2;
+   - nếu `x0 ≥ 2a'`: `Mu = Rs·As·(h0 − a')` — (39).
 
-8.1.2.3.6 viết cho trường hợp đặt thép đối xứng. Quy tắc 2 mở rộng sang trường hợp `x1 < 2a'` bất kỳ (đã chốt C4).
+(Bản trước quy tắc 1 dùng điều kiện `x1 ≥ 2a'` và bỏ thép nén khi `x1 < 2a'`; cách đó chặt hơn TCVN 2018, làm Mu thấp hơn DCE tới 14 % với dầm 2 lớp thép. Đã bỏ ngày 30/11/2026.)
 
 **Cách tính FS (C3):** `FS_As = As_chon / As_ct`; `FS_Mu = Mu / |M|`. Cột `FS` hiển thị `FS_As` hay `FS_Mu` theo `HS_CachTinhFS`; kết luận `FS ≥ HS_FS`. Với cách **Mu**, As yêu cầu vẫn tính để tham khảo nhưng cột bị ẩn; với cách **As**, Mu vẫn tính nhưng cột bị ẩn.
 
