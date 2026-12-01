@@ -1,0 +1,668 @@
+[
+{
+"r": 10,
+"old": "- Bê tông cấp độ bền =",
+"name": "- Bê tông cấp độ bền",
+"f": "="
+},
+{
+"r": 11,
+"old": "- Cường độ chịu nén tính toán Rb =",
+"name": "- Cường độ chịu nén tính toán",
+"f": "R_{b} ="
+},
+{
+"r": 12,
+"old": "- Cường độ chịu kéo tính toán Rbt =",
+"name": "- Cường độ chịu kéo tính toán",
+"f": "R_{bt} ="
+},
+{
+"r": 13,
+"old": "- Cường độ chịu nén tiêu chuẩn Rb,ser =",
+"name": "- Cường độ chịu nén tiêu chuẩn",
+"f": "R_{b,ser} ="
+},
+{
+"r": 14,
+"old": "- Cường độ chịu kéo tiêu chuẩn Rbt,ser =",
+"name": "- Cường độ chịu kéo tiêu chuẩn",
+"f": "R_{bt,ser} ="
+},
+{
+"r": 15,
+"old": "- Mô đun đàn hồi Eb =",
+"name": "- Mô đun đàn hồi bê tông",
+"f": "E_{b} ="
+},
+{
+"r": 16,
+"old": "- Thép dọc =",
+"name": "- Thép dọc",
+"f": "="
+},
+{
+"r": 17,
+"old": "- Cường độ tính toán Rs / Rsc =",
+"name": "- Cường độ tính toán thép dọc",
+"f": "R_{s} / R_{sc} ="
+},
+{
+"r": 18,
+"old": "- Mô đun đàn hồi Es =",
+"name": "- Mô đun đàn hồi thép",
+"f": "E_{s} ="
+},
+{
+"r": 19,
+"old": "- Thép đai =",
+"name": "- Thép đai",
+"f": "="
+},
+{
+"r": 20,
+"old": "- Cường độ tính toán cốt đai Rsw =",
+"name": "- Cường độ tính toán cốt đai",
+"f": "R_{sw} ="
+},
+{
+"r": 22,
+"old": "- Dầm-nhịp / nhãn ETABS / vị trí =",
+"name": "- Dầm-nhịp / nhãn ETABS / vị trí",
+"f": "="
+},
+{
+"r": 23,
+"old": "- Tiết diện b × h =",
+"name": "- Tiết diện",
+"f": "b × h ="
+},
+{
+"r": 24,
+"old": "- Nhịp L =",
+"name": "- Nhịp",
+"f": "L ="
+},
+{
+"r": 25,
+"old": "- Lớp bê tông bảo vệ trên / dưới =",
+"name": "- Lớp bê tông bảo vệ trên / dưới",
+"f": "="
+},
+{
+"r": 26,
+"old": "- Thép lớp trên =",
+"name": "- Thép lớp trên",
+"f": "="
+},
+{
+"r": 27,
+"old": "- Thép lớp dưới =",
+"name": "- Thép lớp dưới",
+"f": "="
+},
+{
+"r": 28,
+"old": "- Cốt đai =",
+"name": "- Cốt đai",
+"f": "="
+},
+{
+"r": 29,
+"old": "- Trọng tâm thép trên a' / thép dưới a =",
+"name": "- Trọng tâm thép trên / thép dưới",
+"f": "a' / a ="
+},
+{
+"r": 30,
+"old": "- Hệ số ξR = 0,8/(1 + εs,el/εb2) =",
+"name": "- Chiều cao vùng nén tương đối giới hạn",
+"f": "ξ_{R} = 0,8/(1 + ε_{s,el}/ε_{b2}) ="
+},
+{
+"r": 31,
+"old": "- Hệ số αR = ξR·(1 − 0,5ξR) =",
+"name": "- Hệ số mô men giới hạn",
+"f": "α_{R} = ξ_{R}·(1 − 0,5ξ_{R}) ="
+},
+{
+"r": 35,
+"old": "- Mô men tính toán M =",
+"name": "- Mô men tính toán",
+"f": "M ="
+},
+{
+"r": 36,
+"old": "- Chiều cao làm việc h0 = h − a =",
+"name": "- Chiều cao làm việc",
+"f": "h_{0} = h − a ="
+},
+{
+"r": 37,
+"old": "- Hệ số αm = M/(Rb·b·h0²) =",
+"name": "- Hệ số mô men",
+"f": "α_{m} = M/(R_{b}·b·h_{0}²) ="
+},
+{
+"r": 39,
+"old": "- Hệ số ξ =",
+"name": "- Chiều cao vùng nén tương đối",
+"f": "ξ ="
+},
+{
+"r": 41,
+"old": "- Diện tích yêu cầu A's,tt = (M − αR·Rb·b·h0²)/(Rsc·(h0 − a')) =",
+"name": "- Diện tích yêu cầu",
+"f": "A'_{s,tt} = (M − α_{R}·R_{b}·b·h_{0}²)/(R_{sc}·(h_{0} − a')) ="
+},
+{
+"r": 42,
+"old": "- Diện tích đã chọn A's,chọn =",
+"name": "- Diện tích đã chọn",
+"f": "A'_{s,chọn} ="
+},
+{
+"r": 44,
+"old": "- Diện tích yêu cầu As,tt = ξ·Rb·b·h0/Rs ≥ μmin·b·h0 =",
+"name": "- Diện tích yêu cầu",
+"f": "A_{s,tt} = ξ·R_{b}·b·h_{0}/R_{s} ≥ μ_{min}·b·h_{0} ="
+},
+{
+"r": 45,
+"old": "- Diện tích đã chọn As,chọn =",
+"name": "- Diện tích đã chọn",
+"f": "A_{s,chọn} ="
+},
+{
+"r": 46,
+"old": "- Hàm lượng μ = As/(b·h0) =",
+"name": "- Hàm lượng cốt thép",
+"f": "μ = A_{s}/(b·h_{0}) ="
+},
+{
+"r": 47,
+"old": "- Khả năng chịu lực Mu = Rb·b·x·(h0 − 0,5x) + Rsc·A's·(h0 − a') =",
+"name": "- Khả năng chịu lực",
+"f": "M_{u} = R_{b}·b·x·(h_{0} − 0,5x) + R_{sc}·A'_{s}·(h_{0} − a') ="
+},
+{
+"r": 48,
+"old": "- Hệ số an toàn FS =",
+"name": "- Hệ số an toàn",
+"f": "FS ="
+},
+{
+"r": 49,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+},
+{
+"r": 51,
+"old": "- Mô men tính toán M =",
+"name": "- Mô men tính toán",
+"f": "M ="
+},
+{
+"r": 52,
+"old": "- Chiều cao làm việc h0 = h − a =",
+"name": "- Chiều cao làm việc",
+"f": "h_{0} = h − a ="
+},
+{
+"r": 53,
+"old": "- Hệ số αm = M/(Rb·b·h0²) =",
+"name": "- Hệ số mô men",
+"f": "α_{m} = M/(R_{b}·b·h_{0}²) ="
+},
+{
+"r": 55,
+"old": "- Hệ số ξ =",
+"name": "- Chiều cao vùng nén tương đối",
+"f": "ξ ="
+},
+{
+"r": 57,
+"old": "- Diện tích yêu cầu A's,tt = (M − αR·Rb·b·h0²)/(Rsc·(h0 − a')) =",
+"name": "- Diện tích yêu cầu",
+"f": "A'_{s,tt} = (M − α_{R}·R_{b}·b·h_{0}²)/(R_{sc}·(h_{0} − a')) ="
+},
+{
+"r": 58,
+"old": "- Diện tích đã chọn A's,chọn =",
+"name": "- Diện tích đã chọn",
+"f": "A'_{s,chọn} ="
+},
+{
+"r": 60,
+"old": "- Diện tích yêu cầu As,tt = ξ·Rb·b·h0/Rs ≥ μmin·b·h0 =",
+"name": "- Diện tích yêu cầu",
+"f": "A_{s,tt} = ξ·R_{b}·b·h_{0}/R_{s} ≥ μ_{min}·b·h_{0} ="
+},
+{
+"r": 61,
+"old": "- Diện tích đã chọn As,chọn =",
+"name": "- Diện tích đã chọn",
+"f": "A_{s,chọn} ="
+},
+{
+"r": 62,
+"old": "- Hàm lượng μ = As/(b·h0) =",
+"name": "- Hàm lượng cốt thép",
+"f": "μ = A_{s}/(b·h_{0}) ="
+},
+{
+"r": 63,
+"old": "- Khả năng chịu lực Mu = Rb·b·x·(h0 − 0,5x) + Rsc·A's·(h0 − a') =",
+"name": "- Khả năng chịu lực",
+"f": "M_{u} = R_{b}·b·x·(h_{0} − 0,5x) + R_{sc}·A'_{s}·(h_{0} − a') ="
+},
+{
+"r": 64,
+"old": "- Hệ số an toàn FS =",
+"name": "- Hệ số an toàn",
+"f": "FS ="
+},
+{
+"r": 65,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+},
+{
+"r": 68,
+"old": "- Lực cắt tính toán Q =",
+"name": "- Lực cắt tính toán",
+"f": "Q ="
+},
+{
+"r": 69,
+"old": "- Khoảng cách từ mép gối tới tiết diện a0 =",
+"name": "- Khoảng cách từ mép gối tới tiết diện",
+"f": "a_{0} ="
+},
+{
+"r": 70,
+"old": "- Chiều cao làm việc h0 = h − c − dđai/2 =",
+"name": "- Chiều cao làm việc",
+"f": "h_{0} = h − c − d_{đai}/2 ="
+},
+{
+"r": 71,
+"old": "- Dải bê tông chịu nén [Qmax] = 0,3·Rb·b·h0 =",
+"name": "- Dải bê tông chịu nén",
+"f": "[Q_{max}] = 0,3·R_{b}·b·h_{0} ="
+},
+{
+"r": 72,
+"old": "- qsw = Rsw·Asw/sw =",
+"name": "- Lực cắt cốt đai trên đơn vị dài",
+"f": "q_{sw} = R_{sw}·A_{sw}/sw ="
+},
+{
+"r": 73,
+"old": "- qsw tối thiểu để kể cốt đai = 0,25·Rbt·b =",
+"name": "- Giá trị q_{sw} tối thiểu để kể cốt đai",
+"f": "0,25·R_{bt}·b ="
+},
+{
+"r": 74,
+"old": "- Hệ số kể đến vị trí gần gối (bê tông): kb =",
+"name": "- Hệ số kể đến vị trí gần gối (bê tông)",
+"f": "k_{b} ="
+},
+{
+"r": 75,
+"old": "- Hệ số kể đến vị trí gần gối (cốt đai): ksw = max(a0/h0 ; 0,75) =",
+"name": "- Hệ số kể đến vị trí gần gối (cốt đai)",
+"f": "k_{sw} = max(a_{0}/h_{0} ; 0,75) ="
+},
+{
+"r": 76,
+"old": "- Bê tông chịu cắt [Qbt] = min(kb·0,5·Rbt·b·h0 ; 2,5·Rbt·b·h0) =",
+"name": "- Bê tông chịu cắt",
+"f": "[Q_{bt}] = min(k_{b}·0,5·R_{bt}·b·h_{0} ; 2,5·R_{bt}·b·h_{0}) ="
+},
+{
+"r": 77,
+"old": "- Cốt đai chịu cắt Qsw = ksw·qsw·h0 =",
+"name": "- Cốt đai chịu cắt",
+"f": "Q_{sw} = k_{sw}·q_{sw}·h_{0} ="
+},
+{
+"r": 78,
+"old": "- Khả năng chịu cắt [Q] = [Qbt] + Qsw =",
+"name": "- Khả năng chịu cắt",
+"f": "[Q] = [Q_{bt}] + Q_{sw} ="
+},
+{
+"r": 79,
+"old": "- Bước đai lớn nhất [Sw.max] = Rbt·b·h0²/Q =",
+"name": "- Bước đai lớn nhất",
+"f": "[S_{w.max}] = R_{bt}·b·h_{0}²/Q ="
+},
+{
+"r": 80,
+"old": "- Bước đai theo tính toán =",
+"name": "- Bước đai theo tính toán",
+"f": "="
+},
+{
+"r": 81,
+"old": "- Bước đai theo cấu tạo =",
+"name": "- Bước đai theo cấu tạo",
+"f": "="
+},
+{
+"r": 82,
+"old": "- Bước đai cho phép [Sw] =",
+"name": "- Bước đai cho phép",
+"f": "[S_{w}] ="
+},
+{
+"r": 83,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+},
+{
+"r": 86,
+"old": "- Mô men xoắn T =",
+"name": "- Mô men xoắn",
+"f": "T ="
+},
+{
+"r": 87,
+"old": "- Mô men uốn / lực cắt cùng dòng với T =",
+"name": "- Mô men uốn / lực cắt cùng dòng với T",
+"f": "M / Q ="
+},
+{
+"r": 88,
+"old": "- Bê tông giữa các vết nứt 0,1·Rb·b²·h =",
+"name": "- Dải bê tông giữa các vết nứt",
+"f": "0,1·R_{b}·b²·h ="
+},
+{
+"r": 89,
+"old": "- [T1] (biên kéo cạnh trên / dưới) =",
+"name": "- Chịu xoắn, biên kéo cạnh trên / dưới",
+"f": "[T_{1}] ="
+},
+{
+"r": 90,
+"old": "- [T2] (biên kéo cạnh bên) =",
+"name": "- Chịu xoắn, biên kéo cạnh bên",
+"f": "[T_{2}] ="
+},
+{
+"r": 91,
+"old": "- Xoắn cùng uốn [Tm] = T1·√(1 − (M/Mu)²) =",
+"name": "- Xoắn cùng uốn",
+"f": "[T_{m}] = T_{1}·√(1 − (M/M_{u})²) ="
+},
+{
+"r": 92,
+"old": "- Khoảng cách từ gối tới tiết diện có T lớn nhất a0 =",
+"name": "- Vị trí tiết diện có T lớn nhất (từ gối)",
+"f": "a_{0} ="
+},
+{
+"r": 93,
+"old": "- Khả năng chịu cắt tại tiết diện đó Q0 =",
+"name": "- Khả năng chịu cắt tại tiết diện đó",
+"f": "Q_{0} ="
+},
+{
+"r": 94,
+"old": "- Xoắn cùng cắt [TQ] = T2·(1 − Q/Q0) =",
+"name": "- Xoắn cùng cắt",
+"f": "[T_{Q}] = T_{2}·(1 − Q/Q_{0}) ="
+},
+{
+"r": 95,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+},
+{
+"r": 100,
+"old": "- Mô men do tải toàn phần Mtp =",
+"name": "- Mô men do tải toàn phần",
+"f": "M_{tp} ="
+},
+{
+"r": 101,
+"old": "- Hệ số α = Es/Eb =",
+"name": "- Hệ số quy đổi cốt thép",
+"f": "α = E_{s}/E_{b} ="
+},
+{
+"r": 102,
+"old": "- Ared = b·h + α·(As + A's) =",
+"name": "- Diện tích tiết diện quy đổi",
+"f": "A_{red} = b·h + α·(A_{s} + A'_{s}) ="
+},
+{
+"r": 103,
+"old": "- St,red = b·h²/2 + α·As·a + α·A's·(h − a') =",
+"name": "- Mô men tĩnh tiết diện quy đổi",
+"f": "S_{t,red} = b·h²/2 + α·A_{s}·a + α·A'_{s}·(h − a') ="
+},
+{
+"r": 104,
+"old": "- yt = St,red/Ared =",
+"name": "- Khoảng cách tới trọng tâm quy đổi",
+"f": "y_{t} = S_{t,red}/A_{red} ="
+},
+{
+"r": 105,
+"old": "- Ired = I + α·Is + α·I's =",
+"name": "- Mô men quán tính quy đổi",
+"f": "I_{red} = I + α·I_{s} + α·I'_{s} ="
+},
+{
+"r": 106,
+"old": "- Wpl = 1,3·Ired/yt =",
+"name": "- Mô men kháng uốn đàn dẻo",
+"f": "W_{pl} = 1,3·I_{red}/y_{t} ="
+},
+{
+"r": 107,
+"old": "- Mcrc = Rbt,ser·Wpl =",
+"name": "- Mô men gây nứt",
+"f": "M_{crc} = R_{bt,ser}·W_{pl} ="
+},
+{
+"r": 110,
+"old": "- Mô men do tải dài hạn Mdh =",
+"name": "- Mô men do tải dài hạn",
+"f": "M_{dh} ="
+},
+{
+"r": 111,
+"old": "- Chiều cao vùng nén xm =",
+"name": "- Chiều cao vùng nén",
+"f": "x_{m} ="
+},
+{
+"r": 112,
+"old": "- Ứng suất thép σs dài hạn / toàn phần =",
+"name": "- Ứng suất thép dài hạn / toàn phần",
+"f": "σ_{s} ="
+},
+{
+"r": 113,
+"old": "- Hệ số ψs dài hạn / toàn phần =",
+"name": "- Hệ số biến dạng dài hạn / toàn phần",
+"f": "ψ_{s} ="
+},
+{
+"r": 114,
+"old": "- Khoảng cách vết nứt Ls =",
+"name": "- Khoảng cách vết nứt",
+"f": "L_{s} ="
+},
+{
+"r": 115,
+"old": "- acrc,1 (dài hạn, φ1 = 1,4) =",
+"name": "- Tải dài hạn, tác dụng dài hạn",
+"f": "a_{crc,1} (φ_{1} = 1,4) ="
+},
+{
+"r": 116,
+"old": "- acrc,2 (toàn phần, φ1 = 1,0) =",
+"name": "- Tải toàn phần, tác dụng ngắn hạn",
+"f": "a_{crc,2} (φ_{1} = 1,0) ="
+},
+{
+"r": 117,
+"old": "- acrc,3 (dài hạn, φ1 = 1,0) =",
+"name": "- Tải dài hạn, tác dụng ngắn hạn",
+"f": "a_{crc,3} (φ_{1} = 1,0) ="
+},
+{
+"r": 118,
+"old": "- Bề rộng vết nứt dài hạn acrc = acrc,1 =",
+"name": "- Bề rộng vết nứt dài hạn",
+"f": "a_{crc} = a_{crc,1} ="
+},
+{
+"r": 119,
+"old": "- Bề rộng vết nứt ngắn hạn acrc = acrc,1 + acrc,2 − acrc,3 =",
+"name": "- Bề rộng vết nứt ngắn hạn",
+"f": "a_{crc} = a_{crc,1} + a_{crc,2} − a_{crc,3} ="
+},
+{
+"r": 120,
+"old": "- Giới hạn dài hạn / ngắn hạn =",
+"name": "- Giới hạn dài hạn / ngắn hạn",
+"f": "="
+},
+{
+"r": 121,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+},
+{
+"r": 124,
+"old": "- Mô men do tải toàn phần Mtp =",
+"name": "- Mô men do tải toàn phần",
+"f": "M_{tp} ="
+},
+{
+"r": 125,
+"old": "- Hệ số α = Es/Eb =",
+"name": "- Hệ số quy đổi cốt thép",
+"f": "α = E_{s}/E_{b} ="
+},
+{
+"r": 126,
+"old": "- Ared = b·h + α·(As + A's) =",
+"name": "- Diện tích tiết diện quy đổi",
+"f": "A_{red} = b·h + α·(A_{s} + A'_{s}) ="
+},
+{
+"r": 127,
+"old": "- St,red = b·h²/2 + α·As·a + α·A's·(h − a') =",
+"name": "- Mô men tĩnh tiết diện quy đổi",
+"f": "S_{t,red} = b·h²/2 + α·A_{s}·a + α·A'_{s}·(h − a') ="
+},
+{
+"r": 128,
+"old": "- yt = St,red/Ared =",
+"name": "- Khoảng cách tới trọng tâm quy đổi",
+"f": "y_{t} = S_{t,red}/A_{red} ="
+},
+{
+"r": 129,
+"old": "- Ired = I + α·Is + α·I's =",
+"name": "- Mô men quán tính quy đổi",
+"f": "I_{red} = I + α·I_{s} + α·I'_{s} ="
+},
+{
+"r": 130,
+"old": "- Wpl = 1,3·Ired/yt =",
+"name": "- Mô men kháng uốn đàn dẻo",
+"f": "W_{pl} = 1,3·I_{red}/y_{t} ="
+},
+{
+"r": 131,
+"old": "- Mcrc = Rbt,ser·Wpl =",
+"name": "- Mô men gây nứt",
+"f": "M_{crc} = R_{bt,ser}·W_{pl} ="
+},
+{
+"r": 134,
+"old": "- Mô men do tải dài hạn Mdh =",
+"name": "- Mô men do tải dài hạn",
+"f": "M_{dh} ="
+},
+{
+"r": 135,
+"old": "- Chiều cao vùng nén xm =",
+"name": "- Chiều cao vùng nén",
+"f": "x_{m} ="
+},
+{
+"r": 136,
+"old": "- Ứng suất thép σs dài hạn / toàn phần =",
+"name": "- Ứng suất thép dài hạn / toàn phần",
+"f": "σ_{s} ="
+},
+{
+"r": 137,
+"old": "- Hệ số ψs dài hạn / toàn phần =",
+"name": "- Hệ số biến dạng dài hạn / toàn phần",
+"f": "ψ_{s} ="
+},
+{
+"r": 138,
+"old": "- Khoảng cách vết nứt Ls =",
+"name": "- Khoảng cách vết nứt",
+"f": "L_{s} ="
+},
+{
+"r": 139,
+"old": "- acrc,1 (dài hạn, φ1 = 1,4) =",
+"name": "- Tải dài hạn, tác dụng dài hạn",
+"f": "a_{crc,1} (φ_{1} = 1,4) ="
+},
+{
+"r": 140,
+"old": "- acrc,2 (toàn phần, φ1 = 1,0) =",
+"name": "- Tải toàn phần, tác dụng ngắn hạn",
+"f": "a_{crc,2} (φ_{1} = 1,0) ="
+},
+{
+"r": 141,
+"old": "- acrc,3 (dài hạn, φ1 = 1,0) =",
+"name": "- Tải dài hạn, tác dụng ngắn hạn",
+"f": "a_{crc,3} (φ_{1} = 1,0) ="
+},
+{
+"r": 142,
+"old": "- Bề rộng vết nứt dài hạn acrc = acrc,1 =",
+"name": "- Bề rộng vết nứt dài hạn",
+"f": "a_{crc} = a_{crc,1} ="
+},
+{
+"r": 143,
+"old": "- Bề rộng vết nứt ngắn hạn acrc = acrc,1 + acrc,2 − acrc,3 =",
+"name": "- Bề rộng vết nứt ngắn hạn",
+"f": "a_{crc} = a_{crc,1} + a_{crc,2} − a_{crc,3} ="
+},
+{
+"r": 144,
+"old": "- Giới hạn dài hạn / ngắn hạn =",
+"name": "- Giới hạn dài hạn / ngắn hạn",
+"f": "="
+},
+{
+"r": 145,
+"old": "- Kết luận =",
+"name": "- Kết luận",
+"f": "="
+}
+]

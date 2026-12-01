@@ -4,10 +4,10 @@
 
 ## 1. Sheet thuyết minh `TM_Dam` (đã có trong file)
 
-- Ô **B6** (tên `TM_Chon`): chọn một dòng "dầm-nhịp | vị trí", danh sách lấy từ `TD_Khoa`.
-- Ô **C6** (tên `TM_Idx`): số thứ tự hàng trong TinhDam, `=MATCH(TM_Chon,TD_Khoa,0)`.
+- Ô **C6** (tên `TM_Chon`): chọn một dòng "dầm-nhịp | vị trí", danh sách lấy từ `TD_Khoa`.
+- Ô **D6** (tên `TM_Idx`): số thứ tự hàng trong TinhDam, `=MATCH(TM_Chon,TD_Khoa,0)`.
 - Mọi giá trị: `=INDEX(TinhDam!<cột>, TM_Idx)`. Sheet chỉ trình bày, không tính lại.
-- Nội dung: I. Thông số · II–III. Thép dọc M âm / M dương · IV. Cắt · V. Xoắn · VI–VII. Nứt thép trên / dưới · VIII. Võng. Mỗi dòng: nội dung, công thức chữ, giá trị, đơn vị, điều khoản TCVN.
+- Nội dung: I. Thông số · II–III. Thép dọc M âm / M dương · IV. Cắt · V. Xoắn · VI–VII. Nứt thép trên / dưới · VIII. Võng. Cột B tên đại lượng, cột C ký hiệu/công thức (canh phải), D giá trị, E đơn vị, F kiểm tra hoặc điều khoản TCVN.
 - In: khổ A4 đứng, header CC1 lặp mỗi trang.
 
 ## 2. Tên vùng add-in dùng (giữ ổn định, không đổi tên)
@@ -16,8 +16,8 @@
 |---|---|---|
 | `TD_Khoa` | Cột khóa ẩn ở TinhDam (`Tên dầm-nhịp | vị trí`) | Lấy danh sách mọi mặt cắt |
 | `TD_HangDau` | Ô đầu tiên của bảng tính trong TinhDam | Biết bảng bắt đầu ở hàng nào |
-| `TM_Chon` | TM_Dam!B6 | Đặt lần lượt từng mặt cắt để in / xuất |
-| `TM_Idx` | TM_Dam!C6 | Kiểm tra mặt cắt hợp lệ |
+| `TM_Chon` | TM_Dam!C6 | Đặt lần lượt từng mặt cắt để in / xuất |
+| `TM_Idx` | TM_Dam!D6 | Kiểm tra mặt cắt hợp lệ |
 | `HS_*` | Ô nhập (ở TinhDam hoặc THDL) | Đẩy giá trị từ `00_HoSoDuAn` vào (kiến trúc mục 4.2) |
 | `VL_*` | Vật liệu tính ra | Đọc khi xuất Word |
 | `BT_*`, `DA_*` | 00_ThongTin | Header, Rev, mã băm |

@@ -13,7 +13,7 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 
 | Tệp | Nội dung |
 |---|---|
-| `templates/D01_Dam_ban<N>.xlsx` | Bảng tính. **Bản chính là bản có số N lớn nhất** (hiện là bản 14). Các bản cũ giữ để tra lại |
+| `templates/D01_Dam_ban<N>.xlsx` | Bảng tính. **Bản chính là bản có số N lớn nhất** (hiện là bản 15). Các bản cũ giữ để tra lại |
 | `docs/tinh-toan/D01_Dam_01…07_*.md` | Phương pháp, công thức, điều khoản TCVN, các quyết định đã chốt. Đọc phần liên quan trước khi trả lời câu hỏi về cách tính |
 | `docs/doi-chieu/DCE_Beam_DacTa.md` | Đặc tả DCE để đối chiếu |
 | `tools/d01/` | Bộ sinh file từ đầu (`gen_d01.py` + `apply_d01.ps1`), script vá mẫu (`patch_ban11.ps1`, `patch_xi.ps1`) |
@@ -41,8 +41,8 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 | — | | Xoắn đang tắt |
 
 6. **Thuyết minh**
-   - `TM_Dam`: chọn dầm-nhịp | vị trí ở ô **C6** (tên vùng `TM_Chon`); in A4 đứng, vùng in B:F, lặp hàng 1–7.
-   - `TM_Bang`: bảng tổng hợp mọi mặt cắt (theo mẫu ThuyetMinh của DCE), in A4 ngang vừa 1 trang bề ngang.
+   - `TM_Dam`: chọn dầm-nhịp | vị trí ở ô **C6** (tên vùng `TM_Chon`); in A4 đứng, vùng in B:F, lặp hàng 1–7; cột B tên đại lượng, cột C ký hiệu/công thức canh phải, D giá trị, E đơn vị, F kiểm tra/điều khoản.
+   - `TM_Bang`: bảng tổng hợp mọi mặt cắt (theo mẫu ThuyetMinh của DCE; thép dọc mỗi lớp gồm M3, As yêu cầu, bố trí, As bố trí, μ, Mu, FS), in A4 ngang vừa 1 trang bề ngang.
    - Hai sheet này chỉ lấy số từ `TinhDam`, không tính lại.
 
 ## 3. Sửa, nâng cấp bảng tính
