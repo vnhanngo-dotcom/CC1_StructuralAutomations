@@ -1,7 +1,9 @@
 r"""Sinh spec và VBA cho C01 bản 5 (chỉ cột; nhiều tổ hợp; mọi lực dọc theo dấu ETABS: âm là nén).
 
   python -I tools/c01/gen_c01_b5.py <spec_b5.json> <c01_b5.bas>
-  powershell -ExecutionPolicy Bypass -File tools/c01/apply_c01_b5.ps1 -SpecPath <spec_b5.json> -Vba <c01_b5.bas> -Out templates/C01_Cot_ban5.xlsm -Logo docs/assets/cc1_logo_header.png
+
+Bản 5 dựng bằng cách vá file bản 4 (tools/c01/dung_ban5.ps1); ở đó chỉ dùng mã VBA <c01_b5.bas> sinh ra ở đây,
+còn nhãn, điều khoản, công thức của file này được ke_hoach_ban5.py đọc lại. Spec chỉ để tham khảo bố cục.
 
 Sheet:
   TinhCot, TT        bảng tính tay độc lập (một cặp nội lực nhập tay), công thức Excel.
