@@ -172,3 +172,26 @@ powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xls
 
   Script thay module VBA và hai ô chữ (`NoiLuc!B7`, chân trang cách tính ở `Report`). Phần vá VBA nằm ở `tools/c01/vba_ban4.py`; gọi `gen_c01_nl.py` không có `ban4` thì vẫn ra đúng VBA bản 3.
 - Kiểm chạy song song: `tools/c01/kiem/chay_nl.ps1 ... -SoExcel 1` (một Excel) và `-SoExcel -1` (tự chọn), rồi so cột `fsx` (FS dạng bit) của hai tệp JSON; `-ThuDung 60` giả lập Esc.
+
+## 8. Bản 5 (`templates/C01_CotVach_ban5.xlsm`): chỉ cột, dấu ETABS
+
+Vá lên file bản 4, giữ định dạng đã chỉnh. Cách tính, VBA `TinhVBA` không đổi: 792 tổ hợp của bản 4 ra FS giống hệt (lệch 0).
+
+- **Chỉ cột.** Bốn hàng vách chuyển sang sheet ẩn `TD_NL` (cột BE:BJ) vì công thức thép ở `TT`, `TD_NL` vẫn dùng tên vùng của chúng; loại tiết diện cố định là Cột.
+- **Mục I** ở `TinhCot`, `Report`, `TinhCot_NL` gồm 4 nhóm: vật liệu (cấp bê tông, Rb, Rbt, Eb, γb, mác thép, Rs, Rsc, Es, biến dạng); tiết diện và cốt thép (Cx, Cy, c, nX | nY, d, A, n, As, μ); chiều dài tính toán (H, ψ); thông số khác (φL, lệch tâm ngẫu nhiên, [FS]). Mục II nội lực, III uốn dọc, IV kết quả. Cột điều khoản ghi "TCVN 5574:2018 – Điều …" hoặc "CT (…)".
+- **Dấu theo ETABS** ở mọi ô hiện: P âm là nén. `TinhCot` nhập P; tên ẩn `NL_N = −P` cho công thức TCVN. Kết quả ghi Pu theo dấu ETABS. `KetQua` bỏ cột N = −P.
+- **NoiLuc**: dán nguyên bảng ETABS *Element Forces - Columns* từ ô A11, kèm hàng tiêu đề, có hoặc không có hàng đơn vị. VBA tìm cột theo tên (Story, Column, Output Case hoặc Load Case/Combo, Step Type, Station, P, M2, M3) và báo khi đơn vị không phải kN, kN-m. Tổ hợp = Output Case + Step Type.
+- **TinhCot_NL** là sheet kiểm tay: chọn Tầng, Cột, Vị trí, Tổ hợp (danh sách lọc dần), nội lực tra bằng công thức (khối `TT_NL!BA:BC`), Excel tính bằng công thức. Sau khi Tính, VBA chọn sẵn tổ hợp nguy hiểm nhất và so FS với VBA ("FS khớp").
+- **TD_NL** (ẩn): ô nối Report (`*_Q`), thớ và thép (chuyển từ `TT_NL`). VBA đọc thông số ở đây. `TT_NL` chỉ còn phục vụ `TinhCot_NL`.
+- **Biểu đồ Report** do VBA ghi vào `BD_NL`: biểu đồ nguy hiểm nhất và mặt cắt đứng đầu, rồi 0°…90°. Khung vuông, tám biểu đồ cùng thang trục. Trục N: nén ở trên mang dấu dương. Điểm khả năng chịu lực to, nối đường. Mặt cắt cùng tỉ lệ hai trục (điểm khung ẩn ±0,6·max(Cx, Cy)).
+
+Dựng lại (khoảng 4 phút, đường dẫn đầy đủ):
+
+```
+powershell -ExecutionPolicy Bypass -File tools\c01\dung_ban5.ps1 -Ban4 <...>\templates\C01_CotVach_ban4.xlsm -Out <...>\C01_CotVach_ban5.xlsm -Tam <thư mục tạm>
+```
+
+- `ke_hoach_ban5.py`: thứ tự hàng mới, chữ, công thức, tên vùng (lấy nhãn, điều khoản từ `gen_c01_b5.py`).
+- `apply_c01_ban5.ps1`: vá theo 3 bước, mỗi bước một tiến trình (`-Buoc 1` hàng, tên, sheet; `2` biểu đồ; `3` VBA, ẩn sheet, kiểm lỗi). Chạy chung một tiến trình thì PowerShell COM có lúc hiểu sai kiểu khi gán mảng hoặc tọa độ.
+- `nap_noiluc_ban5.ps1`: đổi nội lực bản 4 sang bảng ETABS. Bản 4 không có cột tầng nên Story đặt `Story1`, `Story2`… theo đoạn Station (chỉ để phân biệt, không phải tên tầng thật).
+- `gen_c01_b5.py`, `vba_b5.py`: sinh mã VBA bản 5 (`c01_b5.bas`) và mã sheet `TinhCot_NL`.
