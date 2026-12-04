@@ -1,8 +1,9 @@
-# C01 Cột, vách — bản 2: nhiều tổ hợp nội lực
+# C01 Cột, vách — bản 2, 3, 4: nhiều tổ hợp nội lực
 
 > Trạng thái: **chờ kỹ sư kiểm**. File:
 > - `templates/C01_CotVach_ban2.xlsm`: bản 2 (03/12/2026), chạy một Excel;
-> - `templates/C01_CotVach_ban3.xlsm`: bản 2 thêm chạy song song (04/12/2026). Cách tính, sheet, kết quả như bản 2.
+> - `templates/C01_CotVach_ban3.xlsm`: bản 2 thêm chạy song song (04/12/2026). Cách tính, sheet, kết quả như bản 2;
+> - `templates/C01_CotVach_ban4.xlsm`: bản 3, mỗi tổ hợp tính bằng VBA chép đúng từng công thức (04/12/2026, mục 4b). Sheet, kết quả như bản 3, nhanh hơn khoảng 14 lần.
 > Anh Huy yêu cầu và chốt (03/12/2026):
 > - report nhiều tổ hợp;
 > - 7 biểu đồ 0°–90° có chấm tổ hợp theo góc gần nhất, thêm biểu đồ góc nguy hiểm nhất;
@@ -10,6 +11,7 @@
 > - VBA có % tiến độ, cảnh báo trên 1 000 tổ hợp;
 > - φL = 2;
 > - chạy song song nhiều Excel cho nhanh, cách tính không đổi (04/12/2026);
+> - bản 4: VBA tính chính xác từng tổ hợp, không nội suy (04/12/2026);
 > - `TinhCot`, `TT` bất di bất dịch (chỉ thêm tên ETABS vào nhãn);
 > - cách tính giữ nguyên như bản 1.
 >
@@ -24,7 +26,8 @@
    - ô B6 và thanh trạng thái hiện % đã chạy và thời gian còn lại;
    - **Esc** để dừng giữa chừng, các tổ hợp đã tính vẫn được ghi;
    - trên 1 000 tổ hợp thì hỏi Tiếp tục / Hủy, kèm thời gian dự kiến;
-   - từ 80 tổ hợp trở lên, Excel tự mở thêm vài Excel ngầm để tính song song (mục 4a). Ô **I8** của `NoiLuc`: số Excel cùng tính, kể cả Excel đang mở; 0 = tự chọn theo CPU, 1 = chỉ Excel này.
+   - từ 80 tổ hợp (bản 3) hoặc 300 tổ hợp (bản 4) trở lên, Excel tự mở thêm vài Excel ngầm để tính song song (mục 4a). Ô **I8** của `NoiLuc`: số Excel cùng tính, kể cả Excel đang mở; 0 = tự chọn theo CPU, 1 = chỉ Excel này;
+   - bản 4: hỏi Tiếp tục / Hủy khi trên 5 000 tổ hợp (thay cho 1 000).
 5. Xem kết quả:
    - `KetQua`: góc và FS từng tổ hợp. Hàng có FS nhỏ nhất tô đỏ nhạt.
    - `Report`: tổng hợp, 7 biểu đồ theo góc, biểu đồ góc nguy hiểm nhất. In A4 đứng, 3 trang.
@@ -33,6 +36,10 @@
 Thời gian (máy i5-14600KF, 20 luồng):
 - dưới 80 tổ hợp, chạy một Excel: khoảng **0,6 giây mỗi tổ hợp**, thêm khoảng 5 giây dựng 7 đường cong;
 - từ 80 tổ hợp, chạy song song 5 Excel: khoảng **0,38 giây mỗi tổ hợp**, thêm 15–20 giây mở Excel ngầm. 1 201 tổ hợp: 7,5 phút (một Excel: 11,2 phút).
+
+Bản 4 (cùng máy):
+- một Excel: khoảng **0,065 giây mỗi tổ hợp**, thêm khoảng 5 giây dựng 7 đường cong. 108 tổ hợp: 11 giây (bản 3: 53 giây);
+- từ 300 tổ hợp, chạy song song 5 Excel: 1 201 tổ hợp **32 giây** (một Excel: 82 giây; bản 3: 7,5 phút).
 
 Máy khác có thể nhanh hoặc chậm hơn. Trong lúc tính song song, máy gần như dùng hết CPU.
 
@@ -92,6 +99,20 @@ Vì sao chỉ nhanh khoảng 1,5 lần: đo trên máy 20 luồng, cả máy tí
 
 **Góc nguy hiểm nhất:** sau vòng lặp, VBA đưa tổ hợp có FS nhỏ nhất vào `TinhCot_NL`. Biểu đồ thứ 8 vẽ trực tiếp từ `TT_NL`, như biểu đồ của `TinhCot`.
 
+**4b. Bản 4: tính từng tổ hợp bằng VBA**
+
+Bước 1–3 ở trên (ghi vào `TinhCot_NL`, cho Excel tính, đọc kết quả) thay bằng hàm VBA `TinhVBA` (cuối module `C01_NhieuToHop`):
+- mỗi lần bấm Tính, VBA đọc một lần lưới thớ, thanh thép, vật liệu, thông số cột từ `TinhCot_NL`, `TT_NL` (`NapTietDien`);
+- `TinhVBA` chép **đúng từng công thức, đúng thứ tự phép tính** của `TinhCot` mục V (uốn dọc: e0, δe, kb, D, Ncr, η, M*) và của `TT`: dò góc 18 lần, 38 điểm k cố định, chặn k ở điểm đầu tiên có N·Md − M·N ≥ 0, chia đôi k 12 lần (trung bình nhân), FS = Mu/Md. Không nội suy, không dựng sẵn mặt tương tác;
+- chỗ duy nhất khác bảng công thức: dò 38 điểm k dừng ngay ở điểm chặn (các điểm sau chỉ để vẽ, không ảnh hưởng FS);
+- các trường hợp chữ giữ như công thức: η = "N≥Ncr", M* = "—", không ra FS thì "—" và KIỂM LẠI.
+
+Vì sao vẫn chép đúng công thức mà nhanh hơn: Excel phải tính lại cả 950 hàng × 1 600 thớ của `TT` qua bảng tính; VBA tính cùng các phép đó trong bộ nhớ, và bỏ được các điểm k sau điểm chặn.
+
+**Tự đối chiếu:** tổ hợp nguy hiểm nhất vẫn được ghi vào `TinhCot_NL` và Excel tính bằng công thức (như bản 3). VBA so FS của công thức với FS của VBA. Lệch quá 1e-9 (tương đối) thì ô B6 của `NoiLuc` và hộp thoại báo **CẢNH BÁO**. Khớp thì ghi "Tổ hợp nguy hiểm nhất tính lại bằng công thức Excel: FS khớp."
+
+7 đường cong vẫn dựng bằng công thức như bản 3. Excel ngầm (mục 4a) cũng tính bằng `TinhVBA`. Bản 4 còn sửa một chỗ của Excel ngầm: chỉ hỏi Windows "Excel chính còn chạy không" tối đa 10 giây một lần (bản 3 hỏi ở mọi khối, việc này làm Excel ngầm chậm gấp 3 khi mỗi tổ hợp chỉ còn 0,07 giây).
+
 ## 5. Kiểm tra
 
 Chạy lại: `tools/c01/kiem/nl_cases.py` → `tools/c01/kiem/chay_nl.ps1` → `tools/c01/kiem/so_nl.py`.
@@ -108,6 +129,11 @@ Chạy lại: `tools/c01/kiem/nl_cases.py` → `tools/c01/kiem/chay_nl.ps1` → 
 | Song song: 108 tổ hợp có ca đặc biệt (vượt Ncr, thiếu số, hàng trống, kéo/nén M = 0) | Trùng từng bit với chạy một Excel |
 | Song song: 1 201 tổ hợp, trên file chính thức | 7,5 phút (một Excel 11,2 phút). Lệch FS so với Python **0,013 %**; 3 tổ hợp đưa vào `TinhCot` trùng tuyệt đối; tiêu đề biểu đồ, FS nhỏ nhất như lần chạy một Excel |
 | Song song: giả lập Esc sau 60 tổ hợp (300 tổ hợp) | Dừng, ghi 77 tổ hợp đã tính, trùng bản chạy đủ; Report nhắc tính lại; không còn Excel ngầm |
+| Bản 4, `TinhVBA` so với công thức `TinhCot_NL`/`TT_NL` từng tổ hợp: 5 tiết diện (vách 200×800 μ 8 %, cột 600×600, vách 200×3000, cột 300×700 mảnh, cột 400×400), 267 tổ hợp, có ca N ≥ Ncr, M = 0, N vượt khả năng nén | FS lệch lớn nhất **1,3e-15** (sai số làm tròn của máy); η, M*, Md lệch dưới 1,2e-15; ca chữ cho cùng kết quả |
+| Bản 4, file chính thức, 1 201 tổ hợp, so với bản 3 | Không tổ hợp nào đổi kết luận; FS lệch lớn nhất **1,9e-15** (540 tổ hợp trùng từng bit); tiêu đề 7 biểu đồ, FS nhỏ nhất, tổ hợp nguy hiểm như bản 3; 3 tổ hợp đưa vào `TinhCot` trùng đến 15 chữ số. Song song 32 giây, một Excel 82 giây, hai cách trùng từng bit |
+| Bản 4: 108 tổ hợp có ca đặc biệt, so với bản 3 | Không tổ hợp nào đổi kết luận (67 OK, 37 Not OK, 3 KIỂM LẠI, 1 hàng trống); FS lệch lớn nhất 1,9e-15 |
+| Bản 4: đối chiếu tổ hợp nguy hiểm nhất | Mọi lần chạy kiểm đều báo "FS khớp". Nhánh CẢNH BÁO chưa thử được (cần VBA và công thức lệch nhau) |
+| Bản 4, song song: giả lập Esc | Dừng, ghi 562 tổ hợp đã tính, trùng từng bit bản chạy đủ; không còn Excel ngầm, thư mục tạm đã xóa |
 | Song song: tắt ngang Excel chính khi đang tính | Excel ngầm dừng ngay, tự tắt sau khoảng 40 giây. Lần bấm Tính sau xóa thư mục tạm còn sót. Bản trước khi sửa (Excel ngầm không tự tắt được): lần bấm Tính sau đã tắt đủ 4 Excel sót |
 
 Cả bảng tính và bản đối chứng đều do Claude viết: **chưa được kỹ sư kiểm**.
@@ -119,7 +145,8 @@ Cả bảng tính và bản đối chứng đều do Claude viết: **chưa đư
 - φL nhập một giá trị cho mọi tổ hợp (mặc định 2).
 - Chưa đọc bảng xuất từ ETABS: dán tay sáu cột. Đơn vị phải là kN, kN·m.
 - **Cảnh báo trên 1 000 tổ hợp chưa thử tự động**: hộp thoại cần người bấm. Khi chạy kiểm bằng script, VBA bỏ qua hộp thoại này. Bấm Esc thật (khi chạy song song) cũng chưa thử bằng tay, mới giả lập.
-- Chạy song song chỉ nhanh khoảng 1,5 lần, tùy máy. Muốn nhanh hơn nhiều phải đổi hướng (dựng sẵn mặt tương tác, hoặc viết phần tính bằng C#).
+- Bản 3: chạy song song chỉ nhanh khoảng 1,5 lần, tùy máy. Bản 4 nhanh hơn khoảng 14 lần (mục 4b).
+- Bản 4: `TinhVBA` là bản chép tay công thức của `TinhCot`, `TT`. **Nếu sửa công thức `TinhCot`/`TT` thì phải sửa `TinhVBA` theo** (`tools/c01/vba_ban4.py`); phần đối chiếu tổ hợp nguy hiểm sẽ báo CẢNH BÁO nếu quên.
 - Trong lúc tính song song, máy gần như dùng hết CPU và thêm khoảng 1 GB RAM.
 - Kết quả `KetQua` là giá trị tĩnh, phải bấm Tính lại sau khi đổi số liệu (có dòng nhắc ở `Report`).
 - Kéo đúng tâm, M2 = M3 = 0: ra KIỂM LẠI, giống bản 1, vì cách tính FS = OB/OA cần mô men khác 0.
@@ -136,4 +163,12 @@ powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xls
 - Bản 2 dựng **trên file bản 1 đang có**, giữ nguyên số liệu anh đã nhập ở `TinhCot`.
 - Cần bật *Trust access to the VBA project object model* lúc dựng. Dựng xong có thể tắt.
 - VBA viết chữ tiếng Việt bằng `ChrW()` vì trình soạn VBA không giữ Unicode.
+- Bản 4: vá lên file bản 3 (giữ mọi chỉnh sửa trên file), không dựng lại từ đầu:
+
+  ```
+  python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl4.json> <c01_nl4.bas> ban4
+  powershell -File tools/c01/apply_c01_ban4.ps1 -Base <đầy đủ>\templates\C01_CotVach_ban3.xlsm -SpecPath <spec_nl4.json> -Vba <c01_nl4.bas> -Out <đầy đủ>\templates\C01_CotVach_ban4.xlsm
+  ```
+
+  Script thay module VBA và hai ô chữ (`NoiLuc!B7`, chân trang cách tính ở `Report`). Phần vá VBA nằm ở `tools/c01/vba_ban4.py`; gọi `gen_c01_nl.py` không có `ban4` thì vẫn ra đúng VBA bản 3.
 - Kiểm chạy song song: `tools/c01/kiem/chay_nl.ps1 ... -SoExcel 1` (một Excel) và `-SoExcel -1` (tự chọn), rồi so cột `fsx` (FS dạng bit) của hai tệp JSON; `-ThuDung 60` giả lập Esc.

@@ -1,7 +1,7 @@
 r"""Sinh spec cho phần NHIỀU TỔ HỢP (bản 2) từ spec của bản 1.
 
   python -I tools/c01/gen_c01.py <spec1.json>
-  python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl.json> <c01_nl.bas>
+  python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl.json> <c01_nl.bas> [ban4]
   powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xlsx -SpecPath <spec_nl.json> -Vba <c01_nl.bas> -Out templates/C01_CotVach_ban2.xlsm -Logo docs/assets/cc1_logo_header.png
 
 Giữ nguyên TinhCot, TT, THDL, 00_ThongTin của bản 1 (chỉ thêm tên ETABS vào nhãn TinhCot).
@@ -19,6 +19,7 @@ OPS1 = spec1["ops"]
 TC, TT = "TinhCot", "TT"
 TCQ, TTQ, RP, NL, KQ, BD = "TinhCot_NL", "TT_NL", "Report", "NoiLuc", "KetQua", "BD_NL"
 SUF = "_Q"
+BAN4 = len(sys.argv) > 4 and sys.argv[4] == "ban4"  # bản 4: mỗi tổ hợp tính bằng VBA (vba_ban4.py)
 
 # nhãn TinhCot: thêm tên ETABS (ý A, anh Huy chốt 03/12/2026)
 LABELS = {
@@ -239,6 +240,24 @@ for g, a in enumerate(GOC):
     op(o="set", sh=BD, a=f"{col(16 + 3 * g)}4", v="=NA()"); op(o="set", sh=BD, a=f"{col(17 + 3 * g)}4", v="=NA()")
 op(o="set", sh=BD, a="AL3", v="M nguy hiểm"); op(o="set", sh=BD, a="AM3", v="N nguy hiểm"); op(o="set", sh=BD, a="AO3", v="trống")
 op(o="set", sh=BD, a="AO4", v="=NA()")
+
+# bản 4: chữ hướng dẫn theo cách tính mới
+# đo 04/12/2026 (i5-14600KF): một Excel 0,065 s mỗi tổ hợp; 1 201 tổ hợp: một Excel 82 s, 5 Excel 31 s (mở 4 Excel ngầm
+# mất khoảng 13 s), nên chỉ chạy song song từ 300 tổ hợp
+NGUONG_SS4, HS_SS4, NGUONG_HOI4 = 300, 1.2, 5000
+B7_BAN4 = ("Dán từ hàng 9 trở xuống, không giới hạn số hàng. Mỗi hàng là một cặp nội lực. Thông số cột lấy ở sheet Report. "
+           "Bấm nút Tính; Esc để dừng giữa chừng. Mỗi tổ hợp tính bằng VBA, khoảng 0,07 giây. Từ 300 tổ hợp trở lên, Excel tự mở "
+           "thêm vài Excel ngầm để tính song song (ô I8); 1 200 tổ hợp khoảng nửa phút.")
+if BAN4:
+    cu4, da4 = "Mỗi tổ hợp tính lại toàn bộ bằng công thức Excel (sheet ẩn TinhCot_NL, TT_NL).", 0
+    for o in ops:
+        if o.get("o") == "foot" and o.get("sh") == RP and cu4 in o["v"]:
+            da4 += 1
+            o["v"] = o["v"].replace(cu4, "Mỗi tổ hợp tính bằng VBA chép đúng từng công thức của TinhCot, TT; tổ hợp nguy hiểm nhất "
+                                         "tính lại bằng công thức Excel (sheet ẩn TinhCot_NL, TT_NL) để đối chiếu.")
+        if o.get("sh") == NL and o.get("a") == "B7":
+            o["v"] = B7_BAN4
+    assert da4 == 1, "bản 4: không thấy chữ chân trang Report"
 
 spec = {"sheets_new": [NL, KQ, RP, TCQ, TTQ, BD], "hide": [TCQ, TTQ, BD], "ops": ops, "labels": LABELS,
         "widths": {RP: {"A": 12, "B": 40, "C": 16, "D": 13, "E": 13, "F": 9, "G": 34},
@@ -1063,6 +1082,12 @@ def vb_lit(m):
         parts.append('"' + buf + '"')
     return "(" + " & ".join(parts) + ")"
 
+
+if BAN4:
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import vba_ban4
+    VBA = vba_ban4.ap_dung(VBA, nguong_ss=NGUONG_SS4, hs_ss=HS_SS4, nguong_hoi=NGUONG_HOI4)
 
 lines = []
 for ln in VBA.splitlines():
