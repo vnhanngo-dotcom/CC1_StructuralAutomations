@@ -1,0 +1,8 @@
+[
+ {"ten":"Vach C14 Tret (Rsc 400)","TD_Loai":"Vách","TD_Cx":200,"TD_Cy":800,"TD_c":30,"TD_H":3000,"TD_PsiX":0.8,"TD_PsiY":0.8,"TD_Lb":350,"TD_nB":3,"TD_nG":2,"TD_dB":32,"TD_dG":32,"VL_CapBT":"B22.5","VL_Thep":"CB500-V","VL_gb1":1,"VL_gb3":0.85,"VL_NganHan":"Có","TD_PhiL":2,"TD_E0Hai":"Có","NL_N":2022.7027,"NL_M33":-13.26915,"NL_M22":211.72316},
+ {"ten":"Vach C14 Tret (Rsc 435)","VL_NganHan":"Không"},
+ {"ten":"Vach W1 Mezz-Story2","TD_Cx":200,"TD_Cy":5000,"TD_H":3400,"TD_Lb":1250,"TD_nB":12,"TD_nG":15,"TD_dB":16,"TD_dG":16,"VL_CapBT":"B30","VL_NganHan":"Có","NL_N":6506.1515,"NL_M33":-240.165,"NL_M22":245.624},
+ {"ten":"Cot C14 Base-Tret","TD_Loai":"Cột","TD_Cx":700,"TD_Cy":200,"TD_H":500,"TD_nX":7,"TD_nY":2,"TD_d":16,"VL_CapBT":"B22.5","VL_NganHan":"Không","NL_N":2229.8155,"NL_M33":-6.3235,"NL_M22":121.2994},
+ {"ten":"Cot C14 TangLung-Lau1","TD_H":3000,"NL_N":1652.7805,"NL_M33":-21.3113,"NL_M22":221.2516},
+ {"ten":"Cot keo","NL_N":-300,"NL_M33":20,"NL_M22":60}
+]
