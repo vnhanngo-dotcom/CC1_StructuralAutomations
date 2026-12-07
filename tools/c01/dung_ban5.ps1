@@ -13,3 +13,5 @@ foreach ($b in 1, 2, 3) {
     if ($LASTEXITCODE) { throw "Bước $b lỗi" }
 }
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\nap_noiluc_ban5.ps1" -Ban4 $Ban4 -Out $Out
+# trục X biểu đồ mặt cắt hiện tọa độ mép tiết diện (±Cx/2)
+& powershell -NoProfile -ExecutionPolicy Bypass -File "$here\them_truc_matcat.ps1" -File $Out
