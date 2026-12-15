@@ -1,0 +1,22 @@
+{
+  "ma": "<Mã, ví dụ D01>",
+  "tieu_chuan": "<Bộ và bản, ví dụ TCVN 5574:2018 | ACI 318-19 | AISC 360-22>",
+  "ten": "<Tên ca, ví dụ B1-1 Start, uon cot kep>",
+  "nguon": "tinh_tay | doc_lap | doi_chieu | du_an",
+  "nguon_chi_tiet": "<Tính tay của ai / chương trình nào / công cụ ngoài nào, bản nào / dự án nào>",
+  "ca_bien": false,
+  "dau_vao": {
+    "vat_lieu": {},
+    "tiet_dien": {},
+    "cot_thep": {},
+    "noi_luc": { "_quy_uoc": "đơn vị kN, kN·m; dấu theo ETABS (P âm là nén)" },
+    "tham_so": {}
+  },
+  "ket_qua": {
+    "<ten_dai_luong>": { "gia_tri": 0.0, "don_vi": "", "dung_sai": { "tuong_doi": 0.01 }, "ghi_chu": "" }
+  },
+  "nguoi_lap": "",
+  "ngay": "yyyy-mm-dd",
+  "nguoi_kiem": "",
+  "ghi_chu": ""
+}

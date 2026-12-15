@@ -1,0 +1,26 @@
+{
+  "ma": "C01",
+  "tieu_chuan": "TCVN 5574:2018",
+  "ten": "Vách C14 Trệt–Tầng Lửng 200x800, tổ hợp ULS05, tiết diện 0",
+  "nguon": "doc_lap",
+  "nguon_chi_tiet": "tools/c01/ndm_ref.py (mô hình biến dạng phi tuyến 8.1.2.7, lưới thớ 40x40), chạy lại 15/12/2026. Đối chiếu DCE AO27 = 0 ghi kèm, không dùng làm giá trị mong đợi",
+  "ca_bien": false,
+  "dau_vao": {
+    "vat_lieu": { "cap_be_tong": "B22.5", "Rb_tinh_MPa": 11.05, "Eb_MPa": 29000, "thep": "CB500", "Rs_MPa": 435, "Rsc_MPa": 435, "Es_MPa": 200000 },
+    "tiet_dien": { "loai": "vach", "t_mm": 200, "Lw_mm": 800, "Lb_vung_bien_mm": 350, "H_mm": 3000 },
+    "cot_thep": { "mo_ta": "16φ32, mỗi mặt 3 + 2 + 3", "n_bien_moi_vung": 3, "n_giua": 2, "d_bien_mm": 32, "d_giua_mm": 32, "c_bao_ve_mm": 30 },
+    "noi_luc": { "_quy_uoc": "N nén dương như tài liệu C01_01 mục 2.1; đổi sang dấu ETABS khi nhập bảng tính bản 5 (P = -N)", "N_kN": 2022.7, "M33_kNm": -13.27, "M22_kNm": 211.72 },
+    "tham_so": { "psi_x": 0.8, "psi_y": 0.8, "phiL": 2.0, "lech_tam_ngau_nhien_hai_phuong": "Có" }
+  },
+  "ket_qua": {
+    "M22_sao": { "gia_tri": 256.38, "don_vi": "kN·m", "dung_sai": { "tuong_doi": 0.002 }, "ghi_chu": "Uốn dọc ngoài mặt phẳng, η = 1,211" },
+    "M33_sao": { "gia_tri": 53.94, "don_vi": "kN·m", "dung_sai": { "tuong_doi": 0.002 }, "ghi_chu": "Trong mặt phẳng, η = 1" },
+    "FS": { "gia_tri": 0.9847, "don_vi": "-", "dung_sai": { "tuong_doi": 0.01 }, "ghi_chu": "Phương án (C). DCE AO27 = 0: 0,937; AO27 = 1: 1,074 (chỉ tham khảo)" },
+    "goc_truc_trung_hoa_do": { "gia_tri": 89.17, "don_vi": "độ", "dung_sai": { "tuyet_doi": 0.3 }, "ghi_chu": "" },
+    "x_mm": { "gia_tri": 123.0, "don_vi": "mm", "dung_sai": { "tuong_doi": 0.02 }, "ghi_chu": "" }
+  },
+  "nguoi_lap": "Claude (từ tài liệu C01_CotVach_01_SoSanhPhuongAn.md và ndm_ref.py)",
+  "ngay": "2026-12-15",
+  "nguoi_kiem": "",
+  "ghi_chu": "Ca mẫu cho định dạng. Giá trị mong đợi chỉ dùng chính thức sau khi Nhân chốt P1 (phương án C) và Huy kiểm lại."
+}
