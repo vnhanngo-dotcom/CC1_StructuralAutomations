@@ -196,6 +196,7 @@ D1–D12 của v1.2 còn hiệu lực ở phần không trái với v2.1 (xem `a
 | D22 | Đối chiếu: DCE Pro (TCVN), ETABS thiết kế (ACI, AISC), ví dụ mẫu đã công bố cho phần còn lại |
 | D23 | Phông: header Segoe UI, thân sheet Arial. Ô nhập chữ `#106B3C` nền `#F8F8F6` viền `#E0E0DC`. Dung sai thép ±3% tạm |
 | D24 | Phương án tính C01 TCVN do Huy chốt trong tài liệu phương pháp, Nhân duyệt ở G0 |
+| D25 | Bộ Mỹ: tải trọng và kiểm tra tổng thể theo ASCE 7-22 (chốt 15/12/2026) |
 
 ## 12. Còn mở
 

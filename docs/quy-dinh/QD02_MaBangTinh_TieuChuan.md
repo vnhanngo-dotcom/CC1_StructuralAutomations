@@ -54,7 +54,7 @@ Thêm, bỏ hay đổi đợt của một bảng tính: sửa mảng `ITEMS` tro
 | TCVN | TCVN 9386-1 | 2025 | Động đất |
 | TCVN | TCVN 9362 | 2026 | Nền nhà và công trình |
 | TCVN | TCVN 10304 | 2025 | Móng cọc |
-| ASCE | ASCE 7 | **22** (đề xuất, cùng thế hệ với AISC 360-22) | Tải trọng, tổng thể bộ Mỹ |
+| ASCE | ASCE 7 | **22** (chốt 15/12/2026) | Tải trọng, tổng thể bộ Mỹ |
 | TCVN | TCVN 5575 | 2024 | Cần xác nhận bản đã công bố |
 | ACI | ACI 318 | **19** (chốt 15/12/2026) | |
 | AISC | AISC 360 | **22** (chốt 15/12/2026) | Kèm AISC Steel Construction Manual 16th cho bảng tra tiết diện |
