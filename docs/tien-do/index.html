@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CC1 Structural Automation — Tiến độ</title>
+<meta name="claude:search" content="Trang theo dõi tiến độ dự án bảng tính kết cấu theo nhiều bộ tiêu chuẩn. Ma trận cổng phát triển G0 đến G5 cho từng bảng tính, danh sách việc của từng người với mức bằng chứng, các quyết định đang chờ và nhật ký duyệt hằng tuần. Giống một bảng kanban kèm ma trận trạng thái.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#3B3838,#e9ece9);--mu:light-dark(#888884,#9aa39d);--bd:light-dark(#E0E0DC,#2a352e);--g:#106B3C;--gd:#0A4F2C;--glt:light-dark(#E8F5EE,#163d27);--amb:light-dark(#FFF6E5,#3a3015);--ambt:light-dark(#8a6508,#f0c96a);--r:#FF3100;--rlt:light-dark(#FDEAE6,#3d1a12);--neu:light-dark(#F0F0EE,#1c2620);--bl:light-dark(#EAF1F8,#152536);--blt:light-dark(#1A5F9E,#8fbfe8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:600}
+header p{margin:0;opacity:.9}
+header a{color:#fff}
+h2{font-size:24px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 18px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+th{background:var(--neu);font-weight:600}
+.gate td.c{text-align:center;font-weight:600;font-size:14px;white-space:nowrap}
+.ok{background:var(--glt);color:var(--g)}.wip{background:var(--amb);color:var(--ambt)}.no{color:var(--mu)}.blk{background:var(--rlt);color:var(--r)}
+.chip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap}
+.Planned{background:var(--neu);color:var(--mu)}.Implemented{background:var(--bl);color:var(--blt)}.SelfChecked{background:var(--amb);color:var(--ambt)}.Reviewed,.Gate{background:var(--glt);color:var(--g)}.Blocked{background:var(--rlt);color:var(--r)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{border:1px solid var(--bd);border-radius:6px;padding:18px}
+.card h3{margin:0 0 2px;font-size:20px;font-weight:600}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--neu);margin:12px 0 6px}
+.bar span{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu)}
+.tasks td:first-child{white-space:nowrap;font-weight:600}
+.alt{background:var(--neu)}
+footer{color:var(--mu);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>CC1 Structural Automation — Tiến độ</h1>
+<p id="meta"></p>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Cổng phát triển theo bảng tính</h2>
+<p class="sub">G0 đặc tả · G1 chạy được · G2 ca kiểm chuẩn · G3 đối chiếu ngoài · G4 back-test · G5 phát hành. Chưa qua G3 thì không dùng để nộp hồ sơ.</p>
+<div class="scroll"><table class="gate"><thead><tr><th>Mã / bộ</th><th>Người</th><th>G0</th><th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>G5</th><th>Ghi chú</th></tr></thead><tbody id="gates"></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Việc theo người</h2>
+<p class="sub">Mức bằng chứng: Planned → Implemented → SelfChecked → Reviewed → Gx. Không có mức "xong".</p>
+<div class="people" id="people"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Chờ Nhân quyết</h2>
+<p class="sub">Các việc của Huy, Đức đang phụ thuộc những quyết định này.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Quyết định</th><th>Chặn việc</th></tr></thead><tbody id="asks"></tbody></table>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Nhật ký duyệt tuần</h2>
+<p class="sub">PR nộp trước 17:00 thứ Sáu, Nhân duyệt đầu tuần sau, squash merge vào main.</p>
+<table class="stack"><thead><tr><th>Tuần</th><th>Đã merge</th><th>Ghi chú</th></tr></thead><tbody id="weeks"></tbody></table>
+</div></section>
+
+<footer class="band"><div class="in">Nguồn: <code>docs/PhanCong.md</code> và <code>docs/tien-do/index.html</code> trong repo vnhanngo-dotcom/CC1_StructuralAutomations. Trang chỉ Claude cập nhật sau mỗi lần duyệt tuần.</div></footer>
+
+<script>
+{
+const UPDATED="15/12/2026", MAIN="c3a4740";
+// [mã/bộ, người, [G0..G5] với ok|wip|blk|no, chữ hiển thị, ghi chú]
+const GATES=[
+["D01 / TCVN","Huy",["wip","no","no","wip","no","no"],["Chờ duyệt","—","—","Sơ bộ","—","—"],"Bản 15 (tag D01-TCVN-b15). Đã đối chiếu DCE 3 bộ số; ca kiểm chưa có trong tests/"],
+["C01 / TCVN","Huy",["blk","no","no","wip","no","no"],["Chờ P1–P3","—","—","Đang làm","—","—"],"Bản 5 (tag C01-TCVN-b5). Python độc lập khớp tài liệu: FS 0,985 vách C14"],
+["P04 / TCVN","Huy",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Có bản nháp templates/_nhap"],
+["D01 / ACI","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Chờ chốt bản ACI 318"],
+["C01 / ACI","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],""],
+["K02 / AISC","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Chờ chốt bản AISC 360"],
+["K01, K03 / AISC","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],""]
+];
+// [ID, người, việc, mức, bị chặn bởi]
+const TASKS=[
+["H-01","Huy","Sắp xếp theo cấu trúc v2: templates/TCVN, docs/tinh-toan/TCVN, đường dẫn skill","Planned",""],
+["H-02","Huy","Đưa ca kiểm D01, C01 vào tests/cases/TCVN; bỏ phụ thuộc thư mục tạm","Planned",""],
+["H-03","Huy","C01: cập nhật phương pháp theo P1–P3 (G0)","Planned","N-02"],
+["H-04","Huy","C01: nhập tay trong TinhCot_NL","Planned",""],
+["H-05","Huy","D01: nhóm cột nhập tay trong TinhDam","Planned",""],
+["H-06","Huy","D01, C01: đổi tên sheet theo QD01, tự kiểm G1","Planned",""],
+["H-07","Huy","C01: rà VBA bản 5 (Excel ngầm, file tạm)","Planned",""],
+["H-08","Huy","P04 tải và tổ hợp (M1)","Planned",""],
+["H-09","Huy","S01 sàn TCVN","Planned",""],
+["D-01","Đức","Mục lục tiêu chuẩn ACI, AISC; đề xuất bản dùng","Planned",""],
+["D-02","Đức","ACI D01 dầm: tài liệu phương pháp (G0)","Planned","N-03"],
+["D-03","Đức","ACI D01 dầm: bảng tính (G1)","Planned",""],
+["D-04","Đức","ACI D01 dầm: ca kiểm (G2)","Planned",""],
+["D-05","Đức","ACI C01 cột: phương pháp nén uốn hai phương (G0)","Planned",""],
+["D-06","Đức","AISC K02 dầm thép: tài liệu phương pháp (G0)","Planned","N-03"],
+["D-07","Đức","AISC K02: bảng tính, ca kiểm (G1, G2)","Planned",""],
+["D-08","Đức","AISC K01, K03: kéo, nén, nén uốn","Planned",""]
+];
+const ASKS=[
+["N-01","Cài GitHub: nhánh mặc định main, bảo vệ main, mời Huy và Đức","Mọi PR"],
+["N-02","Chốt phương pháp C01 TCVN (câu P1–P3)","H-03"],
+["N-03","Chốt phông, màu ô nhập; bản ACI 318 và AISC 360","D-02, D-06"],
+["N-04","Chọn dự án back-test: một TCVN, một ACI/AISC","Cổng G4"]
+];
+const WEEKS=[
+["2026-W51","Khung quy định v2.0 (Nhân)","Bắt đầu quy trình duyệt tuần"]
+];
+const LV=["Planned","Implemented","SelfChecked","Reviewed","Gate"];
+const COL={Planned:"var(--bd)",Implemented:"var(--blt)",SelfChecked:"#B8860B",Reviewed:"var(--g)",Gate:"var(--gd)"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("meta").textContent=`Cập nhật ${UPDATED} · main ${MAIN} · TCVN: Huy · ACI, AISC: Đức · Duyệt: Nhân`;
+document.getElementById("gates").innerHTML=GATES.map(([m,p,s,t,n])=>`<tr><td><b>${esc(m)}</b></td><td>${esc(p)}</td>${s.map((k,i)=>`<td class="c ${k}">${esc(t[i])}</td>`).join("")}<td>${esc(n)}</td></tr>`).join("");
+const people=[["Huy","Bộ TCVN","H-"],["Đức","Bộ ACI 318, AISC 360","D-"]];
+document.getElementById("people").innerHTML=people.map(([n,r,pre])=>{
+ const ts=TASKS.filter(t=>t[0].startsWith(pre));
+ const cnt=LV.map(l=>ts.filter(t=>t[3]===l).length);
+ const bar=cnt.map((c,i)=>c?`<span style="width:${c/ts.length*100}%;background:${COL[LV[i]]}"></span>`:"").join("");
+ const leg=LV.map((l,i)=>`<span>${l}: ${cnt[i]}</span>`).join("");
+ const rows=ts.map(([id,,v,l,b])=>`<tr><td>${esc(id)}</td><td>${esc(v)}</td><td>${b?`<span class="chip Blocked">chờ ${esc(b)}</span>`:`<span class="chip ${esc(l)}">${esc(l)}</span>`}</td></tr>`).join("");
+ return `<div class="card"><h3>${esc(n)}</h3><div class="sub" style="margin:0">${esc(r)} · ${ts.length} việc</div><div class="bar">${bar}</div><div class="legend">${leg}</div><div class="scroll"><table class="tasks" style="margin-top:12px"><tbody>${rows}</tbody></table></div></div>`;
+}).join("");
+document.getElementById("asks").innerHTML=ASKS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+document.getElementById("weeks").innerHTML=WEEKS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+}
+</script>
+</body>
+</html>
