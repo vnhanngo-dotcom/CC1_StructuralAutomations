@@ -1,14 +1,22 @@
 # QD02 — Mã bảng tính và bộ tiêu chuẩn
 
-> Bản v2.0, 15/12/2026. Thêm mã mới phải qua PR và Nhân duyệt. Không dùng lại mã đã bỏ.
+> Bản v2.1, 15/12/2026. Thêm mã mới phải qua PR và Nhân duyệt. Không dùng lại mã, số đã bỏ.
+> Danh sách đầy đủ kèm tên file: sheet `DanhMuc` trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx` (sinh từ `tools/danh_muc_bang_tinh.py`; sửa danh mục thì sửa script rồi chạy lại).
 
 ## 1. Quy tắc mã
 
 `<Mã>` = nhóm cấu kiện + số thứ tự hai chữ số. Cùng một mã ở các bộ tiêu chuẩn khác nhau là **cùng loại cấu kiện**, khác công thức:
 
-`D01` + `TCVN` → `D01_TCVN_Dam.xlsx` · `D01` + `ACI` → `D01_ACI_Beam.xlsx`
+Mỗi cặp (mã, bộ) có một **số 4 chữ số** dùng trong tên file ISO 19650 (kiến trúc mục 5): nhóm + bộ + thứ tự.
 
-Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết tiếng Anh.
+| Chữ số 1: nhóm | 0 chung · 1 dầm (D) · 2 cột vách (C) · 3 sàn (S) · 4 móng, cọc (M) · 5 thép (K) |
+|---|---|
+| **Chữ số 2: bộ** | 0 chung · 1 TCVN · 2 ACI/ASCE · 3 AISC |
+| **Hai số cuối** | Số thứ tự trong nhóm, theo số của mã (D01 → 01, M03 → 03) |
+
+`D01` + `TCVN` → `XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx` · `D01` + `ACI` → `XXX-CC1-XX-XX-CA-S-1201_RCBeam.xlsx`
+
+Mô tả: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết tiếng Anh.
 
 ## 2. Danh mục
 
@@ -16,7 +24,9 @@ Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết
 
 | Mã | Nội dung | TCVN | ACI / ASCE |
 |---|---|---|---|
-| P04 | Tải trọng và tổ hợp | Huy (nháp: `templates/_nhap/P04_TaiTrong_ToHop_nhap.xlsx`) | Khi dự án yêu cầu |
+| 0001 | Mẫu khởi tạo bảng tính (dùng chung) | Huy dựng | Đức dùng lại |
+| 0002 | Mẫu đối chiếu công cụ ngoài | Huy dựng | Đức dùng lại |
+| P04 | Tải trọng và tổ hợp | Huy, số 0101 (nháp: `templates/_nhap/P04_TaiTrong_ToHop_nhap.xlsx`) | Khi dự án yêu cầu, số 0201 |
 
 ### 2.2 Bê tông cốt thép
 
@@ -26,18 +36,19 @@ Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết
 | C01 | Cột, vách: nén uốn xiên, uốn dọc | Huy — đang có (bản 5) | Đức |
 | S01 | Sàn: uốn, chọc thủng, võng | Huy | Đức |
 | M01 | Móng đơn, móng băng | Huy | Đức |
-| M02 | Đài cọc | Huy | Đức |
+| M02 | Đài cọc | Huy | Đức (sau v2) |
+| M03 | Sức chịu tải cọc (TCVN 10304:2025) | Huy | — |
 
 ### 2.3 Kết cấu thép
 
 | Mã | Cấu kiện | AISC 360-22 | TCVN 5575:2024 |
 |---|---|---|---|
 | K01 | Cấu kiện chịu kéo, chịu nén đúng tâm | Đức | Sau |
-| K02 | Cấu kiện chịu uốn (dầm) | Đức | Sau |
+| K02 | Cấu kiện chịu uốn (dầm) | Đức | v3 |
 | K03 | Cấu kiện nén uốn, kéo uốn | Đức | Sau |
-| K04 | Liên kết bu lông | Đức | Sau |
-| K05 | Liên kết hàn | Đức | Sau |
-| K06 | Bản đế chân cột, bu lông neo | Đức | Sau |
+| K04 | Liên kết bu lông | Đức (sau v2) | Sau |
+| K05 | Liên kết hàn | Đức (sau v2) | Sau |
+| K06 | Bản đế chân cột, bu lông neo | Đức (sau v2) | Sau |
 
 Thứ tự ưu tiên trong mỗi bộ do Nhân chốt ở `PhanCong.md`. Đức: ACI D01 trước, rồi ACI C01, sau đó AISC.
 

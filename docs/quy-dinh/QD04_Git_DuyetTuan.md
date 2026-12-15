@@ -1,6 +1,6 @@
 # QD04 — Quy trình git và duyệt hằng tuần
 
-> Bản v2.0, 15/12/2026. Repo: `vnhanngo-dotcom/CC1_StructuralAutomations`.
+> Bản v2.1, 15/12/2026. Repo: `vnhanngo-dotcom/CC1_StructuralAutomations`.
 
 ## 1. Nhánh
 
@@ -40,8 +40,8 @@
 
 ## 4. Phiên bản bảng tính
 
-- Sau khi merge thay đổi bảng tính, Nhân gắn tag `<Mã>-<TC>-b<N>` (ví dụ `C01-TCVN-b6`). `N` tăng 1 mỗi lần phát hành, trùng `BT_Rev` trong file.
-- Trong `templates/<TC>/` chỉ giữ **một** file mỗi mã. Bản cũ lấy từ tag (`git show <tag>:<đường dẫn>`).
+- Khi một bảng tính qua G5, Nhân gắn tag `<Số>-<Lần sửa>` (ví dụ `1101-C01`), trùng `BT_Rev` trong file. Trong quá trình phát triển, `BT_Rev` là `P01`, `P02`…; tag cũ `D01-TCVN-b15`, `C01-TCVN-b5` giữ làm lịch sử.
+- Trong `templates/<TC>/` chỉ giữ **một** file mỗi số. Bản cũ lấy từ tag (`git show <tag>:<đường dẫn>`).
 - File Excel là nhị phân, git không so khác được: PR thay bảng tính phải kèm **danh sách thay đổi** (sheet, ô, công thức) trong mô tả PR và kết quả so từng ô với bản trước (công cụ `tools/d01/xl_dump.py`).
 
 ## 5. Cài đặt GitHub (Nhân làm một lần)

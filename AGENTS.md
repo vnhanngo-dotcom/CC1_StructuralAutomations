@@ -5,7 +5,7 @@ Hướng dẫn cho người và coding agent (Claude Code, Codex…) khi làm vi
 
 ## Đọc theo thứ tự
 
-1. `docs/KienTruc_CC1-StructuralAutomation.md` (v2.0) — kiến trúc, nguyên tắc, cổng, lộ trình. **Nguồn chân lý duy nhất.** Bản `docs/archive/` chỉ để tra.
+1. `docs/KienTruc_CC1-StructuralAutomation.md` (v2.1, bản chốt) — phạm vi, nguyên tắc, đặt tên ISO 19650, cổng, lộ trình. **Nguồn chân lý duy nhất.** Bản `docs/archive/` chỉ để tra. Danh mục bảng tính: `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`.
 2. `docs/PhanCong.md` — ai làm gì, việc đang mở, trạng thái cổng.
 3. `docs/quy-dinh/`:
    - `QD01_BangTinh_Excel.md` — mọi bảng tính Excel.

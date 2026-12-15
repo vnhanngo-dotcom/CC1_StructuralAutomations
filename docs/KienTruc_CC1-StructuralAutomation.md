@@ -1,247 +1,208 @@
-# CC1 Structural Automation — Kiến trúc (v2.0)
+# CC1 Structural Automation — Kiến trúc (v2.1, bản chốt)
 
-> Trạng thái: **bản chốt hướng v2.0, ngày 15/12/2026**. Thay cho v1.2 (lưu ở `archive/KienTruc_v1.2.md`).
-> Người duyệt: Nhân. Người thực hiện: Huy (bộ TCVN), Đức (bộ ACI, AISC). Chi tiết phân công: [`PhanCong.md`](PhanCong.md).
-> Số liệu ghi "đề xuất" chốt sau back-test.
+> Trạng thái: **đã chốt ngày 15/12/2026** (Nhân). Thay v2.0 cùng ngày và v1.2 (lưu ở `archive/KienTruc_v1.2.md`).
+> Người thực hiện: Huy (bộ TCVN), Đức (bộ ACI 318-19, AISC 360-22). Việc cụ thể: [`PhanCong.md`](PhanCong.md).
+> Danh mục bảng tính, quy tắc đặt tên, ứng dụng, lộ trình dạng bảng: [`XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`](XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx) (sinh bằng `tools/danh_muc_bang_tinh.py`).
 
-**Thay đổi v2.0 so với v1.2:**
+**Thay đổi v2.1 so với v2.0:**
 
-1. **Nhiều bộ tiêu chuẩn chạy song song:** TCVN (Huy), ACI 318-19 và AISC 360-22 (Đức). Thêm **kết cấu thép** vào phạm vi (v1.2 để ngoài).
-2. **Không có AI trong khâu tính.** AI chỉ giúp viết công cụ và soạn văn. Mọi con số trong hồ sơ do công thức Excel hoặc code cố định sinh ra (mục 2).
-3. **Kiểm ba tầng** T1 / T2 / T3 và **nhập tay ngay trên bảng tính chính** (mục 6).
-4. **Cổng phát triển G0–G5** cho từng bảng tính, tách khỏi **Cổng thiết kế 1–4** của từng dự án (mục 7).
-5. Ghi nhận **giai đoạn E (Excel thuần)** đang làm. Engine .NET là **giai đoạn N**, làm sau khi phương pháp đã chốt (mục 4).
-6. Quy trình nhánh git và **duyệt hằng tuần** vào `main` (quy định [`QD04`](quy-dinh/QD04_Git_DuyetTuan.md)).
+1. **Phạm vi v2 = thư viện bảng tính cấu kiện.** Dây chuyền tự động của v1.2 (dựng mô hình, tối ưu, thuyết minh Word, bản vẽ, Revit, `00_HoSoDuAn`, Cổng thiết kế 1–4) chuyển sang **hướng v3**, không tính vào tiến độ v2.
+2. **v2 chỉ dùng Excel.** Engine C# và Excel-DNA để v3.
+3. **Đặt tên file theo ISO 19650** (mục 5), mã dự án để `XXX` trong thư viện.
+4. **Công cụ đối chiếu:** DCE Pro (TCVN), ETABS module thiết kế (ACI, AISC), ví dụ mẫu đã công bố cho phần ETABS không làm.
+5. Lộ trình có mốc thời gian (mục 9).
 
 ---
 
-## 1. Mục tiêu và phạm vi
+## 1. Mục tiêu và phạm vi v2
 
-**Đầu vào:** bản vẽ kiến trúc, công năng, yêu cầu tải trọng, mô hình ETABS/SAFE/SAP2000.
-**Đầu ra:** bảng tính cấu kiện, thuyết minh, dữ liệu thép cho bản vẽ và Revit (CC1-Rebar, CC1-AS).
+**Sản phẩm v2:** bộ bảng tính Excel cấu kiện theo ba bộ tiêu chuẩn, kiểm tay được, chạy không cần AI, có ca kiểm chuẩn và đối chiếu công cụ ngoài, dùng được cho dự án thật sau khi qua cổng.
 
-| Phạm vi v2 | Bộ TCVN (Huy) | Bộ ACI 318-19 / AISC 360-22 (Đức) |
+| | Bộ TCVN (Huy) | Bộ ACI 318-19 / AISC 360-22 (Đức) |
 |---|---|---|
-| Bê tông cốt thép | TCVN 5574:2018: dầm, cột–vách, sàn, móng | ACI 318-19: dầm, cột–vách, sàn, móng |
-| Kết cấu thép | TCVN 5575:2024 (sau) | AISC 360-22: cấu kiện chịu kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
-| Tải và tổ hợp | TCVN 2737:2023, TCVN 9386:2025 | ASCE 7 (chỉ khi dự án yêu cầu) |
+| Bê tông cốt thép | TCVN 5574:2018: dầm, cột–vách, sàn, móng, đài cọc; TCVN 10304:2025: sức chịu tải cọc | ACI 318-19: dầm, cột–vách, sàn, móng, đài cọc |
+| Kết cấu thép | TCVN 5575:2024 (v3) | AISC 360-22: kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
+| Tải và tổ hợp | P04 theo TCVN 2737:2023 | ASCE 7 khi dự án yêu cầu |
 
-**Ngoài phạm vi v2:** tính phần tử hữu hạn riêng (dùng phần mềm CSI), móng bè phức tạp (làm tay, nhập kết quả vào), thiết kế kháng chấn chi tiết theo ACI chương 18 và AISC 341 (để v3).
+Danh sách đủ 22 bảng tính, mã, số, ưu tiên: sheet `DanhMuc` của file danh mục.
+
+**Đầu vào của bảng tính:** bảng nội lực xuất từ ETABS (dán nguyên), kích thước, thép, vật liệu do kỹ sư nhập.
+
+**Ngoài phạm vi v2 (hướng v3):** dựng mô hình ETABS, tối ưu tiết diện, sinh tổ hợp và ghi vào ETABS, file trung tâm `00_HoSoDuAn` và mã băm chống sửa, thuyết minh Word, bản vẽ, Revit (CC1-Rebar, CC1-AS), engine C# và Excel-DNA, kháng chấn chi tiết (ACI 18, AISC 341), TCVN 5575.
 
 ---
 
 ## 2. Chín nguyên tắc
 
-1. **Một nguồn sự thật.** Hồ sơ dự án là bộ file Excel của dự án. Sản phẩm khác sinh từ đó.
-2. **Chia vai rõ.** Công cụ tính (xác định, lặp lại được). Kỹ sư quyết định. Claude chỉ đề xuất và soạn văn.
+1. **Bảng tính là sản phẩm.** Mỗi file mở, tính, in được độc lập, không liên kết sang file khác.
+2. **Chia vai rõ.** Công thức tính (xác định, lặp lại được). Kỹ sư quyết định. Claude chỉ hỗ trợ phát triển.
 3. **Claude không tính số cuối và không kết luận đạt hay không đạt.**
-4. **Không có AI trong khâu tính.** Không có AI thì bảng tính vẫn chạy, vẫn sửa được, vẫn kiểm được. Tiêu chí kiểm: một kỹ sư không dùng AI đọc tài liệu phương pháp và tự sửa được công thức.
-5. **Kiểm tay được.** Mọi kết quả có đường kiểm: nhập tay vào chính bảng tính, thấy từng bước có công thức, điều khoản (mục 6).
-6. **Mọi đề xuất và quyết định được ghi lại** (đầu vào, đề xuất, lý do, quyết định, người, thời điểm).
-7. **Đổi ngược dòng thì các bước sau thành "cũ"** và phải sinh lại.
-8. **Duyệt theo ngoại lệ**, không duyệt toàn bộ.
-9. **Chạy không giao diện (headless)** từ giai đoạn N: mọi bước gọi được bằng dòng lệnh.
+4. **Không có AI trong khâu tính.** Không có AI thì bảng tính vẫn chạy, vẫn sửa được, vẫn kiểm được. Tiêu chí: một kỹ sư không dùng AI đọc tài liệu phương pháp và tự sửa được công thức.
+5. **Kiểm tay được.** Nhập tay vào chính bảng tính, thấy từng bước có công thức, điều khoản (mục 4).
+6. **Mọi lựa chọn phương pháp được ghi lại** trong tài liệu phương pháp: phương án, lý do, người chốt, ngày.
+7. **Một bảng tính, một bộ tiêu chuẩn, một bản tiêu chuẩn.**
+8. **Duyệt theo ngoại lệ.** Kết quả có cờ (Not OK, KIỂM LẠI, FS thấp, TAY) để kỹ sư xem đúng chỗ.
+9. **Thay đổi đi qua PR**, Nhân duyệt hằng tuần (QD04).
 
 ---
 
-## 3. Kiến trúc tổng thể
+## 3. Gói tiêu chuẩn
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ L5  Giao diện: Excel (ribbon ở giai đoạn N) · Gói duyệt · CLI │
-├──────────────────────────────────────────────────────────────┤
-│ L4  Lớp Claude: đề xuất, giải thích, soạn thuyết minh        │
-│     (ngoài khâu tính; đầu ra luôn chờ kỹ sư quyết)           │
-├──────────────────────────────────────────────────────────────┤
-│ L3  Điều phối: giai đoạn, Cổng thiết kế 1–4, nhật ký         │
-├───────────────┬──────────────────────────┬───────────────────┤
-│ L2  Bộ nối    │ CSI · Excel · CAD        │ Revit · Word      │
-├───────────────┴──────────────────────────┴───────────────────┤
-│ L1  Core: tính toán thuần theo GÓI TIÊU CHUẨN                │
-│     TCVN │ ACI │ AISC  (không biết Excel/CSI/CAD)            │
-├──────────────────────────────────────────────────────────────┤
-│ L0  Hồ sơ dự án = bộ Excel theo dự án (nguồn duy nhất)       │
-└──────────────────────────────────────────────────────────────┘
-```
+Mỗi bộ tiêu chuẩn là một gói độc lập gồm 4 phần:
 
-### 3.1 Gói tiêu chuẩn
-
-Mỗi bộ tiêu chuẩn là **một gói độc lập** gồm 4 phần, nằm ở các thư mục cùng tên:
-
-| Phần | Thư mục | Ví dụ TCVN | Ví dụ ACI |
-|---|---|---|---|
-| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `D01_Dam_01_CongThuc_Uon.md` | `D01_Beam_01_Flexure.md` |
-| Bảng tính | `templates/<TC>/` | `D01_TCVN_Dam.xlsx` | `D01_ACI_Beam.xlsx` |
-| Ca kiểm chuẩn | `tests/cases/<TC>/<Mã>/` | `C14_Tret_TangLung.json` | |
-| Công cụ sinh, vá, kiểm | `tools/<tc>/` | `tools/c01/`, `tools/d01/` | `tools/aci/` |
-
-`<TC>` ∈ `TCVN`, `ACI`, `AISC`. Hai gói **không dùng chung công thức**. Chỉ dùng chung: header Excel, quy ước đơn vị và dấu, định dạng ca kiểm, quy trình cổng. Mã bảng tính theo [`QD02`](quy-dinh/QD02_MaBangTinh_TieuChuan.md).
-
-**Đơn vị:** gói TCVN và ACI, AISC đều nhập, hiển thị theo SI (kN, kN·m, mm, MPa). Khi tiêu chuẩn Mỹ cho công thức theo đơn vị Anh (psi, in), bảng tính đổi đơn vị **trong cột trung gian có ghi rõ**, không bắt người dùng nhập đơn vị Anh. Ngoại lệ phải ghi trong tài liệu phương pháp.
-
----
-
-## 4. Hai giai đoạn công nghệ
-
-| | Giai đoạn E (đang làm) | Giai đoạn N (sau) |
+| Phần | Thư mục | Ví dụ |
 |---|---|---|
-| Phần tính | Công thức Excel thuần trong file `.xlsx` | Engine C# `netstandard2.0` (L1) |
-| Nhiều tổ hợp | Công thức kéo theo hàng. VBA chỉ khi được duyệt (QD01 mục 6) | Engine tính, ghi kết quả vào Excel |
-| Kiểm | Ca kiểm chuẩn chạy bằng script COM | `dotnet test` trên cùng ca kiểm |
-| Giao diện | Excel | Excel-DNA (ribbon, hàm UDF) |
+| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `docs/tinh-toan/TCVN/D01_Dam_01_CongThuc_Uon.md` |
+| Bảng tính mẫu | `templates/<TC>/` | `templates/TCVN/XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx` |
+| Ca kiểm chuẩn | `tests/cases/<TC>/<Mã>/` | `tests/cases/TCVN/C01/C14_Tret_TangLung.json` |
+| Công cụ sinh, vá | `tools/<mã hoặc tc>/` | `tools/c01/`, `tools/d01/`, `tools/aci/` |
 
-**Quy tắc chuyển giai đoạn:**
-- Bảng tính chỉ chuyển sang N khi đã qua **G3** (mục 7.1): phương pháp đã chốt và đã khớp đối chiếu.
-- Engine phải cho kết quả **trùng** bảng tính giai đoạn E trên toàn bộ ca kiểm (dung sai số học 1e-6 tương đối).
-- Sau khi chuyển, bảng tính vẫn giữ **sheet `TT_*` bằng công thức** cho tổ hợp nguy hiểm nhất. Đây là tầng kiểm T2, không bỏ.
-- Ngôn ngữ: Core VB.NET có sẵn của KCTool giữ nguyên. Phần mới viết C#.
+`<TC>` ∈ `TCVN`, `ACI`, `AISC`. Các gói **không dùng chung công thức**. Dùng chung: file khởi tạo `0001_MauBangTinh`, header, quy ước đơn vị và dấu, định dạng ca kiểm, công cụ kiểm (`tools/kiem/`), quy trình cổng.
 
----
-
-## 5. Hồ sơ dự án = bộ Excel (L0)
-
-Giữ nguyên v1.2 mục 4: bộ file theo dự án (`00_HoSoDuAn`, `P04_TaiTrong_ToHop`, bảng tính theo mã, `DoiChieu_*`), chủ dữ liệu, mã băm chống sửa sau khi chốt, lan truyền "cũ".
-
-Quy định chi tiết cho **mọi file Excel** nằm ở [`QD01_BangTinh_Excel.md`](quy-dinh/QD01_BangTinh_Excel.md): tên sheet, header 6 mục (đã chốt từ v1.2), ô nhập, nhập tay, vùng tên, đơn vị, dấu, định dạng, in.
+**Đơn vị:** mọi bộ nhập và hiển thị SI (kN, kN·m, mm, m, MPa, mm², cm²). Công thức Mỹ theo đơn vị Anh được đổi trong cột trung gian có ghi rõ.
+**Dấu:** nội lực nhập theo dấu ETABS (P âm là nén); bảng tính tự đổi dấu ở hàng có ghi rõ.
 
 ---
 
-## 6. Kiểm ba tầng và nhập tay
+## 4. Kiểm ba tầng và nhập tay
 
-| Tầng | Công cụ | Dùng để | Ai kiểm |
-|---|---|---|---|
-| **T1 – Kiểm nhanh** | Phương pháp đơn giản ngay trong bảng tính (ví dụ nội lực giới hạn 8.1.2.4 từng phương; ACI: khối Whitney một phương) | Bắt sai lệch lớn: sai số liệu, sai đơn vị | Kỹ sư |
-| **T2 – Excel trong suốt** | Sheet `TT_*` / `TM_*` hiện từng bước cho một cấu kiện, một tổ hợp: ký hiệu, công thức, giá trị, điều khoản | Kiểm chi tiết, làm thuyết minh | Kỹ sư |
-| **T3 – Tính hàng loạt** | Công thức theo hàng (giai đoạn E) hoặc engine (giai đoạn N) | Mọi tổ hợp, mọi cấu kiện | Ca kiểm tự động |
+| Tầng | Công cụ | Dùng để |
+|---|---|---|
+| **T1 – Kiểm nhanh** | Phương pháp đơn giản ngay trong bảng tính (ví dụ nội lực giới hạn 8.1.2.4 từng phương; ACI: khối Whitney một phương) | Bắt sai lệch lớn, sai đơn vị |
+| **T2 – Trình bày từng bước** | Sheet `TM_*` cho một cấu kiện, một tổ hợp: ký hiệu, công thức, giá trị, điều khoản | Kiểm chi tiết, in thuyết minh |
+| **T3 – Tính theo hàng** | Sheet `TT_*`, mỗi cấu kiện hoặc tổ hợp một hàng | Mọi cấu kiện, mọi tổ hợp |
 
-**Khớp giữa các tầng:** T3 = T2 trên cùng ca (gần như tuyệt đối). T3 so T1 nằm trong khoảng lệch đã ghi trong tài liệu phương pháp. T3 so công cụ ngoài nằm trong dung sai đã ghi.
+T3 = T2 trên cùng ca (gần như tuyệt đối); T3 so T1 trong khoảng lệch ghi ở tài liệu phương pháp; T3 so công cụ ngoài trong dung sai đã ghi.
 
-**Nhập tay trên chính bảng tính** (QD01 mục 5): mỗi ô lấy số tự động (kích thước, thép, nội lực) có ô **Nhập tay** đi kèm. Để trống thì dùng số tự động, gõ số thì dùng số tay. Ô tay có số tự đổi màu và hiện chữ **TAY**. Có công tắc chung *Dùng số nhập tay: Có/Không*. Header báo số ô tay đang dùng. Không tách file kiểm riêng.
+**Nhập tay trên chính bảng tính** (QD01 mục 5): mỗi ô lấy số tự động có ô Nhập tay đi kèm; ô tay có số tự đổi màu và hiện **TAY**; công tắc chung *Dùng số nhập tay*; header báo số ô tay. Không tách file kiểm riêng.
+
+**Nhiều tổ hợp:** v2 dùng công thức theo hàng. VBA chỉ khi Nhân duyệt (QD01 mục 6). Chấp nhận chậm khi nhiều tổ hợp; tăng tốc bằng engine là việc của v3.
 
 ---
 
-## 7. Cổng
+## 5. Đặt tên file theo ISO 19650
 
-### 7.1 Cổng phát triển G0–G5 (cho mỗi bảng tính, mỗi bộ tiêu chuẩn)
+ISO 19650-2 không tự quy định mã; cấu trúc theo phụ lục quốc gia Anh bản 2021. Việt Nam chưa có tiêu chuẩn đặt tên riêng (QĐ 348/QĐ-BXD là hướng dẫn chung; TCVN chuyển dịch ISO 19650-2 đang ở dạng dự thảo).
 
-Chi tiết tiêu chí và bằng chứng: [`QD03_Cong_KiemTra.md`](quy-dinh/QD03_Cong_KiemTra.md).
+```
+<Dự án>-<Đơn vị>-<Khối>-<Tầng>-<Loại>-<Bộ môn>-<Số>_<MoTa>.xlsx
+  XXX  -  CC1   -  XX  -  XX  -  CA  -   S    - 1101_DamBTCT.xlsx
+```
+
+| Trường | Giá trị |
+|---|---|
+| Dự án | Mã theo BEP của dự án; `XXX` cho file mẫu trong thư viện |
+| Đơn vị thực hiện | `CC1` |
+| Khối (phân chia chức năng) | `XX` không áp dụng (file mẫu), `ZZ` nhiều khối, hoặc mã khối |
+| Tầng (phân chia không gian) | `XX` không áp dụng, `ZZ` nhiều tầng, hoặc mã tầng |
+| Loại | `CA` bản tính; `SH` bảng danh mục |
+| Bộ môn | `S` kết cấu |
+| Số | 4 chữ số: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép) + bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC) + 2 số thứ tự |
+| `_MoTa` | Không phải trường ISO. Không dấu, không khoảng trắng, không gạch ngang, viết hoa chữ đầu mỗi từ, ≤ 30 ký tự; TCVN tiếng Việt, ACI/AISC tiếng Anh |
+
+**Trạng thái và lần sửa không nằm trong tên**, ghi ở `00_ThongTin` (vùng tên `BT_TrangThai`, `BT_Rev`): trạng thái `S0` đang làm, `S3` gửi kiểm, `A1` phê duyệt; lần sửa `P01.01` đang làm, `P01` chia sẻ, `C01` phát hành.
+
+> Mã `CA`, `SH`, `S`, mã trạng thái và lần sửa theo cách dùng phổ biến của phụ lục Anh, **chưa đối chiếu bản phụ lục gốc của BSI**. Dự án có BEP quy định khác thì theo BEP.
+
+---
+
+## 6. Cổng phát triển G0–G5
+
+Chi tiết: [`QD03_Cong_KiemTra.md`](quy-dinh/QD03_Cong_KiemTra.md).
 
 | Cổng | Tên | Qua cổng khi |
 |---|---|---|
-| **G0** | Đặc tả phương pháp | Tài liệu phương pháp theo mẫu, đủ điều khoản, ký hiệu, đơn vị; Nhân duyệt các lựa chọn phương pháp |
-| **G1** | Bảng tính chạy | Đúng QD01 (header, sheet, ô nhập, nhập tay); không ô lỗi; có T1, T2 |
-| **G2** | Ca kiểm chuẩn | Ít nhất 3 ca tính tay hoặc tính độc lập trong `tests/cases/`, khớp dung sai; có ca biên |
-| **G3** | Đối chiếu ngoài | Khớp một công cụ ngoài (DCE, ETABS design, spColumn, RAM, IDEA StatiCa…) trên ít nhất 1 bộ số dự án; mọi chênh lệch có giải thích |
-| **G4** | Back-test | Chạy trên một dự án đã hoàn thành, sai số thép trong ngưỡng ±3% (tạm, chốt lại sau back-test) |
-| **G5** | Phát hành | Merge vào `main`, gắn tag, cập nhật tracker; được dùng cho dự án thật |
+| **G0** | Đặc tả phương pháp | Tài liệu theo mẫu; Nhân duyệt các lựa chọn phương pháp |
+| **G1** | Bảng tính chạy | Đúng QD01 (tên, header, sheet, ô nhập, nhập tay); không ô lỗi; có T1, T2 |
+| **G2** | Ca kiểm chuẩn | ≥ 3 ca tính tay hoặc độc lập, có ca biên, khớp dung sai |
+| **G3** | Đối chiếu ngoài | Khớp công cụ ngoài (mục 7) trên ≥ 1 bộ số dự án; chênh lệch có giải thích |
+| **G4** | Back-test | Dự án đã hoàn thành; thép chênh ±3% (tạm, chốt lại sau back-test) |
+| **G5** | Phát hành | Merge `main`, gắn tag, lần sửa `C01`… |
 
-Bảng tính **chưa qua G3 không được dùng để nộp hồ sơ**, chỉ dùng thử song song với cách làm hiện có.
-
-### 7.2 Mức bằng chứng khi báo tiến độ
-
-Không dùng chữ "xong" chung chung. Mỗi việc báo theo một mức: **Planned → Implemented → SelfChecked (tự kiểm, có log) → Reviewed (Nhân duyệt PR) → Gate Gx đạt**. Tick đủ việc con không tự động nghĩa là qua cổng.
-
-### 7.3 Cổng thiết kế 1–4 (cho mỗi dự án dùng hệ thống)
-
-Giữ nguyên v1.2 mục 5: Cổng 1 chọn phương án, chốt Cơ sở thiết kế; Cổng 2 duyệt tiết diện và ứng xử tổng thể; Cổng 3 duyệt theo ngoại lệ và bản ghi kiểm tay; Cổng 4 duyệt xuất hồ sơ. Tự dừng khi lỗi cứng.
+Chưa qua G3 thì không dùng để nộp hồ sơ. Mức báo tiến độ: Planned → Implemented → SelfChecked → Reviewed → Gx; không dùng chữ "xong".
 
 ---
 
-## 8. Tải và tổ hợp
+## 7. Công cụ ngoài chỉ để đối chiếu
 
-Giữ nguyên v1.2 mục 6 (Load Register, tổ hợp sinh từ quy tắc, ghi đè có lý do, vòng hai lượt). Bộ ACI/AISC chỉ dùng tổ hợp ASCE 7 khi dự án yêu cầu. Mặc định nhận tổ hợp từ ETABS.
+| Bộ | Công cụ đối chiếu (có bản quyền) | Phần không có công cụ |
+|---|---|---|
+| TCVN | DCE Pro | Cọc M03: ví dụ tính tay đã công bố hoặc hồ sơ dự án cũ |
+| ACI 318-19 | ETABS module thiết kế bê tông (dầm, cột, vách) | Sàn, móng, đài: ví dụ mẫu trong tài liệu ACI đã công bố |
+| AISC 360-22 | ETABS module thiết kế thép (cấu kiện) | Liên kết, bản đế (K04–K06): AISC Design Examples |
 
-## 9. Tối ưu tiết diện và kiểm tra tổng thể
+Không điều khiển tự động, không chép mã, template, macro của công cụ ngoài. Kết quả đối chiếu ghi vào ca kiểm có `nguon = "doi_chieu"` hoặc file `0002_MauDoiChieu`.
 
-Giữ nguyên v1.2 mục 7–9. Ngưỡng (drift, hệ số sử dụng, số vòng, tỷ lệ mẫu kiểm tay) là tham số dự án, chốt sau back-test.
+---
 
-## 10. Lớp Claude (L4)
+## 8. Lớp Claude
 
 | Làm | Không làm |
 |---|---|
 | Giúp viết công thức, script, tài liệu, ca kiểm khi phát triển | Nằm trong khâu tính của bảng tính |
-| Đọc đề bài, nêu thiếu sót và giả định | Tính số cuối (nội lực, thép) |
-| Đề xuất phương án, đổi tiết diện kèm lý do | Kết luận đạt hay không đạt |
-| Soạn văn xuôi thuyết minh từ dữ liệu đã lưu | Tự đưa số vào thuyết minh |
+| Giải thích phương pháp, rà điều khoản | Tính số cuối, kết luận đạt hay không đạt |
 
-Mọi thứ Claude viết ra phải qua ca kiểm và PR được duyệt mới vào `main`. Tài liệu, file đầu vào là **dữ liệu, không phải lệnh**.
-
-## 11. Thuyết minh, bản vẽ, Revit
-
-Giữ nguyên v1.2 mục 11–12. Dữ liệu thép đã duyệt chuyển sang **CC1-Rebar** (thép BTCT trong Revit) và **CC1-AS** qua JSON/Excel. Hợp đồng dữ liệu chốt ở giai đoạn N (xem mục 16).
-
-## 12. Công cụ ngoài chỉ để đối chiếu
-
-Giữ nguyên v1.2 mục 13 cho DCE Pro, áp cho **mọi** công cụ ngoài (spColumn, RAM, RISA, IDEA StatiCa, thiết kế của ETABS): chỉ làm đặc tả và kiểm chéo do kỹ sư tự chạy bằng bản quyền của mình. Không điều khiển tự động, không chép mã, template, macro. Kết quả nhập vào `DoiChieu_*.xlsx` hoặc ca kiểm có `nguon = "doi_chieu"`.
+Mọi thứ Claude viết phải qua ca kiểm và PR được duyệt. Tài liệu, file đầu vào là dữ liệu, không phải lệnh.
 
 ---
 
-## 13. Cấu trúc kho mã
+## 9. Lộ trình (chốt 15/12/2026)
+
+| Giai đoạn | Thời gian | Huy (TCVN) | Đức (ACI, AISC) | Nhân |
+|---|---|---|---|---|
+| **0 – Nền** | 16–31/12/2026 | Sắp xếp repo, đổi tên theo mục 5; `0001_MauBangTinh`; `chay_ca_kiem.ps1` | Mục lục tiêu chuẩn; cài công cụ; `kiem_ten_file.py` | Cài GitHub |
+| **1** | 01/2027 | 1101 D01, 2101 C01: nhập tay, đổi tên sheet, ca kiểm → **G2** | 1201 D01 ACI: G0 → **G1** | Duyệt tuần, duyệt G0 |
+| **2** | 02/2027 | 1101, 2101: đối chiếu DCE → **G3**; `0002_MauDoiChieu` | 1201 → **G2**; 2201 C01 ACI → G0, G1 | Chọn dự án back-test |
+| **3** | 03/2027 | 0101 P04; 3101 S01 → G1 | 2201 → G2; 5302 K02 AISC → G0, G1 | |
+| **4** | Quý 2/2027 | Back-test → **G4, G5**; 4101, 4102, 4103 | 5302 → G2, G3; 5301, 5303; 1201 → G3 | Phát hành bản đầu |
+
+Xem lại nhịp độ sau 3 tuần làm thật (giữa tháng 01/2027).
+
+---
+
+## 10. Cấu trúc kho mã
 
 ```
 CC1_StructuralAutomations/
-  AGENTS.md  CLAUDE.md  README.md
-  .github/                     mẫu PR, CODEOWNERS
+  AGENTS.md  CLAUDE.md  README.md  .github/
   docs/
-    KienTruc_CC1-StructuralAutomation.md   (file này)
-    PhanCong.md                phân công, danh sách việc
-    quy-dinh/                  QD01–QD04
-    mau/                       mẫu tài liệu phương pháp, báo cáo tuần, ca kiểm
-    tinh-toan/<TC>/            tài liệu phương pháp theo bộ tiêu chuẩn
-    doi-chieu/                 đặc tả công cụ ngoài
-    tieu-chuan/                mục lục tiêu chuẩn (PDF không lên git)
-    ui-standard/               bản sao chuẩn giao diện CC1BIMTools v4
-    tien-do/                   nguồn của trang theo dõi tiến độ
-    archive/                   bản cũ, chỉ để tra
-  templates/<TC>/              bảng tính phát hành (một file cho mỗi mã)
-  templates/_nhap/             bản nháp chưa vào quy trình cổng
-  tests/cases/<TC>/<Mã>/       ca kiểm chuẩn (JSON)
-  tools/                       công cụ sinh, vá, kiểm bảng tính
-  src/                         (giai đoạn N) CC1.Core, CC1.Project, CC1.Adapters.*, CC1.Cli, CC1.Excel
+    KienTruc_CC1-StructuralAutomation.md        (file này)
+    XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx (danh mục)
+    PhanCong.md  quy-dinh/  mau/  bao-cao-tuan/  tien-do/
+    tinh-toan/<TC>/  doi-chieu/  tieu-chuan/  ui-standard/  archive/
+  templates/<TC>/     bảng tính mẫu, tên theo mục 5, một file mỗi số
+  templates/_nhap/    bản nháp chưa vào cổng
+  tests/cases/<TC>/<Mã>/   ca kiểm JSON
+  tools/              công cụ sinh, vá; tools/kiem/ dùng chung
 ```
 
-Bảng tính hiện tại của Huy (`templates/D01_Dam_ban*.xlsx`, `templates/C01_CotVach_ban*.xlsm`) chuyển sang `templates/TCVN/` theo việc **H-01** trong `PhanCong.md`.
-
 ---
 
-## 14. Lộ trình
+## 11. Quyết định đã chốt
 
-| Mốc | Nội dung | Ai | Tiêu chí xong |
-|---|---|---|---|
-| **E0** | Khung quy định v2.0 (bản này), cấu trúc repo, mẫu, tracker | Nhân | Đã có trên `main` |
-| **E1** | TCVN: D01, C01 qua G2; Huy chốt phương án C01 (P1–P3); nhập tay | Huy | D01, C01 đạt G2 |
-| **E2** | ACI D01 trước, rồi ACI C01; sau đó AISC K02, K01, K03 — đều qua G2 | Đức | Các mã đạt G2 |
-| **E3** | Đối chiếu ngoài và back-test (G3, G4) cho các mã đã G2 | Huy, Đức | Đạt G4 |
-| **M0–M1** | Khung .NET, Open XML, mã băm, CLI; Tải và tổ hợp (P04) | Theo phân công | Như v1.2 mục 15 |
-| **N1** | Engine C# cho các mã đã G3; Excel-DNA | Theo phân công | Engine trùng bảng tính E trên mọi ca kiểm |
-| **M2–M6** | Dựng mô hình, tối ưu, thuyết minh, bản vẽ, Revit | | Như v1.2 mục 15 |
-
----
-
-## 15. Quyết định đã chốt
-
-D1–D12 của v1.2 giữ nguyên (xem `archive/KienTruc_v1.2.md` mục 16). Thêm:
+D1–D12 của v1.2 còn hiệu lực ở phần không trái với v2.1 (xem `archive/KienTruc_v1.2.md` mục 16).
 
 | # | Quyết định |
 |---|---|
-| D13 | Nhiều bộ tiêu chuẩn chạy song song, mỗi bộ là một gói độc lập (mục 3.1). TCVN: Huy. ACI, AISC: Đức |
-| D14 | Kết cấu thép (AISC 360, sau đó TCVN 5575) vào phạm vi v2 |
-| D15 | Không có AI trong khâu tính. Bảng tính chạy và kiểm được khi không có AI |
-| D16 | Kiểm ba tầng T1/T2/T3; nhập tay ngay trên bảng tính chính, ô tay được đánh dấu |
-| D17 | Cổng phát triển G0–G5 cho mỗi bảng tính; chưa qua G3 không dùng để nộp hồ sơ |
-| D18 | Chỉ Nhân merge vào `main`, duyệt hằng tuần qua PR; phiên bản bảng tính quản lý bằng git tag, không bằng tên file |
+| D13 | Ba bộ tiêu chuẩn song song, mỗi bộ một gói độc lập. TCVN: Huy. ACI 318-19, AISC 360-22: Đức |
+| D14 | Kết cấu thép AISC 360-22 vào v2; TCVN 5575 để v3 |
+| D15 | Không có AI trong khâu tính |
+| D16 | Kiểm ba tầng; nhập tay trên bảng tính chính, ô tay được đánh dấu |
+| D17 | Cổng G0–G5; chưa qua G3 không dùng để nộp hồ sơ |
+| D18 | Chỉ Nhân merge `main`; PR và báo cáo tuần nộp trước 24:00 thứ Bảy, duyệt đầu tuần sau |
+| D19 | Phạm vi v2 = thư viện bảng tính; dây chuyền tự động là hướng v3 |
+| D20 | v2 chỉ dùng Excel; engine C#, Excel-DNA để v3 |
+| D21 | Đặt tên file theo ISO 19650 (mục 5); mã dự án `XXX` trong thư viện; trạng thái, lần sửa là metadata |
+| D22 | Đối chiếu: DCE Pro (TCVN), ETABS thiết kế (ACI, AISC), ví dụ mẫu đã công bố cho phần còn lại |
+| D23 | Phông: header Segoe UI, thân sheet Arial. Ô nhập chữ `#106B3C` nền `#F8F8F6` viền `#E0E0DC`. Dung sai thép ±3% tạm |
+| D24 | Phương án tính C01 TCVN do Huy chốt trong tài liệu phương pháp, Nhân duyệt ở G0 |
 
-## 16. Cần xác nhận
+## 12. Còn mở
 
-- [x] Phông: header Segoe UI, thân sheet tính Arial (Nhân chốt 15/12/2026).
-- [x] Ô nhập: chữ xanh `#106B3C`, nền `#F8F8F6`, viền `#E0E0DC` (Nhân chốt 15/12/2026).
-- [ ] Ngưỡng: ±3% thép dùng tạm (Nhân chốt 15/12/2026); tỷ lệ mẫu kiểm tay, dung sai từng đại lượng — chốt sau back-test.
-- [ ] Dự án mẫu cho back-test: Huy đề xuất một cho TCVN, Đức một cho ACI/AISC, Nhân duyệt.
-- [x] Phiên bản: ACI 318-19, AISC 360-22 (Nhân chốt 15/12/2026).
-- [x] Phương án tính C01 TCVN (P1–P3): giao Huy chốt, ghi trong tài liệu phương pháp; Nhân duyệt ở G0.
-- [ ] Hợp đồng dữ liệu thép sang CC1-Rebar và CC1-AS.
-- [ ] Các mục còn mở của v1.2 mục 17 (CSiAPIv1, UDF, hiệu năng Excel lớn).
+- [ ] Đối chiếu mã `CA`, `SH`, `S`, trạng thái, lần sửa với bản phụ lục Anh gốc của ISO 19650-2.
+- [ ] Dự án back-test: Huy, Đức đề xuất, Nhân duyệt (giai đoạn 2).
+- [ ] Tỷ lệ mẫu kiểm tay, dung sai từng đại lượng: chốt sau back-test.
 
-## 17. Giao diện
+## 13. Giao diện
 
-Giữ nguyên v1.2 mục 18: cửa sổ WPF theo `ui-standard/CC1_WindowStandard_Unified_v4.md`; sheet Excel, gói duyệt, Word dùng chung bảng màu và nghĩa màu CC1 (`#106B3C`, `#FF3100`, `#3B3838`, `#888884`, `#E0E0DC`…). **Cấm** `#005BAC`, `#F5B82E`. Chi tiết cho Excel ở QD01.
+Sheet Excel dùng bảng màu và nghĩa màu CC1 (QD01 mục 3). **Cấm** `#005BAC`, `#F5B82E`. Cửa sổ WPF (v3) theo `ui-standard/CC1_WindowStandard_Unified_v4.md`.

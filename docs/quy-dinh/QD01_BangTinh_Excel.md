@@ -1,6 +1,6 @@
 # QD01 — Quy định bảng tính Excel
 
-> Áp dụng cho **mọi** bảng tính trong `templates/` của mọi bộ tiêu chuẩn (TCVN, ACI, AISC). Bản v2.0, 15/12/2026.
+> Áp dụng cho **mọi** bảng tính trong `templates/` của mọi bộ tiêu chuẩn (TCVN, ACI, AISC). Bản v2.1, 15/12/2026.
 > Bảng tính không đúng quy định này không qua được cổng **G1** (QD03).
 
 ## 1. File
@@ -8,8 +8,9 @@
 | Mục | Quy định |
 |---|---|
 | Định dạng | `.xlsx`. Chỉ dùng `.xlsm` khi có VBA đã được duyệt (mục 6) |
-| Tên file phát hành | `templates/<TC>/<Mã>_<TC>_<TênNgắn>.xlsx`, ví dụ `templates/TCVN/D01_TCVN_Dam.xlsx`, `templates/ACI/D01_ACI_Beam.xlsx` |
-| Phiên bản | **Không** ghi bản vào tên file. Bản ghi ở `00_ThongTin` (`BT_Rev`) và bằng git tag `<Mã>-<TC>-b<N>` (QD04). Bản cũ lấy lại từ tag |
+| Tên file | Theo ISO 19650, kiến trúc mục 5: `XXX-CC1-XX-XX-CA-S-<Số>_<MoTa>.xlsx`, ví dụ `templates/TCVN/XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx`, `templates/ACI/XXX-CC1-XX-XX-CA-S-1201_RCBeam.xlsx`. Số và mô tả lấy đúng theo sheet `DanhMuc` của file danh mục |
+| Dùng cho dự án | Đổi `XXX` thành mã dự án, `XX` thành khối, tầng: `DHIA-CC1-T1-ZZ-CA-S-1101_DamBTCT.xlsx` |
+| Trạng thái, lần sửa | **Không** ghi vào tên file. Ghi ở `00_ThongTin`: `BT_TrangThai` (S0, S3, A1…), `BT_Rev` (P01.01, P01, C01…). File mẫu phát hành gắn git tag (QD04). Bản cũ lấy lại từ tag |
 | Bản nháp | Để ở `templates/_nhap/`, không qua cổng, không dùng cho dự án |
 | Liên kết ngoài | **Cấm** liên kết sang workbook khác. Hệ số được công cụ đẩy giá trị vào |
 | Tính lại | File luôn lưu kèm giá trị đã tính; mở được khi máy không có add-in hoặc chặn macro |
@@ -18,7 +19,7 @@
 
 | Tiền tố | Nội dung | Ai ghi |
 |---|---|---|
-| `00_ThongTin` | Mã dự án, mã bảng, Rev, ngày, người lập, mã băm và bản của file thượng nguồn, tiêu chuẩn áp dụng | Người nhập |
+| `00_ThongTin` | Các trường tên ISO 19650 (dự án, đơn vị, khối, tầng, loại, bộ môn, số), mã bảng, tên bảng, tiêu chuẩn và bản, trạng thái, lần sửa, ngày, người lập | Người nhập |
 | `THDL` | Tham số, bảng tra vật liệu của tiêu chuẩn | Cố định theo mẫu, ô tham số người nhập |
 | `IN_*` | Dữ liệu đọc từ phần mềm (ETABS…), dán nguyên bảng, không sửa tay | Công cụ / người dán |
 | `TT_*` | Tính: mỗi cấu kiện một hàng (T3); cột trung gian gom nhóm, thu gọn | Công thức |
@@ -26,11 +27,11 @@
 | `TM_*` | Thuyết minh từng bước cho một cấu kiện, một tổ hợp (T2) | Công thức, chỉ lấy số từ `TT_*` |
 | `KT_*` | Bản ghi kiểm tay (cấu kiện, tổ hợp, lệch, người, ngày) | Người nhập |
 
-Sheet hiện có của D01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Report`…) đổi tên theo bảng này khi làm việc **H-01** (dùng Excel để đổi tên, mọi tham chiếu tự cập nhật). Bảng tính mới của ACI, AISC dùng tiền tố ngay từ đầu.
+Sheet hiện có của D01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Report`…) đổi tên theo bảng này khi làm việc **H-06** (dùng Excel để đổi tên, mọi tham chiếu tự cập nhật). Bảng tính mới của ACI, AISC dùng tiền tố ngay từ đầu.
 
 ## 3. Header và định dạng
 
-**Header 6 mục ở dòng 1–3 đã chốt** (kiến trúc v1.2 mục 4.5): logo CC1, tên dự án (`DA_Ten`), bảng tính (`BT_Ma`, `BT_Ten`), ngày lập (`BT_Ngay`), Rev (`BT_Rev`), người lập (`BT_NguoiLap`). Ô header là công thức trỏ vùng tên, khóa, không gõ tay. Dòng 4 trống cao 6pt, nội dung từ dòng 5. Đóng băng và lặp in dòng 1–4. Chân trang trái `<Mã> · Rev <n>`, phải `Trang &P/&N`.
+**Header 6 mục ở dòng 1–3 đã chốt** (kiến trúc v1.2 mục 4.5): logo CC1, tên dự án (`DA_Ten`), bảng tính (tên file ISO và `BT_Ten`), ngày lập (`BT_Ngay`), Rev (`BT_Rev`), người lập (`BT_NguoiLap`). Ô header là công thức trỏ vùng tên, khóa, không gõ tay. Dòng 4 trống cao 6pt, nội dung từ dòng 5. Đóng băng và lặp in dòng 1–4. Chân trang trái `<tên file ISO> · <lần sửa>`, phải `Trang &P/&N`.
 
 | Thành phần | Quy định |
 |---|---|

@@ -1,6 +1,6 @@
 # Phân công và danh sách việc
 
-> Cập nhật 15/12/2026 bởi Nhân. Thứ tự ưu tiên là **đề xuất**, Nhân chỉnh khi duyệt tuần.
+> Cập nhật 15/12/2026 bởi Nhân (theo kiến trúc v2.1). Thứ tự ưu tiên là **đề xuất**, Nhân chỉnh khi duyệt tuần.
 > Mức tiến độ theo QD03 mục 5: Planned · Implemented · SelfChecked · Reviewed · Gx.
 > Trang theo dõi tiến độ đọc từ file này. Chỉ sửa file này qua PR.
 
@@ -27,23 +27,27 @@
 
 | ID | Việc | Mức | Phụ thuộc |
 |---|---|---|---|
-| H-01 | Sắp xếp theo cấu trúc v2: bảng tính vào `templates/TCVN/` đặt tên theo QD01 (một file mỗi mã), tài liệu vào `docs/tinh-toan/TCVN/`, cập nhật đường dẫn trong skill `tinhdam` và script | Planned | Bản cũ đã có tag `D01-TCVN-b15`, `C01-TCVN-b5` |
+| H-01 | Sắp xếp theo cấu trúc v2.1: bảng tính vào `templates/TCVN/` đặt tên ISO (`XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx`, `…-2101_CotVachBTCT.xlsm`), bỏ các bản cũ, tài liệu vào `docs/tinh-toan/TCVN/`, cập nhật đường dẫn trong skill `tinhdam` và script | Planned | Bản cũ đã có tag `D01-TCVN-b15`, `C01-TCVN-b5` |
+| H-10 | Dựng `0001_MauBangTinh`: header, `00_ThongTin` theo ISO 19650, `THDL`, kiểu ô, nhập tay (QD01) | Planned | Giai đoạn 0 |
+| H-11 | Viết `tools/kiem/chay_ca_kiem.ps1`: chạy mọi ca kiểm JSON qua vùng tên, mã thoát 0/1/2 | Planned | Giai đoạn 0 |
+| H-12 | Viết `tools/kiem/so_khac_excel.py` từ `tools/d01/xl_dump.py`: so từng ô hai bản khi mở PR | Planned | Giai đoạn 1 |
 | H-02 | Đưa ca kiểm vào `tests/cases/TCVN/`: D01 (3 bộ DCE đã có), C01 (từ `ndm_ref.py` và DCE); sửa `tools/d01/run_tests.ps1` bỏ phụ thuộc thư mục tạm | Planned | H-01 |
 | H-03 | C01: tự chốt phương án P1–P3 (đề xuất của tài liệu: (C) biến dạng 8.1.2.7), cập nhật tài liệu phương pháp (G0) | Planned | |
 | H-04 | C01: thêm nhập tay vào `TinhCot_NL` theo QD01 mục 5 | Planned | H-01 |
 | H-05 | D01: thêm nhóm cột nhập tay vào `TinhDam` theo QD01 mục 5 | Planned | H-01 |
 | H-06 | D01, C01: đổi tên sheet theo QD01 mục 2, tự kiểm G1 | Planned | H-04, H-05 |
 | H-07 | C01: rà VBA bản 5 theo QD01 mục 6 (Excel ngầm, file tạm), đề xuất giữ hay bỏ | Planned | |
-| H-08 | P04 tải và tổ hợp (mốc M1) | Planned | Sau khi D01, C01 qua G2 |
-| H-09 | S01 sàn TCVN | Planned | Sau H-08 |
+| H-08 | P04 tải và tổ hợp (số 0101) | Planned | Giai đoạn 3 |
+| H-09 | S01 sàn TCVN (số 3101) | Planned | Giai đoạn 3 |
 
 ### Đức — bộ ACI, AISC
 
 | ID | Việc | Mức | Phụ thuộc |
 |---|---|---|---|
-| D-01 | Mục lục tiêu chuẩn `docs/tieu-chuan/ACI_AISC.md` (ACI 318-19, AISC 360-22) | Planned | |
+| D-01 | Mục lục tiêu chuẩn `docs/tieu-chuan/ACI_AISC.md` (ACI 318-19, AISC 360-22) | Planned | Giai đoạn 0 |
+| D-09 | Viết `tools/kiem/kiem_ten_file.py`: kiểm tên file theo ISO 19650 và `00_ThongTin` | Planned | Giai đoạn 0 |
 | D-02 | ACI D01 dầm: tài liệu phương pháp (G0) | Planned | D-01 |
-| D-03 | ACI D01 dầm: bảng tính `templates/ACI/D01_ACI_Beam.xlsx` (G1) | Planned | D-02 duyệt |
+| D-03 | ACI D01 dầm: bảng tính `templates/ACI/XXX-CC1-XX-XX-CA-S-1201_RCBeam.xlsx` từ `0001_MauBangTinh` (G1) | Planned | D-02 duyệt, H-10 |
 | D-04 | ACI D01 dầm: ≥ 3 ca kiểm + ca biên (G2) | Planned | D-03 |
 | D-05 | ACI C01 cột: tài liệu phương pháp, chọn cách tính nén uốn hai phương (G0) | Planned | D-02 |
 | D-06 | AISC K02 dầm thép chịu uốn: tài liệu phương pháp (G0) | Planned | D-04 (ACI trước) |

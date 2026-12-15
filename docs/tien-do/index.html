@@ -86,18 +86,22 @@ const GATES=[
 ];
 // [ID, người, việc, mức, bị chặn bởi]
 const TASKS=[
-["H-01","Huy","Sắp xếp theo cấu trúc v2: templates/TCVN, docs/tinh-toan/TCVN, đường dẫn skill","Planned",""],
+["H-01","Huy","Sắp xếp repo, đổi tên file theo ISO 19650 (…-1101_DamBTCT, …-2101_CotVachBTCT), đường dẫn skill","Planned",""],
+["H-10","Huy","Dựng file khởi tạo 0001_MauBangTinh (header, 00_ThongTin ISO, nhập tay)","Planned",""],
+["H-11","Huy","Viết tools/kiem/chay_ca_kiem.ps1","Planned",""],
+["H-12","Huy","Viết tools/kiem/so_khac_excel.py","Planned",""],
 ["H-02","Huy","Đưa ca kiểm D01, C01 vào tests/cases/TCVN; bỏ phụ thuộc thư mục tạm","Planned",""],
 ["H-03","Huy","C01: tự chốt phương án P1–P3, cập nhật phương pháp (G0)","Planned",""],
 ["H-04","Huy","C01: nhập tay trong TinhCot_NL","Planned",""],
 ["H-05","Huy","D01: nhóm cột nhập tay trong TinhDam","Planned",""],
 ["H-06","Huy","D01, C01: đổi tên sheet theo QD01, tự kiểm G1","Planned",""],
 ["H-07","Huy","C01: rà VBA bản 5 (Excel ngầm, file tạm)","Planned",""],
-["H-08","Huy","P04 tải và tổ hợp (M1)","Planned",""],
-["H-09","Huy","S01 sàn TCVN","Planned",""],
+["H-08","Huy","P04 tải và tổ hợp (0101), giai đoạn 3","Planned",""],
+["H-09","Huy","S01 sàn TCVN (3101), giai đoạn 3","Planned",""],
 ["D-01","Đức","Mục lục tiêu chuẩn ACI, AISC; đề xuất bản dùng","Planned",""],
+["D-09","Đức","Viết tools/kiem/kiem_ten_file.py (tên ISO 19650, 00_ThongTin)","Planned",""],
 ["D-02","Đức","ACI D01 dầm: tài liệu phương pháp (G0)","Planned",""],
-["D-03","Đức","ACI D01 dầm: bảng tính (G1)","Planned",""],
+["D-03","Đức","ACI D01 dầm: bảng tính …-1201_RCBeam (G1)","Planned","H-10"],
 ["D-04","Đức","ACI D01 dầm: ca kiểm (G2)","Planned",""],
 ["D-05","Đức","ACI C01 cột: phương pháp nén uốn hai phương (G0)","Planned",""],
 ["D-06","Đức","AISC K02 dầm thép: tài liệu phương pháp (G0)","Planned","D-04"],
@@ -109,7 +113,8 @@ const ASKS=[
 ["N-04","Duyệt dự án back-test do Huy, Đức đề xuất trong báo cáo tuần","Cổng G4"]
 ];
 const WEEKS=[
-["2026-W51","Khung quy định v2.0 (Nhân)","Bắt đầu quy trình duyệt tuần. Đã chốt: ACI 318-19, AISC 360-22; Arial thân sheet; ô nhập chữ xanh nền #F8F8F6; nộp 24:00 thứ Bảy; ±3% tạm; Huy tự chốt phương án C01"]
+["2026-W51","Khung quy định v2.0 (Nhân)","Bắt đầu quy trình duyệt tuần. Đã chốt: ACI 318-19, AISC 360-22; Arial thân sheet; ô nhập chữ xanh nền #F8F8F6; nộp 24:00 thứ Bảy; ±3% tạm; Huy tự chốt phương án C01"],
+["2026-W51","Kiến trúc v2.1 bản chốt (Nhân)","v2 = thư viện bảng tính, chỉ Excel (engine C#, dây chuyền để v3); tên file ISO 19650 XXX-CC1-XX-XX-CA-S-<số>_<MoTa>; danh mục 22 bảng tính; đối chiếu DCE Pro, ETABS; lộ trình GĐ0 cuối 12/2026 → phát hành quý 2/2027"]
 ];
 const LV=["Planned","Implemented","SelfChecked","Reviewed","Gate"];
 const COL={Planned:"var(--bd)",Implemented:"var(--blt)",SelfChecked:"#B8860B",Reviewed:"var(--g)",Gate:"var(--gd)"};
