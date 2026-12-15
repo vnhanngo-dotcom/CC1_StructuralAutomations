@@ -1,6 +1,6 @@
 # C01 Cột, vách — bản cơ bản (một cặp nội lực, hàm Excel thuần)
 
-> Trạng thái: **bản 1, chờ kỹ sư kiểm**. Ngày 03/12/2026. File: `templates/C01_CotVach_ban1.xlsx`.
+> Trạng thái: **bản 1, chờ kỹ sư kiểm**. Ngày 03/12/2026. File: `templates/CC1-TKB-CAL-S-Column-Rev00.xlsx`.
 > Anh Huy yêu cầu (02–03/12/2026): bản tính cơ bản, không add-in, ưu tiên hàm Excel thuần; nhập thông số và **một cặp nội lực** như trang report; ra FS, góc mô men, biểu đồ tương tác theo góc đó; dùng mô hình biến dạng phi tuyến.
 > Kết quả "OK/Not OK" là so sánh tự động FS với [FS]; kỹ sư kiểm và quyết định.
 
