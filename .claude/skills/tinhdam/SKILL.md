@@ -13,7 +13,7 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 
 | Tệp | Nội dung |
 |---|---|
-| `templates/D01_Dam_ban<N>.xlsx` | Bảng tính. **Bản chính là bản có số N lớn nhất** (hiện là bản 15). Các bản cũ giữ để tra lại |
+| `templates/CC1-TKB-CAL-S-Beam-Rev<NN>.xlsx` | Bảng tính. **Bản chính là bản có số Rev lớn nhất** (hiện là Rev12, tức bản 15 cũ). Các bản cũ giữ để tra lại |
 | `docs/tinh-toan/D01_Dam_01…07_*.md` | Phương pháp, công thức, điều khoản TCVN, các quyết định đã chốt. Đọc phần liên quan trước khi trả lời câu hỏi về cách tính |
 | `docs/doi-chieu/DCE_Beam_DacTa.md` | Đặc tả DCE để đối chiếu |
 | `tools/d01/` | Bộ sinh file từ đầu (`gen_d01.py` + `apply_d01.ps1`), script vá mẫu (`patch_ban11.ps1`, `patch_xi.ps1`) |
@@ -83,7 +83,7 @@ Bộ sinh `tools/d01/gen_d01.py` (Python sinh `spec.json`) + `apply_d01.ps1` (Po
 ## 5. Đối chiếu với DCE
 
 ```powershell
-& powershell -NoProfile -ExecutionPolicy Bypass -File ".claude\skills\tinhdam\scripts\doi_chieu_dce.ps1" -File "templates\D01_Dam_ban14.xlsx"
+& powershell -NoProfile -ExecutionPolicy Bypass -File ".claude\skills\tinhdam\scripts\doi_chieu_dce.ps1" -File "templates\CC1-TKB-CAL-S-Beam-Rev11.xlsx"
 ```
 
 Script làm trên bản sao trong thư mục tạm: ghi đầu vào của từng bộ (vật liệu, LocNoiLuc, thép, đai) rồi cho Excel tính; tìm cột theo tiêu đề nên chạy được với mọi phiên bản. Thêm `-Cases tl` để chỉ chạy một bộ. Mã thoát `0` khớp, `1` có đại lượng lệch quá dung sai, `2` lỗi chạy (thường do đổi tên tiêu đề cột — sửa bảng `$OUT` trong script).
