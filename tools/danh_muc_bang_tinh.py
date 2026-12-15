@@ -309,12 +309,12 @@ dm = []
 for (s, ma, mota, tc, nd, kt, dv, dot, gd, ban, gc) in ITEMS:
     ten = nd if s[1] in "01" else TEN_VN[ma]
     ben = "chung" if s[1] == "0" else ("vn" if s[1] == "1" else "us")
-    dm.append([s, ma, NHOM[s[0]], ten, tc, dot, gd, ben])
+    dm.append([s, ma, NHOM[s[0]], ten, tc, dot, gd, ben, f"XXX-CC1-XX-XX-CA-S-{s}_{mota}.xlsx"])
 # Ghi dữ liệu vào trang tiến độ, giữa hai dòng đánh dấu DM:BAT_DAU / DM:KET_THUC
 html = pathlib.Path(OUT).parent / "tien-do" / "index.html"
 h = html.read_text(encoding="utf-8")
 i, j = h.index("// DM:BAT_DAU"), h.index("// DM:KET_THUC")
 block = ("// DM:BAT_DAU — sinh tự động từ tools/danh_muc_bang_tinh.py, không sửa tay\n"
-         "// [số, mã, nhóm, tên, tiêu chuẩn sử dụng, đợt, giai đoạn, bảng]\nconst DM=" +
+         "// [số, mã, nhóm, tên, tiêu chuẩn sử dụng, đợt, giai đoạn, bảng, tên file dự kiến]\nconst DM=" +
          json.dumps(dm, ensure_ascii=False).replace("], [", "],\n[") + ";\n")
 html.write_text(h[:i] + block + h[j:], encoding="utf-8")
