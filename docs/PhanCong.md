@@ -37,7 +37,7 @@
 | H-05 | D01: thêm nhóm cột nhập tay vào `TinhDam` theo QD01 mục 5 | Planned | H-01 |
 | H-06 | D01, C01: đổi tên sheet theo QD01 mục 2, tự kiểm G1 | Planned | H-04, H-05 |
 | H-07 | C01: rà VBA bản 5 theo QD01 mục 6 (Excel ngầm, file tạm), đề xuất giữ hay bỏ | Planned | |
-| H-08 | P04 tải và tổ hợp (số 0101) | Planned | Giai đoạn 3 |
+| H-08 | P04 tải và tổ hợp (số 6104) | Planned | Giai đoạn 3 |
 | H-09 | S01 sàn TCVN (số 3101) | Planned | Giai đoạn 3 |
 
 ### Đức — bộ ACI, AISC

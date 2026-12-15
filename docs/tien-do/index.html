@@ -79,31 +79,38 @@ footer{color:var(--mu);font-size:14px}
 </div></section>
 
 <section class="band alt"><div class="in">
-<h2>Từng bảng tính đang ở đâu</h2>
-<p class="sub">Các bảng tính đang làm hoặc sắp làm. Danh sách đủ 22 bảng tính nằm trong file danh mục Excel.</p>
+<h2>Cần làm 76 bảng tính, chia 3 đợt</h2>
+<p class="sub">Xếp theo thứ tự một kỹ sư thiết kế công trình: tính tải trọng, kiểm tra tổng thể, rồi tính từng cấu kiện từ trên xuống móng. Mỗi bảng tính có một bản tiêu chuẩn Việt Nam và, nếu cần, một bản tiêu chuẩn Mỹ. Danh sách chi tiết nằm trong file danh mục Excel.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p class="sub" style="margin-top:12px">Đợt 1: làm ngay, phát hành quý 2/2027. Đợt 2: làm sau bản đầu tiên. Đợt 3: làm khi có dự án cần. Có thêm 3 bảng tính thép theo tiêu chuẩn Việt Nam để cho giai đoạn sau.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Từng bảng tính đợt 1 đang ở đâu</h2>
+<p class="sub">Các bảng tính đang làm hoặc sắp làm trong đợt 1.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Bảng tính</th><th>Người làm</th><th>6 bước</th><th>Đang ở</th><th>Ghi chú</th></tr></thead><tbody id="sheets"></tbody></table></div>
 <div class="key2"><span><i style="background:var(--g)"></i>Đã qua</span><span><i style="background:#D9A400"></i>Đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>Kế hoạch theo giai đoạn</h2>
 <p class="sub">Mốc thời gian sẽ xem lại vào giữa tháng 01/2027, sau 3 tuần làm thật.</p>
 <div class="plan" id="plan"></div>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band"><div class="in">
 <h2>Việc của từng người</h2>
 <p class="sub">Xếp theo thứ tự làm.</p>
 <div class="people" id="people"></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>Việc anh Nhân cần làm</h2>
 <p class="sub">Các việc này đang làm chậm việc của Huy và Đức.</p>
 <div class="todo" id="todo"></div>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band"><div class="in">
 <h2>Nhật ký từng tuần</h2>
 <p class="sub">Huy và Đức nộp bài trước 24 giờ tối thứ Bảy. Anh Nhân duyệt vào đầu tuần sau.</p>
 <div class="log" id="log"></div>
@@ -113,7 +120,7 @@ footer{color:var(--mu);font-size:14px}
 
 <script>
 {
-const UPDATED="15/12/2026", MAIN="bb23d1b";
+const UPDATED="15/12/2026", MAIN="84756d5";
 // Giai đoạn hiện tại: chỉ số trong PLAN
 const CUR=0;
 const STEPS=[
@@ -171,15 +178,28 @@ const TODO=[
 ["Cài đặt kho GitHub và mời Huy, Đức vào","Huy và Đức chưa nộp bài được cho đến khi xong việc này."],
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
+// [bước, nhóm, gồm, đợt 1, đợt 2, đợt 3]
+const GROUPS=[
+[1,"Tải trọng","Tĩnh tải, hoạt tải, gió, động đất, áp lực đất và nước, tổ hợp tải trọng",1,11,1],
+[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị ngang, ổn định, độ đều đặn, lật, gia tốc đỉnh, sơ bộ tiết diện",0,9,4],
+[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở",2,3,3],
+[4,"Cột, vách","Cột và vách, vách lõi, nút khung",2,3,1],
+[5,"Sàn","Sàn có dầm, sàn phẳng không dầm",2,2,0],
+[6,"Móng, cọc","Móng nông, đài cọc, sức chịu tải cọc, móng bè, lún, cọc chịu tải ngang, thân cọc",4,5,2],
+[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép, liên kết bu lông và hàn, chân cột, dầm liên hợp",3,3,1],
+[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, bể chứa, neo vào bê tông",0,3,5],
+[0,"Dùng chung","File mẫu, mẫu so sánh kết quả, thư viện vật liệu",3,0,0]
+];
 const LOG=[
 ["Tuần 15/12/2026","Chốt quy định làm việc: tiêu chuẩn Mỹ dùng ACI 318-19 và AISC 360-22; hạn nộp bài 24 giờ tối thứ Bảy; thép lệch tối đa 3% khi thử trên dự án cũ (con số tạm)."],
-["Tuần 15/12/2026","Chốt kế hoạch: đợt này chỉ làm bảng tính Excel; đặt tên file theo chuẩn quốc tế ISO 19650; lập danh mục 22 bảng tính; so kết quả với DCE Pro và ETABS; phát hành bản đầu quý 2/2027."]
+["Tuần 15/12/2026","Lập danh mục đủ 76 bảng tính theo luồng thiết kế, từ tải trọng, kiểm tra tổng thể đến dầm, cột, sàn, móng, thép. Chia 3 đợt: đợt 1 có 17 bảng tính (kế hoạch đã chốt), phần còn lại làm sau bản đầu."],
+["Tuần 15/12/2026","Chốt kế hoạch: đợt này chỉ làm bảng tính Excel; đặt tên file theo chuẩn quốc tế ISO 19650; lập danh mục bảng tính; so kết quả với DCE Pro và ETABS; phát hành bản đầu quý 2/2027."]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const used=SHEETS.filter(s=>s[3][5]===2).length;
 $("stats").innerHTML=[
-[`${used} / 22`,"bảng tính đã được dùng chính thức"],
+[`${used} / 17`,"bảng tính đợt 1 đã được dùng chính thức"],
 [PLAN[CUR][0],`giai đoạn hiện tại (${PLAN[CUR][1]})`],
 ["Quý 2/2027","phát hành bản đầu tiên"]
 ].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
@@ -193,6 +213,7 @@ $("people").innerHTML=who.map(([n,r])=>{
  return `<div class="card"><h3>${esc(n)}</h3><p class="role">${esc(r)} · đã duyệt ${done}/${ts.length} việc</p>${ts.map(([,v,s,w])=>`<div class="task"><span>${esc(v)}</span><span class="chip ${w&&s<2?'wait':'s'+s}">${esc(w&&s<2?w:ST[s])}</span></div>`).join("")}</div>`;
 }).join("");
 $("todo").innerHTML=TODO.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+$("groups").innerHTML=GROUPS.map(([s,n,g,a,b,c])=>`<tr><td>${s||"—"}</td><td><b>${esc(n)}</b></td><td>${esc(g)}</td><td class="now">${a||"—"}</td><td>${b||"—"}</td><td>${c||"—"}</td></tr>`).join("");
 $("log").innerHTML=LOG.map(([w,t])=>`<div><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("");
 $("foot").textContent=`Cập nhật ${UPDATED}. Trang do Claude cập nhật sau mỗi lần duyệt tuần. Mã phiên bản kho: ${MAIN}.`;
 }
