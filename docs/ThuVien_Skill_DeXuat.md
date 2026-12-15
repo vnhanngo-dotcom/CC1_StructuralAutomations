@@ -58,10 +58,7 @@ Các công cụ này hỗ trợ lúc phát triển, không nằm trong dây chuy
 | Skill / công cụ | Dùng cho |
 |---|---|
 | `xlsx`, `docx`, `pdf` | Kiểm mẫu Excel, mẫu thuyết minh, đọc hồ sơ đầu vào |
-| `so-hoa-ban-ve` | Số hóa bản vẽ đầu vào |
-| `safe-ket-cau` | Tham khảo thao tác SAFE |
-| `revit-ket-cau`, `ve-revit-tu-file-so-hoa`, `ve-mat-bang-autocad` | Tham khảo cho M6 |
-| MCP `etabs`, `safe`, `rvt-mcp`, `autocad` | Thử API |
+| `tinhdam`, `pdf-sang-md` (trong `.claude/skills/` của repo) | Bảng tính dầm B01 theo TCVN; đổi tiêu chuẩn PDF sang Markdown |
 | `/code-review`, `/security-review`, `/init` | Rà mã, tạo `CLAUDE.md` |
 
 ### Nên cài thêm

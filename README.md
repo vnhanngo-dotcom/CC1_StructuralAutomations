@@ -21,7 +21,7 @@ Người duyệt và merge `main`: Nhân, hằng tuần.
 
 ```
 git checkout main && git pull
-git checkout -b huy/C01-nhap-tay        # hoặc duc/ACI-D01-beam
+git checkout -b huy/C01-nhap-tay        # hoặc duc/ACI-B01-beam
 # ... làm, tự kiểm, chạy ca kiểm ...
 git push -u origin huy/C01-nhap-tay
 # mở PR vào main trước 24:00 thứ Bảy, kèm báo cáo tuần
@@ -29,4 +29,4 @@ git push -u origin huy/C01-nhap-tay
 
 ## Dùng bảng tính cho dự án
 
-Chỉ dùng bảng tính đã qua cổng **G3** để nộp hồ sơ (QD03). Sao chép file từ `templates/<TC>/` sang thư mục dự án, đổi `XXX` thành mã dự án và `XX-XX` thành khối, tầng (ví dụ `DHIA-CC1-T1-ZZ-CA-S-1101_DamBTCT.xlsx`). Không làm thẳng trên file trong repo.
+Chỉ dùng bảng tính đã qua cổng **G3** để nộp hồ sơ (QD03). Sao chép file từ `templates/<TC>/` (ví dụ `templates/TCVN/B01_TCVN_RCBeam.xlsx`) sang thư mục dự án. Không làm thẳng trên file trong repo. Tên ISO 19650 cho dự án sẽ do công cụ tự động ghép (kiến trúc mục 5.2).

@@ -1,4 +1,4 @@
-# D01 Dầm — Bước 1: công thức tính uốn theo TCVN 5574:2018
+# B01 Dầm — Bước 1: công thức tính uốn theo TCVN 5574:2018
 
 > Trạng thái: **nháp, đã chốt một phần** (mục 0). Ngày 27/11/2026.
 > Nguồn: đọc trực tiếp ảnh trang PDF `TCVN-5574-2018-v3` (bản quét). Cột "Trang" là **số in trên trang**; số trang PDF nhỏ hơn 1–2.

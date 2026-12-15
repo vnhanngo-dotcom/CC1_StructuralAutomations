@@ -113,7 +113,7 @@ Kiểm riêng hai phương: V2 (cao tiết diện = cạnh Y), V3 (cao tiết di
 | h0 | h − c_bv − d_đai/2 (khác phần nén lệch tâm) | |
 | Bê tông | Qb = 0,5·Rbt·b·h0 khi a ≥ 2,5h0; nhân 2,5/(a/h0) khi a < 2,5h0; kẹp trong [0,5; 2,5]·Rbt·b·h0 | (94), 8.1.3.3.1 |
 | Đai | Qsw = qsw·h0; bỏ qua đai khi qsw < 0,25·Rbt·b | (95), (96) |
-| a < h0 | Qsw nhân a/h0, **không có chặn dưới**: a = 0 thì đai bằng 0. (Dầm D01 đang chặn 0,75) | 8.1.3.3.1 |
+| a < h0 | Qsw nhân a/h0, **không có chặn dưới**: a = 0 thì đai bằng 0. (Dầm B01 đang chặn 0,75) | 8.1.3.3.1 |
 | Lực dọc φn | σ = N / (A − As + αs·As): 1 + σ/Rb; 1,25; 5·(1 − σ/Rb) theo ba khoảng | 8.1.3.3.2 |
 | Lực kéo | Lấy trị tuyệt đối của N, **không có nhánh kéo** 1 − σt/(2Rbt) | 8.1.3.3.2 |
 | Chặn sau φn | Qb·φn lại bị kẹp về tối thiểu 0,5·Rbt·b·h0, nên φn < 1 không làm giảm xuống dưới mức này | |
@@ -196,10 +196,10 @@ Số liệu trong `TM Column` không trùng hoàn toàn với trạng thái hi�
 | 1 | Uốn xiên | Gộp √(Mx² + My²), đường tương tác gần một phương | Mô hình biến dạng phi tuyến 8.1.2.7, tìm đúng góc trục trung hòa; hiện thêm FS kiểu DCE để đối chiếu |
 | 2 | φL | Hằng số 2,0 hoặc 1,9 | Tính theo (48) từ tổ hợp dài hạn; cho phép nhập đè |
 | 3 | e0 tối thiểu | Cả hai phương cùng lúc | Chốt theo cách hiểu 8.1.2.2.4 |
-| 4 | Vật liệu B22.5 | Rbt = 1,0; Eb = 29 000 | Nội suy như D01 (0,975; 28 750) |
+| 4 | Vật liệu B22.5 | Rbt = 1,0; Eb = 29 000 | Nội suy như B01 (0,975; 28 750) |
 | 5 | γb, Rsc | γb = 0,85; Rsc = 435 | Cho chọn γb1, γb3; Rsc theo thời hạn tải (Bảng 13) |
 | 6 | Chiều dài tính toán | ψ·H cả tầng, một ψ | ψ riêng hai phương, chọn H tính toán |
-| 7 | Cắt khi a < h0 | Đai nhân a/h0 không chặn | Chặn 0,75 như D01 |
+| 7 | Cắt khi a < h0 | Đai nhân a/h0 không chặn | Chặn 0,75 như B01 |
 | 8 | Cắt khi cột chịu kéo, dải bê tông | Không có | Thêm theo 8.1.3.3.2 và (88) |
 | 9 | Kéo thuần | As·(Rs − Rb) | Theo TCVN |
 | 10 | Cấu tạo, tỷ số nén kháng chấn | Hầu như không kiểm | Thêm 10.3; tỷ số nén theo TCVN 9386-1:2025 |

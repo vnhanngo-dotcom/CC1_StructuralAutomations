@@ -1,6 +1,8 @@
 # C01 Cột, vách — bản cơ bản (một cặp nội lực, hàm Excel thuần)
 
-> Trạng thái: **bản 1, chờ kỹ sư kiểm**. Ngày 03/12/2026. File: `templates/C01_CotVach_ban1.xlsx`.
+> **Bản hiện hành: `templates/TCVN/C01_TCVN_RCColumnWall.xlsm` (= Column-Rev06).** Tên `CC1-TKB-CAL-S-Column-RevNN` và `C01_CotVach_banN` nhắc bên dưới là các bản cũ, đã bỏ khỏi `templates/`; lấy lại từ tag `C01-TCVN-rev06` (RevNN) hoặc `C01-TCVN-b5` (banN): `git show <tag>:templates/<tên file>`.
+>
+> Trạng thái: **bản 1, chờ kỹ sư kiểm**. Ngày 03/12/2026. File: `templates/CC1-TKB-CAL-S-Column-Rev00.xlsx`.
 > Anh Huy yêu cầu (02–03/12/2026): bản tính cơ bản, không add-in, ưu tiên hàm Excel thuần; nhập thông số và **một cặp nội lực** như trang report; ra FS, góc mô men, biểu đồ tương tác theo góc đó; dùng mô hình biến dạng phi tuyến.
 > Kết quả "OK/Not OK" là so sánh tự động FS với [FS]; kỹ sư kiểm và quyết định.
 

@@ -29,89 +29,89 @@ DOT = ["Đợt 1", "Đợt 2", "Đợt 3", "v3"]
 # Đợt 1 = kế hoạch đã chốt đến quý 2/2027; Đợt 2 = sau bản đầu; Đợt 3 = khi dự án cần; v3 = ngoài v2
 ITEMS = [
  # ---- 0 Chung
- ("0001","—","MauBangTinh","—","Mẫu khởi tạo bảng tính","Header, 00_ThongTin theo ISO 19650, THDL, kiểu ô, ô nhập tay","—","Đợt 1","GĐ0","Chưa có","Mọi bảng tính tạo từ mẫu này"),
- ("0002","—","MauDoiChieu","—","Mẫu đối chiếu công cụ ngoài","Nhập kết quả DCE, ETABS; tính chênh lệch; đánh cờ vượt dung sai","Kết quả hai bên","Đợt 1","GĐ2","Chưa có","Dùng cho cổng G3"),
- ("0003","—","ThuVienVatLieu","TCVN 5574:2018, ASTM A615, AISC Manual 16th","Thư viện vật liệu và tiết diện","Cấp bê tông, cốt thép (TCVN, ASTM), tiết diện thép cán W, HSS, I, H","—","Đợt 1","GĐ1","Chưa có","Huy phần TCVN, Đức phần Mỹ; dữ liệu chép vào từng bảng tính"),
+ ("0001","—","CalcTemplate","—","Mẫu khởi tạo bảng tính","Header, 00_ThongTin theo ISO 19650, THDL, kiểu ô, ô nhập tay","—","Đợt 1","GĐ0","Chưa có","Mọi bảng tính tạo từ mẫu này"),
+ ("0002","—","ComparisonTemplate","—","Mẫu đối chiếu công cụ ngoài","Nhập kết quả DCE, ETABS; tính chênh lệch; đánh cờ vượt dung sai","Kết quả hai bên","Đợt 1","GĐ2","Chưa có","Dùng cho cổng G3"),
+ ("0003","—","MaterialLibrary","TCVN 5574:2018, ASTM A615, AISC Manual 16th","Thư viện vật liệu và tiết diện","Cấp bê tông, cốt thép (TCVN, ASTM), tiết diện thép cán W, HSS, I, H","—","Đợt 1","GĐ1","Chưa có","Huy phần TCVN, Đức phần Mỹ; dữ liệu chép vào từng bảng tính"),
  # ---- 6 Tải trọng
- ("6101","P01","TinhTai","TCVN 2737:2023","Tĩnh tải","Lớp cấu tạo sàn, tường xây quy về tải phân bố, vách ngăn, thiết bị","Mặt cắt lớp cấu tạo, mặt bằng tường","Đợt 2","","Chưa có",""),
- ("6201","P01","DeadLoad","ASCE 7-22","Dead load","Superimposed dead load, partitions, equipment","Floor build-up, wall layout","Đợt 2","","Chưa có",""),
- ("6102","P02","HoatTai","TCVN 2737:2023","Hoạt tải","Hoạt tải theo công năng, hệ số giảm hoạt tải theo diện tích, số tầng","Công năng từng phòng","Đợt 2","","Chưa có",""),
- ("6202","P02","LiveLoad","ASCE 7-22","Live load","Occupancy live load, live load reduction","Occupancy","Đợt 2","","Chưa có",""),
- ("6103","P03","GioTinh","TCVN 2737:2023, QCVN 02:2022/BXD","Tải trọng gió, thành phần tĩnh","Áp lực gió theo độ cao, dạng địa hình, hệ số khí động; tải gió từng tầng để gán vào ETABS","Vùng gió, địa hình, kích thước công trình, cao độ tầng","Đợt 2","","Chưa có","Ưu tiên cao trong đợt 2"),
- ("6203","P03","WindLoad","ASCE 7-22 Ch.26–27","Wind load (MWFRS)","Velocity pressure, gust effect factor, Cp; story wind forces","Basic wind speed, exposure, geometry","Đợt 2","","Chưa có",""),
- ("6104","P04","TaiTrongToHop","TCVN 2737:2023","Tổ hợp tải trọng","Hệ số tin cậy, hệ số tổ hợp; danh sách tổ hợp cơ bản, đặc biệt; đối chiếu tổng tải với phản lực đáy","Các trường hợp tải ETABS","Đợt 1","GĐ3","Bản nháp (templates/_nhap)","Trước đây đánh số 0101"),
- ("6204","P04","LoadCombination","ASCE 7-22 §2.3, §2.4","Load combinations","Strength (LRFD) and service combinations","Load cases","Đợt 2","","Chưa có","Trước đây đánh số 0201"),
- ("6105","P05","DongDat","TCVN 9386-1:2025","Tải trọng động đất","Phổ thiết kế, hệ số ứng xử q, lực cắt đáy theo phương pháp tĩnh lực ngang tương đương, phân phối theo tầng","Gia tốc nền, loại đất nền, chu kỳ, khối lượng tầng","Đợt 2","","Chưa có","Ưu tiên cao trong đợt 2"),
- ("6205","P05","Seismic","ASCE 7-22 Ch.11–12","Seismic load","Design spectrum, R, Cd, Ω0, ELF base shear, vertical distribution","Ss, S1, site class, period, story weights","Đợt 2","","Chưa có",""),
- ("6106","P06","GioDong","TCVN 2737:2023","Tải trọng gió, thành phần động","Tần số dao động riêng, thành phần động theo các dạng dao động","Chu kỳ, dạng dao động, khối lượng tầng từ ETABS","Đợt 2","","Chưa có","Bộ Mỹ đã gồm trong 6203"),
- ("6107","P07","ApLucDatNuoc","TCVN 2737:2023","Áp lực đất, áp lực nước","Áp lực đất tĩnh, chủ động; áp lực nước ngầm; phụ tải mặt đất","Chỉ tiêu đất, mực nước ngầm, chiều sâu hầm","Đợt 2","","Chưa có","Dùng cho tường tầng hầm, tường chắn, bể"),
- ("6207","P07","SoilWaterPressure","ASCE 7-22 §3.2","Soil and hydrostatic pressure","At-rest, active pressure; groundwater; surcharge","Soil data, water table","Đợt 3","","Chưa có",""),
+ ("6101","L01","DeadLoad","TCVN 2737:2023","Tĩnh tải","Lớp cấu tạo sàn, tường xây quy về tải phân bố, vách ngăn, thiết bị","Mặt cắt lớp cấu tạo, mặt bằng tường","Đợt 2","","Chưa có",""),
+ ("6201","L01","DeadLoad","ASCE 7-22","Dead load","Superimposed dead load, partitions, equipment","Floor build-up, wall layout","Đợt 2","","Chưa có",""),
+ ("6102","L02","LiveLoad","TCVN 2737:2023","Hoạt tải","Hoạt tải theo công năng, hệ số giảm hoạt tải theo diện tích, số tầng","Công năng từng phòng","Đợt 2","","Chưa có",""),
+ ("6202","L02","LiveLoad","ASCE 7-22","Live load","Occupancy live load, live load reduction","Occupancy","Đợt 2","","Chưa có",""),
+ ("6103","L03","WindLoad","TCVN 2737:2023, QCVN 02:2022/BXD","Tải trọng gió, thành phần tĩnh","Áp lực gió theo độ cao, dạng địa hình, hệ số khí động; tải gió từng tầng để gán vào ETABS","Vùng gió, địa hình, kích thước công trình, cao độ tầng","Đợt 2","","Chưa có","Ưu tiên cao trong đợt 2"),
+ ("6203","L03","WindLoad","ASCE 7-22 Ch.26–27","Wind load (MWFRS)","Velocity pressure, gust effect factor, Cp; story wind forces","Basic wind speed, exposure, geometry","Đợt 2","","Chưa có",""),
+ ("6104","L04","LoadCombination","TCVN 2737:2023","Tổ hợp tải trọng","Hệ số tin cậy, hệ số tổ hợp; danh sách tổ hợp cơ bản, đặc biệt; đối chiếu tổng tải với phản lực đáy","Các trường hợp tải ETABS","Đợt 1","GĐ3","Bản nháp (templates/_nhap)","Trước đây đánh số 0101"),
+ ("6204","L04","LoadCombination","ASCE 7-22 §2.3, §2.4","Load combinations","Strength (LRFD) and service combinations","Load cases","Đợt 2","","Chưa có","Trước đây đánh số 0201"),
+ ("6105","L05","Seismic","TCVN 9386-1:2025","Tải trọng động đất","Phổ thiết kế, hệ số ứng xử q, lực cắt đáy theo phương pháp tĩnh lực ngang tương đương, phân phối theo tầng","Gia tốc nền, loại đất nền, chu kỳ, khối lượng tầng","Đợt 2","","Chưa có","Ưu tiên cao trong đợt 2"),
+ ("6205","L05","Seismic","ASCE 7-22 Ch.11–12","Seismic load","Design spectrum, R, Cd, Ω0, ELF base shear, vertical distribution","Ss, S1, site class, period, story weights","Đợt 2","","Chưa có",""),
+ ("6106","L06","DynamicWind","TCVN 2737:2023","Tải trọng gió, thành phần động","Tần số dao động riêng, thành phần động theo các dạng dao động","Chu kỳ, dạng dao động, khối lượng tầng từ ETABS","Đợt 2","","Chưa có","Bộ Mỹ đã gồm trong 6203"),
+ ("6107","L07","SoilWaterPressure","TCVN 2737:2023","Áp lực đất, áp lực nước","Áp lực đất tĩnh, chủ động; áp lực nước ngầm; phụ tải mặt đất","Chỉ tiêu đất, mực nước ngầm, chiều sâu hầm","Đợt 2","","Chưa có","Dùng cho tường tầng hầm, tường chắn, bể"),
+ ("6207","L07","SoilWaterPressure","ASCE 7-22 §3.2","Soil and hydrostatic pressure","At-rest, active pressure; groundwater; surcharge","Soil data, water table","Đợt 3","","Chưa có",""),
  # ---- 7 Kiểm tra tổng thể
- ("7101","T01","ChuyenViNgang","TCVN 5574:2018, TCVN 9386-1:2025","Chuyển vị ngang","Chuyển vị đỉnh, chuyển vị lệch tầng do gió và động đất so với giới hạn","ETABS: Story Drifts, Joint Displacements","Đợt 2","","Chưa có",""),
- ("7201","T01","StoryDrift","ASCE 7-22 §12.8.6, §12.12","Story drift","Design story drift with Cd, Ie; allowable drift","ETABS: Story Drifts","Đợt 2","","Chưa có",""),
- ("7102","T02","PDelta","TCVN 9386-1:2025","Hiệu ứng P-Delta, ổn định tổng thể","Hệ số độ nhạy θ từng tầng; khi nào phải kể P-Delta","ETABS: Story Forces, Story Drifts","Đợt 2","","Chưa có",""),
- ("7202","T02","PDeltaStability","ASCE 7-22 §12.8.7","P-Delta stability","Stability coefficient θ, θmax","ETABS: Story Forces, Story Drifts","Đợt 2","","Chưa có",""),
- ("7103","T03","DeuDanKetCau","TCVN 9386-1:2025","Tính đều đặn của kết cấu","Xoắn (chuyển vị lớn nhất / trung bình), tầng mềm, phân bố khối lượng, độ lệch tâm","ETABS: Diaphragm Max/Avg Drifts, Story Stiffness, Mass","Đợt 2","","Chưa có",""),
- ("7203","T03","Irregularity","ASCE 7-22 §12.3","Structural irregularity","Torsional, soft story, weight, geometric irregularities","ETABS: Diaphragm drifts, story stiffness","Đợt 2","","Chưa có",""),
- ("7104","T04","KiemTraMoHinh","TCVN 9386-1:2025","Kiểm tra kết quả mô hình","Chu kỳ dao động, khối lượng tham gia ≥ 90%, tổng tải so với phản lực chân cột, lực cắt đáy phổ so với tĩnh","ETABS: Modal Participating Mass Ratios, Base Reactions","Đợt 2","","Chưa có","Nên làm sớm: bắt lỗi mô hình trước khi tính cấu kiện"),
- ("7204","T04","ModelCheck","ASCE 7-22 §12.9","Model check","Modal mass ≥ 90%, base reactions vs. applied loads, RSA scaling to ELF","ETABS: Modal ratios, Base Reactions","Đợt 2","","Chưa có",""),
- ("7105","T05","LatTruotTongThe","TCVN 2737:2023, TCVN 9362:2026","Lật, trượt tổng thể","Hệ số an toàn chống lật, chống trượt của công trình","Phản lực đáy, tổng tải trọng","Đợt 3","","Chưa có",""),
- ("7205","T05","OverturningSliding","ASCE 7-22","Overturning and sliding","Global overturning and sliding factors","Base reactions","Đợt 3","","Chưa có",""),
- ("7106","T06","GiaTocDinh","TCVN 2737:2023","Gia tốc đỉnh do gió","Gia tốc dao động đỉnh so với ngưỡng tiện nghi","Chu kỳ, khối lượng, tải gió động","Đợt 3","","Chưa có","Nhà cao tầng"),
- ("7107","T07","SoBoTietDien","TCVN 5574:2018, TCVN 9386-1:2025","Sơ bộ tiết diện","Chọn sơ bộ dầm, cột, vách, sàn; tỷ số nén cột, vách","Diện truyền tải, số tầng, nhịp","Đợt 2","","Chưa có",""),
- ("7207","T07","PreliminarySizing","ACI 318-19","Preliminary sizing","Initial member sizes, minimum thickness, axial ratio","Tributary area, spans","Đợt 3","","Chưa có",""),
+ ("7101","A01","StoryDrift","TCVN 5574:2018, TCVN 9386-1:2025","Chuyển vị ngang","Chuyển vị đỉnh, chuyển vị lệch tầng do gió và động đất so với giới hạn","ETABS: Story Drifts, Joint Displacements","Đợt 2","","Chưa có",""),
+ ("7201","A01","StoryDrift","ASCE 7-22 §12.8.6, §12.12","Story drift","Design story drift with Cd, Ie; allowable drift","ETABS: Story Drifts","Đợt 2","","Chưa có",""),
+ ("7102","A02","PDeltaStability","TCVN 9386-1:2025","Hiệu ứng P-Delta, ổn định tổng thể","Hệ số độ nhạy θ từng tầng; khi nào phải kể P-Delta","ETABS: Story Forces, Story Drifts","Đợt 2","","Chưa có",""),
+ ("7202","A02","PDeltaStability","ASCE 7-22 §12.8.7","P-Delta stability","Stability coefficient θ, θmax","ETABS: Story Forces, Story Drifts","Đợt 2","","Chưa có",""),
+ ("7103","A03","Irregularity","TCVN 9386-1:2025","Tính đều đặn của kết cấu","Xoắn (chuyển vị lớn nhất / trung bình), tầng mềm, phân bố khối lượng, độ lệch tâm","ETABS: Diaphragm Max/Avg Drifts, Story Stiffness, Mass","Đợt 2","","Chưa có",""),
+ ("7203","A03","Irregularity","ASCE 7-22 §12.3","Structural irregularity","Torsional, soft story, weight, geometric irregularities","ETABS: Diaphragm drifts, story stiffness","Đợt 2","","Chưa có",""),
+ ("7104","A04","ModelCheck","TCVN 9386-1:2025","Kiểm tra kết quả mô hình","Chu kỳ dao động, khối lượng tham gia ≥ 90%, tổng tải so với phản lực chân cột, lực cắt đáy phổ so với tĩnh","ETABS: Modal Participating Mass Ratios, Base Reactions","Đợt 2","","Chưa có","Nên làm sớm: bắt lỗi mô hình trước khi tính cấu kiện"),
+ ("7204","A04","ModelCheck","ASCE 7-22 §12.9","Model check","Modal mass ≥ 90%, base reactions vs. applied loads, RSA scaling to ELF","ETABS: Modal ratios, Base Reactions","Đợt 2","","Chưa có",""),
+ ("7105","A05","OverturningSliding","TCVN 2737:2023, TCVN 9362:2026","Lật, trượt tổng thể","Hệ số an toàn chống lật, chống trượt của công trình","Phản lực đáy, tổng tải trọng","Đợt 3","","Chưa có",""),
+ ("7205","A05","OverturningSliding","ASCE 7-22","Overturning and sliding","Global overturning and sliding factors","Base reactions","Đợt 3","","Chưa có",""),
+ ("7106","A06","PeakAcceleration","TCVN 2737:2023","Gia tốc đỉnh do gió","Gia tốc dao động đỉnh so với ngưỡng tiện nghi","Chu kỳ, khối lượng, tải gió động","Đợt 3","","Chưa có","Nhà cao tầng"),
+ ("7107","A07","PreliminarySizing","TCVN 5574:2018, TCVN 9386-1:2025","Sơ bộ tiết diện","Chọn sơ bộ dầm, cột, vách, sàn; tỷ số nén cột, vách","Diện truyền tải, số tầng, nhịp","Đợt 2","","Chưa có",""),
+ ("7207","A07","PreliminarySizing","ACI 318-19","Preliminary sizing","Initial member sizes, minimum thickness, axial ratio","Tributary area, spans","Đợt 3","","Chưa có",""),
  # ---- 1 Dầm
- ("1101","D01","DamBTCT","TCVN 5574:2018","Dầm bê tông cốt thép","Uốn, cắt, xoắn, bề rộng vết nứt, độ võng, cấu tạo thép","ETABS: Element Forces – Beams; kích thước, thép","Đợt 1","GĐ1–2","Bản 15 (tag D01-TCVN-b15)","Đã so sơ bộ với DCE 3 bộ số"),
- ("1201","D01","RCBeam","ACI 318-19","RC beam","Flexure, shear, torsion, deflection, crack control, detailing","ETABS: Element Forces – Beams","Đợt 1","GĐ1–2","Chưa có","Đức làm đầu tiên"),
- ("1102","D02","DamCao","TCVN 5574:2018","Dầm cao, dầm chuyển","Mô hình thanh chống – thanh giằng, cốt thép phân bố","ETABS: nội lực dầm chuyển, phản lực cột đỡ","Đợt 3","","Chưa có","TCVN chưa có mục riêng: chọn phương pháp ở cổng G0"),
- ("1202","D02","DeepBeamSTM","ACI 318-19 Ch.23","Deep beam (strut-and-tie)","Strut, tie, nodal zone capacity, distributed reinforcement","Transfer forces","Đợt 3","","Chưa có",""),
- ("1103","D03","ConsoleNgan","TCVN 5574:2018","Console ngắn, vai cột","Nén cục bộ, cắt, cốt thép ngang","Phản lực dầm gối lên vai","Đợt 2","","Chưa có",""),
- ("1203","D03","Corbel","ACI 318-19 §16.5","Corbel, bracket","Shear friction, tension tie, bearing","Reaction at corbel","Đợt 2","","Chưa có",""),
- ("1104","D04","DamLoMo","TCVN 5574:2018","Dầm có lỗ mở","Cắt, uốn tại lỗ kỹ thuật; cốt thép gia cường quanh lỗ","Vị trí, kích thước lỗ; nội lực dầm","Đợt 2","","Chưa có","Hay gặp do ống kỹ thuật xuyên dầm"),
- ("1204","D04","BeamOpening","ACI 318-19","Beam with web opening","Shear and flexure at opening, reinforcement around opening","Opening size, beam forces","Đợt 3","","Chưa có",""),
+ ("1101","B01","RCBeam","TCVN 5574:2018","Dầm bê tông cốt thép","Uốn, cắt, xoắn, bề rộng vết nứt, độ võng, cấu tạo thép","ETABS: Element Forces – Beams; kích thước, thép","Đợt 1","GĐ1–2","Beam-Rev12 (tag B01-TCVN-rev12)","Đã so sơ bộ với DCE 3 bộ số"),
+ ("1201","B01","RCBeam","ACI 318-19","RC beam","Flexure, shear, torsion, deflection, crack control, detailing","ETABS: Element Forces – Beams","Đợt 1","GĐ1–2","Chưa có","Đức làm đầu tiên"),
+ ("1102","B02","DeepBeamSTM","TCVN 5574:2018","Dầm cao, dầm chuyển","Mô hình thanh chống – thanh giằng, cốt thép phân bố","ETABS: nội lực dầm chuyển, phản lực cột đỡ","Đợt 3","","Chưa có","TCVN chưa có mục riêng: chọn phương pháp ở cổng G0"),
+ ("1202","B02","DeepBeamSTM","ACI 318-19 Ch.23","Deep beam (strut-and-tie)","Strut, tie, nodal zone capacity, distributed reinforcement","Transfer forces","Đợt 3","","Chưa có",""),
+ ("1103","B03","Corbel","TCVN 5574:2018","Console ngắn, vai cột","Nén cục bộ, cắt, cốt thép ngang","Phản lực dầm gối lên vai","Đợt 2","","Chưa có",""),
+ ("1203","B03","Corbel","ACI 318-19 §16.5","Corbel, bracket","Shear friction, tension tie, bearing","Reaction at corbel","Đợt 2","","Chưa có",""),
+ ("1104","B04","BeamOpening","TCVN 5574:2018","Dầm có lỗ mở","Cắt, uốn tại lỗ kỹ thuật; cốt thép gia cường quanh lỗ","Vị trí, kích thước lỗ; nội lực dầm","Đợt 2","","Chưa có","Hay gặp do ống kỹ thuật xuyên dầm"),
+ ("1204","B04","BeamOpening","ACI 318-19","Beam with web opening","Shear and flexure at opening, reinforcement around opening","Opening size, beam forces","Đợt 3","","Chưa có",""),
  # ---- 2 Cột, vách
- ("2101","C01","CotVachBTCT","TCVN 5574:2018","Cột, vách bê tông cốt thép","Nén uốn hai phương theo mô hình biến dạng phi tuyến, uốn dọc, cắt, cấu tạo","ETABS: Column Forces, Pier Forces","Đợt 1","GĐ1–2","Bản 5 (tag C01-TCVN-b5)","Huy chọn phương án tính"),
+ ("2101","C01","RCColumnWall","TCVN 5574:2018","Cột, vách bê tông cốt thép","Nén uốn hai phương theo mô hình biến dạng phi tuyến, uốn dọc, cắt, cấu tạo","ETABS: Column Forces, Pier Forces","Đợt 1","GĐ1–2","Column-Rev06 (tag C01-TCVN-rev06)","Huy chọn phương án tính"),
  ("2201","C01","RCColumnWall","ACI 318-19","RC column, wall","Biaxial P-M interaction, slenderness, shear, detailing","ETABS: Column Forces, Pier Forces","Đợt 1","GĐ2–3","Chưa có",""),
- ("2102","C02","VachLoi","TCVN 5574:2018, TCVN 9386-1:2025","Vách, lõi chịu cắt","Cắt trong mặt phẳng, vùng biên, cấu tạo kháng chấn","ETABS: Pier Forces, Spandrel Forces","Đợt 2","","Chưa có",""),
+ ("2102","C02","StructuralWall","TCVN 5574:2018, TCVN 9386-1:2025","Vách, lõi chịu cắt","Cắt trong mặt phẳng, vùng biên, cấu tạo kháng chấn","ETABS: Pier Forces, Spandrel Forces","Đợt 2","","Chưa có",""),
  ("2202","C02","StructuralWall","ACI 318-19 Ch.11","Structural wall","In-plane shear, axial-flexure, minimum reinforcement","ETABS: Pier Forces","Đợt 2","","Chưa có","Chi tiết kháng chấn ACI Ch.18 để v3"),
- ("2103","C03","NutKhung","TCVN 9386-1:2025, TCVN 5574:2018","Nút khung dầm – cột","Cắt trong nút, cốt đai trong nút, cột khỏe – dầm yếu","Nội lực dầm, cột tại nút","Đợt 2","","Chưa có",""),
+ ("2103","C03","BeamColumnJoint","TCVN 9386-1:2025, TCVN 5574:2018","Nút khung dầm – cột","Cắt trong nút, cốt đai trong nút, cột khỏe – dầm yếu","Nội lực dầm, cột tại nút","Đợt 2","","Chưa có",""),
  ("2203","C03","BeamColumnJoint","ACI 318-19 Ch.15","Beam-column joint","Joint shear, transverse reinforcement","Beam, column forces","Đợt 3","","Chưa có",""),
  # ---- 3 Sàn
- ("3101","S01","SanCoDam","TCVN 5574:2018","Sàn có dầm","Bản kê bốn cạnh, bản dầm: uốn, nứt, võng","ETABS/SAFE: mô men dải; nhịp, chiều dày","Đợt 1","GĐ3","Chưa có",""),
+ ("3101","S01","RCSlab","TCVN 5574:2018","Sàn có dầm","Bản kê bốn cạnh, bản dầm: uốn, nứt, võng","ETABS/SAFE: mô men dải; nhịp, chiều dày","Đợt 1","GĐ3","Chưa có",""),
  ("3201","S01","RCSlab","ACI 318-19 Ch.7–8","RC slab (one-way, two-way)","Flexure, deflection, minimum reinforcement","Strip moments","Đợt 1","GĐ4","Chưa có",""),
- ("3102","S02","SanPhang","TCVN 5574:2018","Sàn phẳng không dầm","Uốn theo dải, chọc thủng quanh cột, cốt thép chống chọc thủng, võng","SAFE/ETABS: mô men dải, phản lực cột","Đợt 2","","Chưa có",""),
+ ("3102","S02","FlatPlatePunching","TCVN 5574:2018","Sàn phẳng không dầm","Uốn theo dải, chọc thủng quanh cột, cốt thép chống chọc thủng, võng","SAFE/ETABS: mô men dải, phản lực cột","Đợt 2","","Chưa có",""),
  ("3202","S02","FlatPlatePunching","ACI 318-19 Ch.8, §22.6","Flat plate, punching shear","Two-way shear with unbalanced moment, shear reinforcement","Column reactions, unbalanced moments","Đợt 2","","Chưa có",""),
  # ---- 4 Móng, cọc
- ("4101","M01","MongNong","TCVN 5574:2018, TCVN 9362:2026","Móng đơn, móng băng","Áp lực đáy móng, chọc thủng, uốn bản móng, cắt","ETABS: Joint Reactions; chỉ tiêu đất","Đợt 1","GĐ4","Chưa có",""),
- ("4201","M01","Footing","ACI 318-19 Ch.13","Isolated, strip footing","Bearing pressure, punching, one-way shear, flexure","Joint Reactions, allowable bearing","Đợt 1","GĐ4","Chưa có",""),
- ("4102","M02","DaiCoc","TCVN 5574:2018, TCVN 10304:2025","Đài cọc","Phản lực đầu cọc, chọc thủng do cột và cọc, uốn, cắt","ETABS: Joint Reactions; sơ đồ cọc","Đợt 1","GĐ4","Chưa có",""),
- ("4202","M02","PileCap","ACI 318-19 Ch.13","Pile cap","Pile reactions, punching, shear, flexure (or STM)","Joint Reactions, pile layout","Đợt 2","","Chưa có",""),
- ("4103","M03","SucChiuTaiCoc","TCVN 10304:2025","Sức chịu tải cọc","Theo đất nền (chỉ tiêu cơ lý, SPT, CPT), theo vật liệu; cọc khoan nhồi, cọc ép","Hố khoan, thông số cọc","Đợt 1","GĐ4","Chưa có",""),
- ("4104","M04","MongBe","TCVN 5574:2018, TCVN 9362:2026","Móng bè","Áp lực đáy, chọc thủng, uốn theo dải","SAFE: phản lực, mô men dải","Đợt 2","","Chưa có",""),
- ("4204","M04","MatFoundation","ACI 318-19 Ch.13","Mat foundation","Bearing, punching, strip flexure","SAFE strip forces","Đợt 3","","Chưa có",""),
- ("4105","M05","LunNenMong","TCVN 9362:2026, TCVN 10304:2025","Lún nền, lún móng cọc","Lún móng nông (cộng lún từng lớp), lún khối móng quy ước của móng cọc","Hố khoan, tải đáy móng","Đợt 2","","Chưa có",""),
- ("4106","M06","CocTaiNgang","TCVN 10304:2025","Cọc chịu tải ngang","Chuyển vị, góc xoay đầu cọc, mô men thân cọc","Lực ngang đầu cọc, chỉ tiêu đất","Đợt 2","","Chưa có",""),
- ("4107","M07","ThanCoc","TCVN 5574:2018, TCVN 10304:2025","Kết cấu thân cọc","Cốt thép cọc khoan nhồi theo chiều sâu; cọc đúc sẵn khi cẩu, dựng","Nội lực thân cọc (M06), thông số cọc","Đợt 2","","Chưa có",""),
- ("4207","M07","PileSection","ACI 318-19 Ch.13","Pile section design","Axial-flexure of pile section","Pile forces","Đợt 3","","Chưa có",""),
+ ("4101","F01","Footing","TCVN 5574:2018, TCVN 9362:2026","Móng đơn, móng băng","Áp lực đáy móng, chọc thủng, uốn bản móng, cắt","ETABS: Joint Reactions; chỉ tiêu đất","Đợt 1","GĐ4","Chưa có",""),
+ ("4201","F01","Footing","ACI 318-19 Ch.13","Isolated, strip footing","Bearing pressure, punching, one-way shear, flexure","Joint Reactions, allowable bearing","Đợt 1","GĐ4","Chưa có",""),
+ ("4102","F02","PileCap","TCVN 5574:2018, TCVN 10304:2025","Đài cọc","Phản lực đầu cọc, chọc thủng do cột và cọc, uốn, cắt","ETABS: Joint Reactions; sơ đồ cọc","Đợt 1","GĐ4","Chưa có",""),
+ ("4202","F02","PileCap","ACI 318-19 Ch.13","Pile cap","Pile reactions, punching, shear, flexure (or STM)","Joint Reactions, pile layout","Đợt 2","","Chưa có",""),
+ ("4103","F03","PileCapacity","TCVN 10304:2025","Sức chịu tải cọc","Theo đất nền (chỉ tiêu cơ lý, SPT, CPT), theo vật liệu; cọc khoan nhồi, cọc ép","Hố khoan, thông số cọc","Đợt 1","GĐ4","Chưa có",""),
+ ("4104","F04","MatFoundation","TCVN 5574:2018, TCVN 9362:2026","Móng bè","Áp lực đáy, chọc thủng, uốn theo dải","SAFE: phản lực, mô men dải","Đợt 2","","Chưa có",""),
+ ("4204","F04","MatFoundation","ACI 318-19 Ch.13","Mat foundation","Bearing, punching, strip flexure","SAFE strip forces","Đợt 3","","Chưa có",""),
+ ("4105","F05","Settlement","TCVN 9362:2026, TCVN 10304:2025","Lún nền, lún móng cọc","Lún móng nông (cộng lún từng lớp), lún khối móng quy ước của móng cọc","Hố khoan, tải đáy móng","Đợt 2","","Chưa có",""),
+ ("4106","F06","LateralPile","TCVN 10304:2025","Cọc chịu tải ngang","Chuyển vị, góc xoay đầu cọc, mô men thân cọc","Lực ngang đầu cọc, chỉ tiêu đất","Đợt 2","","Chưa có",""),
+ ("4107","F07","PileSection","TCVN 5574:2018, TCVN 10304:2025","Kết cấu thân cọc","Cốt thép cọc khoan nhồi theo chiều sâu; cọc đúc sẵn khi cẩu, dựng","Nội lực thân cọc (F06), thông số cọc","Đợt 2","","Chưa có",""),
+ ("4207","F07","PileSection","ACI 318-19 Ch.13","Pile section design","Axial-flexure of pile section","Pile forces","Đợt 3","","Chưa có",""),
  # ---- 5 Kết cấu thép
- ("5301","K01","SteelTensionCompression","AISC 360-22 Ch.D, E","Steel tension, compression member","Yielding, rupture, flexural and torsional buckling","ETABS: steel frame forces","Đợt 1","GĐ4","Chưa có",""),
- ("5302","K02","SteelBeam","AISC 360-22 Ch.F, G","Steel beam","Flexure (yielding, LTB, local buckling), shear, deflection","ETABS: steel frame forces","Đợt 1","GĐ3–4","Chưa có","AISC làm đầu tiên"),
- ("5303","K03","SteelBeamColumn","AISC 360-22 Ch.H","Steel beam-column","Combined axial and flexure interaction","ETABS: steel frame forces","Đợt 1","GĐ4","Chưa có",""),
- ("5304","K04","BoltedConnection","AISC 360-22 Ch.J","Bolted connection","Bolt shear, tension, bearing, slip-critical, block shear","Connection forces","Đợt 2","","Chưa có",""),
- ("5305","K05","WeldedConnection","AISC 360-22 Ch.J","Welded connection","Fillet, groove weld strength","Connection forces","Đợt 2","","Chưa có",""),
- ("5306","K06","BasePlate","AISC 360-22, AISC DG1, ACI 318-19 Ch.17","Base plate, anchor rods","Concrete bearing, plate bending, anchor tension and shear, shear lug","Column base reactions","Đợt 2","","Chưa có",""),
- ("5307","K07","CompositeBeam","AISC 360-22 Ch.I","Composite steel beam","Shear studs, composite flexure, construction and service deflection","Beam forces, deck data","Đợt 3","","Chưa có",""),
- ("5101","K01","KeoNenThep","TCVN 5575:2024","Cấu kiện thép chịu kéo, nén","Bền, ổn định tổng thể, ổn định cục bộ","Nội lực ETABS","v3","","Chưa có","Sau khi bộ AISC ổn định"),
- ("5102","K02","DamThep","TCVN 5575:2024","Dầm thép","Bền uốn, cắt, ổn định tổng thể, võng","Nội lực ETABS","v3","","Chưa có",""),
- ("5103","K03","NenUonThep","TCVN 5575:2024","Cấu kiện thép nén uốn","Bền, ổn định trong và ngoài mặt phẳng","Nội lực ETABS","v3","","Chưa có",""),
+ ("5301","M01","SteelTensionCompression","AISC 360-22 Ch.D, E","Steel tension, compression member","Yielding, rupture, flexural and torsional buckling","ETABS: steel frame forces","Đợt 1","GĐ4","Chưa có",""),
+ ("5302","M02","SteelBeam","AISC 360-22 Ch.F, G","Steel beam","Flexure (yielding, LTB, local buckling), shear, deflection","ETABS: steel frame forces","Đợt 1","GĐ3–4","Chưa có","AISC làm đầu tiên"),
+ ("5303","M03","SteelBeamColumn","AISC 360-22 Ch.H","Steel beam-column","Combined axial and flexure interaction","ETABS: steel frame forces","Đợt 1","GĐ4","Chưa có",""),
+ ("5304","M04","BoltedConnection","AISC 360-22 Ch.J","Bolted connection","Bolt shear, tension, bearing, slip-critical, block shear","Connection forces","Đợt 2","","Chưa có",""),
+ ("5305","M05","WeldedConnection","AISC 360-22 Ch.J","Welded connection","Fillet, groove weld strength","Connection forces","Đợt 2","","Chưa có",""),
+ ("5306","M06","BasePlate","AISC 360-22, AISC DG1, ACI 318-19 Ch.17","Base plate, anchor rods","Concrete bearing, plate bending, anchor tension and shear, shear lug","Column base reactions","Đợt 2","","Chưa có",""),
+ ("5307","M07","CompositeBeam","AISC 360-22 Ch.I","Composite steel beam","Shear studs, composite flexure, construction and service deflection","Beam forces, deck data","Đợt 3","","Chưa có",""),
+ ("5101","M01","SteelTensionCompression","TCVN 5575:2024","Cấu kiện thép chịu kéo, nén","Bền, ổn định tổng thể, ổn định cục bộ","Nội lực ETABS","v3","","Chưa có","Sau khi bộ AISC ổn định"),
+ ("5102","M02","SteelBeam","TCVN 5575:2024","Dầm thép","Bền uốn, cắt, ổn định tổng thể, võng","Nội lực ETABS","v3","","Chưa có",""),
+ ("5103","M03","SteelBeamColumn","TCVN 5575:2024","Cấu kiện thép nén uốn","Bền, ổn định trong và ngoài mặt phẳng","Nội lực ETABS","v3","","Chưa có",""),
  # ---- 8 Cấu kiện khác
- ("8101","X01","CauThang","TCVN 5574:2018","Cầu thang bê tông cốt thép","Bản thang, bản chiếu nghỉ, dầm chiếu nghỉ: uốn, cắt, võng","Kích thước thang, tải","Đợt 2","","Chưa có",""),
+ ("8101","X01","RCStair","TCVN 5574:2018","Cầu thang bê tông cốt thép","Bản thang, bản chiếu nghỉ, dầm chiếu nghỉ: uốn, cắt, võng","Kích thước thang, tải","Đợt 2","","Chưa có",""),
  ("8201","X01","RCStair","ACI 318-19","RC stair","Flight and landing flexure, shear, deflection","Stair geometry, loads","Đợt 3","","Chưa có",""),
- ("8102","X02","TuongTangHam","TCVN 5574:2018","Tường tầng hầm","Uốn ngoài mặt phẳng do áp lực đất, nước; nứt","Áp lực từ 6107, cao độ sàn hầm","Đợt 2","","Chưa có",""),
+ ("8102","X02","BasementWall","TCVN 5574:2018","Tường tầng hầm","Uốn ngoài mặt phẳng do áp lực đất, nước; nứt","Áp lực từ 6107, cao độ sàn hầm","Đợt 2","","Chưa có",""),
  ("8202","X02","BasementWall","ACI 318-19 Ch.11","Basement wall","Out-of-plane flexure, shear, crack control","Lateral pressure, floor levels","Đợt 3","","Chưa có",""),
- ("8103","X03","TuongChan","TCVN 9362:2026, TCVN 5574:2018","Tường chắn đất","Ổn định lật, trượt, sức chịu tải nền; kết cấu thân, bản đáy","Chỉ tiêu đất, chiều cao tường","Đợt 3","","Chưa có",""),
+ ("8103","X03","RetainingWall","TCVN 9362:2026, TCVN 5574:2018","Tường chắn đất","Ổn định lật, trượt, sức chịu tải nền; kết cấu thân, bản đáy","Chỉ tiêu đất, chiều cao tường","Đợt 3","","Chưa có",""),
  ("8203","X03","RetainingWall","ACI 318-19","Retaining wall","Overturning, sliding, bearing; stem and footing design","Soil data, wall height","Đợt 3","","Chưa có",""),
- ("8104","X04","BeChua","TCVN 5574:2018","Bể chứa bê tông cốt thép","Uốn thành, đáy bể; bề rộng vết nứt giới hạn chặt","Kích thước bể, mực nước, áp lực đất","Đợt 3","","Chưa có","Bộ Mỹ dùng ACI 350: ngoài v2"),
+ ("8104","X04","RCTank","TCVN 5574:2018","Bể chứa bê tông cốt thép","Uốn thành, đáy bể; bề rộng vết nứt giới hạn chặt","Kích thước bể, mực nước, áp lực đất","Đợt 3","","Chưa có","Bộ Mỹ dùng ACI 350: ngoài v2"),
  ("8205","X05","PostInstalledAnchor","ACI 318-19 Ch.17","Anchors in concrete","Steel, concrete breakout, pullout, pryout; post-installed rebar","Anchor forces, product data","Đợt 2","","Chưa có","TCVN không có mục riêng"),
 ]
 
@@ -122,6 +122,12 @@ for i in ITEMS:
     assert len(i) == 11 and i[0][0] in NHOM and i[0][1] in BO and i[7] in DOT, i[0]
     assert len(i[2]) <= 30 and "-" not in i[2] and " " not in i[2], i[2]
 ITEMS.sort(key=lambda i: (THU_TU.index(i[0][0]), i[0][2:], i[0][1]))
+
+
+def ten_file(s, ma, mota, tc):
+    """Tên file mẫu trong thư viện: <Mã>_<Bộ>_<MoTa>, ví dụ B01_TCVN_RCBeam. Bảng chung (mã —): <Số>_<MoTa>.
+    Khi xuất cho dự án, công cụ tự động ghép tên ISO 19650: <DuAn>-CC1-<Khoi>-<Tang>-CA-S-<Số>_<MoTa>."""
+    return f"{s}_{mota}" if ma == "—" else f"{ma}_{tc.split()[0]}_{mota}"
 
 
 def header(ws, ten, ncol):
@@ -190,7 +196,7 @@ for name, title, bos in BANG:
         elif s[0] == "0": ng = "Huy, Đức"
         elif dot == "v3": ng = "—"
         else: ng = NGUOI[s[1]]
-        data.append((len(data) + 1, NHOM[s[0]], f"XXX-CC1-XX-XX-CA-S-{s}_{mota}", s, ma, nd, tc, kt, dv, ng, dot, gd,
+        data.append((len(data) + 1, NHOM[s[0]], ten_file(s, ma, mota, tc), s, ma, nd, tc, kt, dv, ng, dot, gd,
                      "Chưa" if ban == "Chưa có" else "Xem ghi chú", ban, gc))
     end = END[name] = table(ws, COLS, data, [5, 13, 42, 6, 6, 24, 26, 40, 28, 9, 8, 9, 9, 20, 28])
     dvl = DataValidation(type="list", formula1='"Chưa,G0,G1,G2,G3,G4,G5,Xem ghi chú"', allow_blank=True)
@@ -245,21 +251,24 @@ table(ws, ["Bước", "Việc", "Nội dung", "Bảng tính dùng (số, mã)"],
 
 # QuyTacDatTen
 ws = wb.create_sheet("QuyTacDatTen")
-header(ws, "Quy tắc đặt tên (ISO 19650)", 5)
+header(ws, "Quy tắc đặt tên", 5)
 q = [
+ ("Mẫu", "Tên file mẫu (thư viện)", "<Mã>_<Bộ>_<MoTa>", "Mã: chữ cái tiếng Anh + 2 chữ số. Bộ: TCVN / ACI / ASCE / AISC. Mô tả tiếng Anh, giống nhau ở mọi bộ", "B01_TCVN_RCBeam.xlsx; B01_ACI_RCBeam.xlsx; C01_TCVN_RCColumnWall.xlsm"),
+ ("Mẫu", "Bảng chung (không có mã)", "<Số>_<MoTa>", "Mẫu, thư viện dùng chung các bộ", "0001_CalcTemplate.xlsx"),
+ ("Mẫu", "Chữ cái của mã", "L, A, B, C, S, F, M, X", "L tải trọng (Load), A kiểm tra tổng thể (Analysis check), B dầm (Beam), C cột vách (Column/wall), S sàn (Slab), F móng cọc (Foundation), M kết cấu thép (steel Member), X cấu kiện khác", "Không dùng G (trùng tên cổng G0–G5)"),
+ ("Dự án", "Tên ISO 19650 khi xuất cho dự án", "<DuAn>-CC1-<Khoi>-<Tang>-CA-S-<Số>_<MoTa>", "Công cụ tự động ghép khi chép mẫu sang dự án (chưa làm). Các trường bên dưới", "DHIA-CC1-T1-ZZ-CA-S-1101_RCBeam.xlsx"),
  (1, "Dự án", "XXX", "Mã dự án theo BEP; XXX khi là file mẫu thư viện", "Trường Project"),
  (2, "Đơn vị thực hiện", "CC1", "Tổng công ty CC1", "Trường Originator"),
  (3, "Phân chia chức năng", "XX / ZZ / T1…", "Khối, hạng mục; XX = không áp dụng (file mẫu); ZZ = nhiều khối", "Trường Functional breakdown"),
  (4, "Phân chia không gian", "XX / ZZ / B1, 01…", "Tầng; XX = không áp dụng; ZZ = nhiều tầng", "Trường Spatial breakdown"),
  (5, "Loại tài liệu", "CA / SH", "CA = bản tính; SH = bảng danh mục", "Trường Form; cần đối chiếu bản phụ lục gốc"),
  (6, "Bộ môn", "S", "Kết cấu", "Trường Discipline"),
- (7, "Số", "4 chữ số", "Chữ số 1: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép, 6 tải trọng, 7 tổng thể, 8 cấu kiện khác). Chữ số 2: bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC). Hai số cuối: số của mã", "D01 TCVN = 1101; P04 TCVN = 6104; T01 ASCE = 7201"),
- (8, "Mô tả", "_<MoTa>", "Không dấu, không khoảng trắng, không gạch ngang, viết hoa chữ đầu mỗi từ, ≤ 30 ký tự. TCVN tiếng Việt, ACI/AISC tiếng Anh", "Không phải trường ISO"),
+ (7, "Số", "4 chữ số", "Chữ số 1: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép, 6 tải trọng, 7 tổng thể, 8 cấu kiện khác). Chữ số 2: bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC). Hai số cuối: số của mã", "B01 TCVN = 1101; L04 TCVN = 6104; A01 ASCE = 7201"),
+ (8, "Mô tả", "_<MoTa>", "Tiếng Anh, không khoảng trắng, không gạch ngang, viết hoa chữ đầu mỗi từ, ≤ 30 ký tự; giống nhau ở mọi bộ", "Không phải trường ISO"),
  ("—", "Trạng thái", "S0, S1, S2, S3, S4, A1…, CR", "Metadata trong 00_ThongTin, không đưa vào tên", "Đang làm = S0; gửi kiểm = S3; phê duyệt = A1"),
  ("—", "Lần sửa", "P01.01 / P01 / C01", "Metadata trong 00_ThongTin, không đưa vào tên", "Đang làm / chia sẻ / phát hành"),
- ("—", "Chữ cái của mã", "P, T, D, C, S, M, K, X", "P tải trọng, T tổng thể, D dầm, C cột vách, S sàn, M móng cọc, K kết cấu thép, X cấu kiện khác", "Không dùng G (trùng tên cổng G0–G5)"),
- ("Ví dụ", "File mẫu", "XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx", "Dầm D01 TCVN trong thư viện", ""),
- ("Ví dụ", "File dự án", "DHIA-CC1-T1-ZZ-CA-S-1101_DamBTCT.xlsx", "Dầm D01 TCVN, dự án DHIA, khối T1, nhiều tầng", "Nhiều file cùng số trong một dự án: tách theo khối, tầng"),
+ ("Ví dụ", "File mẫu", "B01_TCVN_RCBeam.xlsx", "Dầm B01 TCVN trong thư viện", ""),
+ ("Ví dụ", "File dự án", "DHIA-CC1-T1-ZZ-CA-S-1101_RCBeam.xlsx", "Dầm B01 TCVN, dự án DHIA, khối T1, nhiều tầng", "Nhiều file cùng số trong một dự án: tách theo khối, tầng"),
 ]
 table(ws, ["Thứ tự", "Trường", "Giá trị", "Ý nghĩa", "Ghi chú"], q, [8, 22, 34, 70, 44])
 
@@ -303,13 +312,13 @@ wb.save(OUT)
 # Dữ liệu cho trang tiến độ: docs/tien-do/danhmuc.js (tên tiếng Việt cho mọi bảng tính)
 import json, pathlib
 TEN_VN = {i[1]: i[4] for i in ITEMS if i[0][1] == "1"}
-TEN_VN.update({"K04": "Liên kết bu lông", "K05": "Liên kết hàn", "K06": "Bản đế chân cột, bu lông neo",
-               "K07": "Dầm liên hợp thép – bê tông", "X05": "Neo vào bê tông, cấy thép"})
+TEN_VN.update({"M04": "Liên kết bu lông", "M05": "Liên kết hàn", "M06": "Bản đế chân cột, bu lông neo",
+               "M07": "Dầm liên hợp thép – bê tông", "X05": "Neo vào bê tông, cấy thép"})
 dm = []
 for (s, ma, mota, tc, nd, kt, dv, dot, gd, ban, gc) in ITEMS:
     ten = nd if s[1] in "01" else TEN_VN[ma]
     ben = "chung" if s[1] == "0" else ("vn" if s[1] == "1" else "us")
-    dm.append([s, ma, NHOM[s[0]], ten, tc, dot, gd, ben, f"XXX-CC1-XX-XX-CA-S-{s}_{mota}.xlsx"])
+    dm.append([s, ma, NHOM[s[0]], ten, tc, dot, gd, ben, ten_file(s, ma, mota, tc) + ".xlsx"])
 # Ghi dữ liệu vào trang tiến độ, giữa hai dòng đánh dấu DM:BAT_DAU / DM:KET_THUC
 html = pathlib.Path(OUT).parent / "tien-do" / "index.html"
 h = html.read_text(encoding="utf-8")

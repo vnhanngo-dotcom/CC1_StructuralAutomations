@@ -1,4 +1,4 @@
-"""Sinh đặc tả (JSON) cho file Excel D01 dầm. Bộ áp (PowerShell + Excel COM) đọc JSON và dựng file."""
+"""Sinh đặc tả (JSON) cho file Excel B01 dầm. Bộ áp (PowerShell + Excel COM) đọc JSON và dựng file."""
 import json, re, sys, datetime
 
 SP = sys.argv[1]
@@ -17,7 +17,7 @@ op(o="set", sh=TT, a="A5", v="THÔNG TIN BẢNG TÍNH", s="title")
 op(o="merge", sh=TT, a="A6:B6"); op(o="merge", sh=TT, a="C6:D6"); op(o="merge", sh=TT, a="E6:H6")
 op(o="set", sh=TT, a="A6", v="MỤC", s="th"); op(o="set", sh=TT, a="C6", v="GIÁ TRỊ", s="th"); op(o="set", sh=TT, a="E6", v="NGUỒN / GHI CHÚ", s="th")
 op(o="style", sh=TT, a="A6:H6", s="th")
-info = [("Mã bảng tính", "D01", "BT_Ma", "Cố định theo mẫu", False, "@"),
+info = [("Mã bảng tính", "B01", "BT_Ma", "Cố định theo mẫu", False, "@"),
         ("Tên bảng tính", "Tính toán dầm bê tông cốt thép", "BT_Ten", "Cố định theo mẫu", False, "@"),
         ("Tiêu chuẩn áp dụng", "TCVN 5574:2018", "BT_TieuChuan", "Cố định theo mẫu", False, "@"),
         ("Rev", 0, "BT_Rev", "Công cụ ghi: 00, tăng 1 mỗi lần mở lại cổng sau khi chốt", False, "00"),

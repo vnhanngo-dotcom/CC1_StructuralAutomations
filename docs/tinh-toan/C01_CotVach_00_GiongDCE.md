@@ -50,11 +50,11 @@ Kiểm bằng `tools/c01/tham_chieu_dce.py` (chạy lại ngày 01/12/2026), so 
 
 | # | Đại lượng | Cách DCE làm | Điều TCVN | Đánh giá |
 |---|---|---|---|---|
-| 2.1 | Rb, Rbt | Tra bảng của DCE. B30: 17; 1,15 (khớp TCVN). **B22.5: 13; 1,0** | Bảng 7 | ✅ B30. 🟡 B22.5 không có trong TCVN; D01 nội suy Rbt = 0,975 (S7) |
+| 2.1 | Rb, Rbt | Tra bảng của DCE. B30: 17; 1,15 (khớp TCVN). **B22.5: 13; 1,0** | Bảng 7 | ✅ B30. 🟡 B22.5 không có trong TCVN; B01 nội suy Rbt = 0,975 (S7) |
 | 2.2 | Eb | B30: 32 500. **B22.5: 29 000** | Bảng 10 | 🟡 Nội suy B22.5 là 28 750 (S7) |
 | 2.3 | Rb khi nén uốn | 0,85·Rb (gọi là γb) | 6.1.2.3c: γb3 = 0,85 khi đổ bê tông theo phương đứng, lớp đổ > 1,5 m | ✅ hợp lý cho cột, vách. 🟡 Không áp γb3 khi tính cắt, không có γb1 (S6) |
 | 2.4 | Rs | 435 (CB500) | Bảng 13 | ✅ |
-| 2.5 | Rsc | 435 (bản gốc) hoặc 400 (bản dự án) | Bảng 13, chú thích 1: **400 khi tính với tải ngắn hạn** | ❓ Tổ hợp có tải tạm thời ngắn hạn thì 400; D01 đã chốt 400 khi γb1 = 1 (S5) |
+| 2.5 | Rsc | 435 (bản gốc) hoặc 400 (bản dự án) | Bảng 13, chú thích 1: **400 khi tính với tải ngắn hạn** | ❓ Tổ hợp có tải tạm thời ngắn hạn thì 400; B01 đã chốt 400 khi γb1 = 1 (S5) |
 | 2.6 | Es | 200 000 | 6.2.3.3 | ✅ |
 | 2.7 | Thép cột | Đều chu vi; nx thanh cạnh X, ny thanh cạnh Y; tâm thanh cách mép **a = c + d/2** (c tính tới mép thép chủ) | | ✅ |
 | 2.8 | Thép vách | Hai lớp theo bề dày. Mỗi mặt: nb thanh trong vùng biên dài Lb, từ (c + d/2) đến (Lb − d/2) kể từ đầu vách; thanh giữa chia đều giữa hai vùng biên | | ✅ |
@@ -140,7 +140,7 @@ Kiểm tay nhanh P5: N = 5 876 kN, riêng phương dày 200 mm tiết diện ch�
 
 | # | Đại lượng | Cách DCE làm | Điều TCVN | Đánh giá |
 |---|---|---|---|---|
-| 5.1 | h0 | h − c − d_đai ngoài/2 | | 🟡 Không theo trọng tâm thép dọc; D01 đã chốt cách này (S10) |
+| 5.1 | h0 | h − c − d_đai ngoài/2 | | 🟡 Không theo trọng tâm thép dọc; B01 đã chốt cách này (S10) |
 | 5.2 | qsw | Σ Rsw·n·Asw/s. Rsw = 170 khi d ≤ 8 (CB240-T), 280 khi d > 8 (CB400-V) | (92), Bảng 14 | ✅ |
 | 5.3 | Điều kiện kể đai | Bỏ toàn bộ đai khi qsw < 0,25·Rbt·b | (96) | ✅ ❓ TCVN cho phép vẫn kể đai theo (97); DCE không dùng (97) |
 | 5.4 | Bước đai lớn nhất | **Không kiểm** | (98): sw ≤ Rbt·b·h0²/Q | 🔴 S18 |
@@ -186,13 +186,13 @@ Ví dụ V2 cho thấy chỉ vì qsw thiếu 2 % so với (96) mà toàn bộ đ
 | **S1** | Uốn xiên: trục trung hòa cố định theo hướng mô men gộp, lấy hình chiếu | 🔴 | Mô hình biến dạng 8.1.2.7, tìm góc trục trung hòa |
 | S2 | φL = 2 cố định | 🟡 | Tính theo (48) khi có tổ hợp dài hạn; mặc định 2 |
 | S3 | e0 tối thiểu áp hai phương cùng lúc; vách lấy Lw/30 trong mặt phẳng | ❓ | Anh chốt |
-| S4 | Vách phương chính, a < h0: chặn 0,75 (bản dự án) | 🟡 | Giữ như D01 (ghi đè có lý do) hoặc theo chữ TCVN |
-| S5 | Rsc = 435 hay 400 | ❓ | 400 khi tổ hợp có tải ngắn hạn, như D01 |
+| S4 | Vách phương chính, a < h0: chặn 0,75 (bản dự án) | 🟡 | Giữ như B01 (ghi đè có lý do) hoặc theo chữ TCVN |
+| S5 | Rsc = 435 hay 400 | ❓ | 400 khi tổ hợp có tải ngắn hạn, như B01 |
 | S6 | γb3 chỉ áp khi nén uốn; không có γb1 | 🟡 | Tham số γb1, γb3, áp nhất quán |
-| S7 | B22.5: Rbt 1,0; Eb 29 000 | 🟡 | Nội suy như D01 |
+| S7 | B22.5: Rbt 1,0; Eb 29 000 | 🟡 | Nội suy như B01 |
 | **S8** | Cắt: không có nhánh kéo; chặn dưới sau φn | 🔴 | Theo 8.1.3.3.2 |
 | S9 | Kéo thuần trừ cả bê tông | 🟡 | Theo (52) |
-| S10 | h0 khi cắt không theo thép dọc | 🟡 | Giữ như D01 |
+| S10 | h0 khi cắt không theo thép dọc | 🟡 | Giữ như B01 |
 | S11 | L0 theo cả chiều cao tầng | 🟡 | Giữ; cho nhập H tính toán riêng |
 | S12 | Chỉ kiểm hai đầu đoạn | 🟡 | Giữ |
 | **S13** | Không kiểm dải bê tông (88) | 🔴 | Thêm |
@@ -213,10 +213,10 @@ Ví dụ V2 cho thấy chỉ vì qsw thiếu 2 % so với (96) mà toàn bộ đ
 | H1 | Bảng tính bước 1 giống **bản DCE nào**: bản gốc (Rsc 435, không chặn 0,75) hay bản dự án (400, chặn 0,75)? | Bản dự án, có tham số đổi |
 | H2 | Có chấp nhận FS bản giống DCE lệch đến **khoảng 3 %** không, hay phải dò ra cách chọn 33 điểm cho trùng hẳn? | Chấp nhận 3 %; phần cải tiến sẽ thay cách tính này |
 | H3 | S3: e0 tối thiểu áp **hai phương cùng lúc** như DCE? Với vách có lấy Lw/30 không? | Giữ hai phương; vách cần anh quyết |
-| H4 | S5: Rsc 400 khi tổ hợp có tải ngắn hạn, như D01? | Có |
+| H4 | S5: Rsc 400 khi tổ hợp có tải ngắn hạn, như B01? | Có |
 | H5 | S16: mô hình ETABS dự án thường có chạy P-Delta không? | Có thì thêm tham số bỏ η |
 | H6 | 5.2 và S19: cách kể đai khi cắt (đai trong của cột, đai biên của vách) | Anh chốt cách bố trí thực tế |
 | H7 | Thứ tự cải tiến sau bước giống DCE | 🔴 trước: S1, S8, S13, S18; rồi ❓; rồi 🟡 |
-| H8 | Mã bảng `C01`, tên sheet | `C01`; tên sheet kiểu D01 |
+| H8 | Mã bảng `C01`, tên sheet | `C01`; tên sheet kiểu B01 |
 | H9 | Cách tính nén uốn trong Excel | Hàm C# (Excel-DNA) vì phải tính lặp. Cần tải gói NuGet, em hỏi riêng trước khi tải |
 | H10 | Quy định giao diện "v2.1" | Máy chỉ có v1.2; anh gửi bản v2.1 nếu có |

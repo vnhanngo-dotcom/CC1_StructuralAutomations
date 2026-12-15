@@ -1,9 +1,11 @@
 # C01 Cột, vách — bản 2, 3, 4: nhiều tổ hợp nội lực
 
+> **Bản hiện hành: `templates/TCVN/C01_TCVN_RCColumnWall.xlsm` (= Column-Rev06).** Tên `CC1-TKB-CAL-S-Column-RevNN` và `C01_CotVach_banN` nhắc bên dưới là các bản cũ, đã bỏ khỏi `templates/`; lấy lại từ tag `C01-TCVN-rev06` (RevNN) hoặc `C01-TCVN-b5` (banN): `git show <tag>:templates/<tên file>`.
+>
 > Trạng thái: **chờ kỹ sư kiểm**. File:
-> - `templates/C01_CotVach_ban2.xlsm`: bản 2 (03/12/2026), chạy một Excel;
-> - `templates/C01_CotVach_ban3.xlsm`: bản 2 thêm chạy song song (04/12/2026). Cách tính, sheet, kết quả như bản 2;
-> - `templates/C01_CotVach_ban4.xlsm`: bản 3, mỗi tổ hợp tính bằng VBA chép đúng từng công thức (04/12/2026, mục 4b). Sheet, kết quả như bản 3, nhanh hơn khoảng 14 lần.
+> - `templates/CC1-TKB-CAL-S-Column-Rev01.xlsm`: bản 2 (03/12/2026), chạy một Excel;
+> - `templates/CC1-TKB-CAL-S-Column-Rev02.xlsm`: bản 2 thêm chạy song song (04/12/2026). Cách tính, sheet, kết quả như bản 2;
+> - `templates/CC1-TKB-CAL-S-Column-Rev03.xlsm`: bản 3, mỗi tổ hợp tính bằng VBA chép đúng từng công thức (04/12/2026, mục 4b). Sheet, kết quả như bản 3, nhanh hơn khoảng 14 lần.
 > Anh Huy yêu cầu và chốt (03/12/2026):
 > - report nhiều tổ hợp;
 > - 7 biểu đồ 0°–90° có chấm tổ hợp theo góc gần nhất, thêm biểu đồ góc nguy hiểm nhất;
@@ -157,7 +159,7 @@ Cả bảng tính và bản đối chứng đều do Claude viết: **chưa đư
 ```
 python -I tools/c01/gen_c01.py <spec1.json>
 python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl.json> <c01_nl.bas>
-powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xlsx -SpecPath <spec_nl.json> -Vba <c01_nl.bas> -Out templates/C01_CotVach_ban3.xlsm -Logo docs/assets/cc1_logo_header.png
+powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/CC1-TKB-CAL-S-Column-Rev00.xlsx -SpecPath <spec_nl.json> -Vba <c01_nl.bas> -Out templates/CC1-TKB-CAL-S-Column-Rev02.xlsm -Logo docs/assets/cc1_logo_header.png
 ```
 
 - Bản 2 dựng **trên file bản 1 đang có**, giữ nguyên số liệu anh đã nhập ở `TinhCot`.
@@ -167,13 +169,13 @@ powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xls
 
   ```
   python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl4.json> <c01_nl4.bas> ban4
-  powershell -File tools/c01/apply_c01_ban4.ps1 -Base <đầy đủ>\templates\C01_CotVach_ban3.xlsm -SpecPath <spec_nl4.json> -Vba <c01_nl4.bas> -Out <đầy đủ>\templates\C01_CotVach_ban4.xlsm
+  powershell -File tools/c01/apply_c01_ban4.ps1 -Base <đầy đủ>\templates\CC1-TKB-CAL-S-Column-Rev02.xlsm -SpecPath <spec_nl4.json> -Vba <c01_nl4.bas> -Out <đầy đủ>\templates\CC1-TKB-CAL-S-Column-Rev03.xlsm
   ```
 
   Script thay module VBA và hai ô chữ (`NoiLuc!B7`, chân trang cách tính ở `Report`). Phần vá VBA nằm ở `tools/c01/vba_ban4.py`; gọi `gen_c01_nl.py` không có `ban4` thì vẫn ra đúng VBA bản 3.
 - Kiểm chạy song song: `tools/c01/kiem/chay_nl.ps1 ... -SoExcel 1` (một Excel) và `-SoExcel -1` (tự chọn), rồi so cột `fsx` (FS dạng bit) của hai tệp JSON; `-ThuDung 60` giả lập Esc.
 
-## 8. Bản 5 (`templates/C01_CotVach_ban5.xlsm`): chỉ cột, dấu ETABS
+## 8. Bản 5 (`templates/CC1-TKB-CAL-S-Column-Rev04.xlsm`): chỉ cột, dấu ETABS
 
 Vá lên file bản 4, giữ định dạng đã chỉnh. Cách tính, VBA `TinhVBA` không đổi: 792 tổ hợp của bản 4 ra FS giống hệt (lệch 0).
 
@@ -188,10 +190,59 @@ Vá lên file bản 4, giữ định dạng đã chỉnh. Cách tính, VBA `Tinh
 Dựng lại (khoảng 4 phút, đường dẫn đầy đủ):
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\c01\dung_ban5.ps1 -Ban4 <...>\templates\C01_CotVach_ban4.xlsm -Out <...>\C01_CotVach_ban5.xlsm -Tam <thư mục tạm>
+powershell -ExecutionPolicy Bypass -File tools\c01\dung_ban5.ps1 -Ban4 <...>\templates\CC1-TKB-CAL-S-Column-Rev03.xlsm -Out <...>\CC1-TKB-CAL-S-Column-Rev04.xlsm -Tam <thư mục tạm>
 ```
 
 - `ke_hoach_ban5.py`: thứ tự hàng mới, chữ, công thức, tên vùng (lấy nhãn, điều khoản từ `gen_c01_b5.py`).
 - `apply_c01_ban5.ps1`: vá theo 3 bước, mỗi bước một tiến trình (`-Buoc 1` hàng, tên, sheet; `2` biểu đồ; `3` VBA, ẩn sheet, kiểm lỗi). Chạy chung một tiến trình thì PowerShell COM có lúc hiểu sai kiểu khi gán mảng hoặc tọa độ.
 - `nap_noiluc_ban5.ps1`: đổi nội lực bản 4 sang bảng ETABS. Bản 4 không có cột tầng nên Story đặt `Story1`, `Story2`… theo đoạn Station (chỉ để phân biệt, không phải tên tầng thật).
 - `gen_c01_b5.py`, `vba_b5.py`: sinh mã VBA bản 5 (`c01_b5.bas`) và mã sheet `TinhCot_NL`.
+
+## 9. Tên file và Rev05 (07/12/2026)
+
+> Quy tắc tên `CC1-TKB-CAL-S-<loại>-RevNN` ở mục này đã thay bằng `<Mã>_<Bộ>_<MoTa>` (kiến trúc mục 5.1, 15/12/2026). Lần sửa ghi ở `BT_Rev` trong `00_ThongTin`, không ghi vào tên file.
+
+Tên bảng tính: `CC1-TKB-CAL-S-<loại>-RevNN`, loại = `Beam` (dầm), `Column` (cột), `ShearWall` (vách), `CoreWall` (lõi thang); Rev tăng dần từ 00.
+
+| Tên cũ | Tên mới |
+|---|---|
+| C01_CotVach_ban1 … ban5 | CC1-TKB-CAL-S-Column-Rev00 … Rev04 |
+| B01_Dam, B01_Dam_ban3, 4, 5, 6, 8, 9 … 15 | CC1-TKB-CAL-S-Beam-Rev00, Rev01 … Rev12 (theo ngày) |
+
+Ô REV đầu trang lấy từ `BT_Rev` (00_ThongTin); chân trang ghi cùng số Rev.
+
+**Column-Rev05** (`tools/c01/dung_rev05.ps1 -In <Rev04> -Out <Rev05>`), áp cho TinhCot, TinhCot_NL, Report:
+- mục có hai giá trị tách 2 hàng (giá trị sang cột D, ô tên merge); "Nhóm 1 – Vật liệu" chia a) Bê tông, b) Cốt thép;
+- cột G (điều khoản, ghi chú) thành comment của ô ký hiệu cột C; đơn vị ở cột E (bảng mục III giữ ở F);
+- biểu đồ mặt cắt đặt ở F:G cạnh Nhóm 2; trục chia nấc chẵn (50, 100, 150, 200, 250, 300 …, mỗi nửa trục ≤ 3 nấc), thêm số ±Cx/2 trên trục X, ±Cy/2 trên trục Y khi không trùng nấc, số nằm cùng hàng số trục X (dưới trục) và cùng cột số trục Y (trái trục) (`them_truc_matcat.ps1`, module VBA `C01_MatCat`);
+- cạnh Nhóm 1 (F:G): hình quy ước trục, dấu theo ETABS (hệ phải: trục 1 hướng lên, 2 song song Cy = t3, 3 song song Cx = t2; P âm là nén; tính với |M2|, |M3|) và sơ đồ chiều dài tính toán (H, L0 = ψ·H, ea); chữ trên hình là ô công thức TT/TT_NL AT40:AT46;
+- Report mục II: không có hình trạng thái giới hạn (đã thử, bỏ theo góp ý 07/12/2026);
+- TinhCot_NL cạnh mục IV: hình trạng thái giới hạn của tổ hợp đang xét ở mục I, số liệu lấy từ TT_NL (`TT_Theta_Q`, `TT_x_Q`, `TT_eb_Q`, `TT_es_Q`, thép `B_X_Q`, `B_Y_Q`, `B_A_Q`, FS `KQ_FS_Q`). `VeTTGHNL` vẽ lại khi đổi tổ hợp (Worksheet_Calculate, bỏ qua lúc ChayNL đang chạy) và cuối ChayNL (lúc đó là tổ hợp nguy hiểm nhất). Khung hình đặt theo hàng rồi chỉnh theo ô Excel báo (TopLeftCell), vì Excel vẽ hàng theo lưới điểm ảnh, hàng càng xa đầu sheet càng lệch với `Rows().Top`;
+- in từ cột B (logo nằm trong cột B), khổ A4; ngắt trang trước mục IV (TinhCot, TinhCot_NL), trước mục III (Report: 8 biểu đồ lưới 2 cột × 4 hàng trên một trang, tiêu đề "β = …°").
+- Dời ô bằng Cut nên tên vùng, công thức, VBA theo ô mới. Kiểm: ChayNL 1452 tổ hợp, FS trùng Rev04 (lệch 0), không ô lỗi.
+- Bước 4 (07/12/2026): cốt đai, c tới mép ngoài cốt đai, Nhóm 5 – Kiểm tra cấu tạo, V2, V3, mục V. KIỂM TRA CHỊU CẮT, cắt mọi tổ hợp (KetQua U:AA). Chi tiết và kết quả kiểm: [C01_CotVach_04_ChiuCat.md](C01_CotVach_04_ChiuCat.md), mục 6. Từ bước này FS không còn trùng Rev04, vì tọa độ thép dọc trừ thêm dsw.
+
+## 10. Column-Rev06 (08/12/2026)
+
+Dựng: `tools/c01/dung_rev06.ps1 -In <templates\CC1-TKB-CAL-S-Column-Rev04.xlsm> -Out <...\Column-Rev06.xlsm>` = Bước 1–4 của `dung_rev05.ps1` rồi Bước 5 (`tools/c01/buoc5_rev06.ps1`) và Bước 6 (`tools/c01/buoc6_rev06.ps1`). `templates/…-Rev05.xlsm` giữ nguyên (bản đó mới qua Bước 1–2, không dùng làm đầu vào). Rev06 có Bước 4 (cốt đai, chịu cắt, xem [C01_CotVach_04_ChiuCat.md](C01_CotVach_04_ChiuCat.md) mục 6) và các thay đổi theo góp ý 08/12/2026, áp cho TinhCot, TinhCot_NL, Report:
+
+- Mục I sắp lại: Nhóm 1 – Chiều dài tính toán (H, ψx, ψy); Nhóm 2 – Thông số khác (φL, lệch tâm ngẫu nhiên, [FS], điều kiện làm việc, cmin); Nhóm 3 – Vật liệu (a) Bê tông, b) Cốt thép); Nhóm 4 – Tiết diện và cốt thép (a) Tiết diện: Cx, Cy, c, A; b) Thép dọc: nX, nY, d, n, As,tot, μ; c) Thép đai: dsw, nsw,X, nsw,Y, s1, s2).
+- cmin không nhập: chọn **điều kiện làm việc** (danh sách `DieuKien_DS`), cmin = VLOOKUP trong `DieuKien_Bang` (THDL O13:Q18, TCVN 5574:2018 Bảng 19: trong nhà độ ẩm ≤ 75 % 20; trong nhà độ ẩm > 75 % 25; ngoài trời 30; trong đất, móng có bê tông lót 40 mm). cmin chỉ dùng ở hai hàng kiểm lớp bảo vệ của mục II. TinhCot_NL lấy điều kiện từ Report.
+- Nhóm 5 thành **II. KIỂM TRA CẤU TẠO (Điều 10.3)**; các mục sau lùi một số: TinhCot, TinhCot_NL: III Nội lực, IV Uốn dọc, V Kết quả, VI Chịu cắt; Report: III Tổng hợp kết quả, IV BĐTT. Ghi chú (comment) nhắc số mục cũng đổi theo.
+- Tỉ số cạnh dài / cạnh ngắn và cảnh báo ra cột I (ngoài vùng in), cảnh báo khi ≥ 4 (TCVN 9386-1:2025, 5.1.2.4); cột vẫn bố trí thép như cột được, kỹ sư quyết định.
+- Report III: a) Khả năng chịu nén uốn (…, "Kết luận nén uốn": FS min ≥ [FS]); b) Khả năng chịu cắt (…, "Kết luận chịu cắt"). Số tổ hợp Not OK, KIỂM LẠI ra cột I cạnh hàng FS min; số tổ hợp cắt Not OK, σt > Rbt ra cột I cạnh hàng tỉ số cắt X.
+- Hàng 3 mọi sheet: "BẢNG TÍNH CỘT". Hàng 5 cả ba sheet chỉ một dòng: "KIỂM TRA CỘT BÊ TÔNG CỐT THÉP: NÉN UỐN XIÊN VÀ CHỊU CẮT (TCVN 5574:2018)" (Bước 6).
+- TinhCot_NL bỏ hình trạng thái giới hạn (TTGH_NL) và mã VBA của nó (`VeTTGHNL`, `VeHinhTTGH`, `DatKhung`, `Pi180`, `ChuHinh`, lời gọi trong Worksheet_Calculate và ChayNL).
+- Hình: quy ước trục, chiều dài tính toán cạnh Nhóm 3; mặt cắt cạnh Nhóm 4 (chừa 12 pt dưới hình vì bản in TinhCot_NL lệch hình xuống so với hàng). Ngắt trang trước III, V, VI (TinhCot, TinhCot_NL), trước III, IV (Report). BT_Rev = 6, chân trang "Rev 06".
+- Nhãn nX | nY rút gọn "Số thanh mỗi cạnh: song song X | Y" (nhãn cũ xuống dòng xấu khi in).
+
+Bước 6 (góp ý 08/12/2026, lần 2), chỉ đổi trình bày, không đổi công thức tính:
+
+- Trục mặt cắt (TT, TT_NL AZ18:AZ29, AU19:AV23): nấc né số mép tiết diện chỉ dùng khi nửa trục L ≤ 0,75·max(Cx, Cy); không thì lấy nấc nhỏ nhất có ≤ 3 nấc. Số mép (±Cx/2, ±Cy/2) không ghi khi cách nấc < 0,35 nấc. Số mép trục X ghi phía trên trục, trong khung (cho khỏi đè số nấc), và không ghi khi khe dưới tiết diện tới trục < 0,2·L. Ví dụ 1100 × 1500: nấc 300, L 900 (trước: nấc 1500, hình nhỏ).
+- Mặt cắt: chấm thép cỡ 4, cốt đai màu magenta.
+- Kẻ ô: hàng số liệu kẻ mảnh đủ B tới cột cuối (E; bảng có cột đơn vị: F; giá trị chữ merge: G); hàng trống, hàng ghi chú, tiêu đề không kẻ.
+- Chiều cao hàng 12,75 → 14,25 (hàng hai dòng +3) cho bản in không dính chữ. Lề trên 27, dưới 36.
+- Ngắt trang theo mục cho tròn trang (không ngắt trước mục I); bỏ hàng trống thừa cuối mục. TinhCot: mục V có biểu đồ BĐTT cao như TinhCot_NL (542), chèn hàng trước VI cho khỏi đè. Kết quả: TinhCot 4 trang (I | II–IV | V | VI), TinhCot_NL 4 trang, Report 3 trang.
+- Report IV: 8 biểu đồ khung 313 × 256; 2 hình đầu (β nguy hiểm, β = 0°) ngay dưới tiêu đề IV ở trang mục II–III, 6 hình còn lại lưới 2 × 3 ở trang 3. Chừa khoảng trôi khi in (hình in lệch xuống so với hàng khoảng 1,2 % vị trí).
+
+Kiểm (file KSDA, 1452 tổ hợp): ChayNL "FS khớp", "Cắt: … tỉ số khớp"; `tools/c01/kiem/so_cat.py` lệch lớn nhất 4,7·10⁻¹⁶, OK/Not OK trùng hết; TinhCot tỉ số cắt X 0,399, Y 0,686 (như Rev05 Bước 4); Report FS min 1,157, tỉ số cắt lớn nhất X 0,784, Y 0,722; không ô lỗi (ngoài #N/A cố ý của chuỗi biểu đồ); đổi điều kiện làm việc thì cmin 20 → 25 → 30 → 40 ở cả ba sheet và hàng kiểm lớp bảo vệ đổi theo.

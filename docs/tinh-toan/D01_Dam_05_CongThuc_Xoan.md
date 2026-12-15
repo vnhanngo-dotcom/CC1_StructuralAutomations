@@ -1,4 +1,4 @@
-# D01 Dầm — Phần 5: công thức tính xoắn theo TCVN 5574:2018
+# B01 Dầm — Phần 5: công thức tính xoắn theo TCVN 5574:2018
 
 > Trạng thái: **đã chốt** (anh Huy đồng ý X1–X5 ngày 27/11/2026, mục 4).
 > Nguồn: ảnh trang PDF `TCVN-5574-2018-v3`, điều 8.1.4 (tr. 75–80). Cột "Trang" là số in trên trang.

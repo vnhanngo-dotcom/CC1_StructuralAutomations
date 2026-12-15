@@ -8,7 +8,7 @@
 |---|---|---|
 | `main` | **Chỉ Nhân** (merge PR) | Luôn chạy được. Không push thẳng |
 | `huy/<mã>-<việc>` | Huy | Ví dụ `huy/C01-nhap-tay`, `huy/H01-sap-xep-templates` |
-| `duc/<mã>-<việc>` | Đức | Ví dụ `duc/ACI-D01-beam`, `duc/AISC-K02-flexure` |
+| `duc/<mã>-<việc>` | Đức | Ví dụ `duc/ACI-B01-beam`, `duc/AISC-M02-flexure` |
 | `nhan/<việc>` | Nhân | Quy định, kiến trúc |
 
 - Mỗi nhánh một việc trong `PhanCong.md`. Tạo nhánh từ `main` mới nhất.

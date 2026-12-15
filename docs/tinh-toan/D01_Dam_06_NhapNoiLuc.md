@@ -1,4 +1,4 @@
-# D01 Dầm — Phần 6: nhập nội lực từ ETABS, SAP2000, SAFE
+# B01 Dầm — Phần 6: nhập nội lực từ ETABS, SAP2000, SAFE
 
 > Trạng thái: **đã chốt** (bản 3, ngày 27/11/2026). Tóm tắt: ba sheet `BEAM FORCES` / `BEAM FORCES TT` / `BEAM FORCES DH` cột giống DCE (không StepType) → công cụ lọc y chang DCE vào `LocNoiLuc` (giữ ±1, mép gối là station đầu/cuối, vùng 0,25L / 0,125L) → sheet tính đọc `LocNoiLuc`. Chỉ ETABS ở giai đoạn này.
 > Nguyên tắc anh Huy chốt: giữ luồng hai bước của DCE. Sheet `BEAM FORCES` giữ nguyên tên, khớp ETABS. Sheet đã lọc đổi tên `LocNoiLuc`, **lọc y chang DCE**. Sheet tính đọc `LocNoiLuc`.

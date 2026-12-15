@@ -1,4 +1,4 @@
-# D01 Dầm — Phần 4: công thức tính võng theo TCVN 5574:2018
+# B01 Dầm — Phần 4: công thức tính võng theo TCVN 5574:2018
 
 > Trạng thái: **đã chốt: làm y như DCE** (mục 0). Ngày 27/11/2026.
 

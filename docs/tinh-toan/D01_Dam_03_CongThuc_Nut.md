@@ -1,4 +1,4 @@
-# D01 Dầm — Phần 3: công thức tính nứt theo TCVN 5574:2018
+# B01 Dầm — Phần 3: công thức tính nứt theo TCVN 5574:2018
 
 > Trạng thái: **đã chốt** (mục 5). Ngày 27/11/2026.
 > Nguồn: ảnh trang PDF `TCVN-5574-2018-v3`. Cột "Trang" là số in trên trang.

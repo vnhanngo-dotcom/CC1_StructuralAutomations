@@ -5,26 +5,26 @@
 
 ## 1. Quy tắc mã và số
 
-`<Mã>` = chữ cái nhóm + hai chữ số. Cùng một mã ở các bộ tiêu chuẩn khác nhau là **cùng loại việc**, khác công thức. Mỗi cặp (mã, bộ) có một **số 4 chữ số** dùng trong tên file ISO 19650 (kiến trúc mục 5).
+`<Mã>` = chữ cái tiếng Anh của nhóm + hai chữ số. Cùng một mã ở các bộ tiêu chuẩn khác nhau là **cùng loại việc**, khác công thức. Tên file mẫu: `<Mã>_<Bộ>_<MoTa>` (kiến trúc mục 5.1). Mỗi cặp (mã, bộ) còn có một **số 4 chữ số** để ghép tên ISO 19650 khi xuất cho dự án (kiến trúc mục 5.2).
 
 | Chữ số 1: nhóm | Chữ cái mã |
 |---|---|
 | 0 chung (mẫu, thư viện) | — |
-| 1 dầm | D |
-| 2 cột, vách | C |
-| 3 sàn | S |
-| 4 móng, cọc | M |
-| 5 kết cấu thép | K |
-| 6 tải trọng | P |
-| 7 kiểm tra tổng thể | T |
-| 8 cấu kiện khác (cầu thang, tường hầm, tường chắn, bể, neo) | X |
+| 1 dầm (Beam) | B |
+| 2 cột, vách (Column, wall) | C |
+| 3 sàn (Slab) | S |
+| 4 móng, cọc (Foundation) | F |
+| 5 kết cấu thép (steel Member) | M |
+| 6 tải trọng (Load) | L |
+| 7 kiểm tra tổng thể (Analysis check) | A |
+| 8 cấu kiện khác (Misc: cầu thang, tường hầm, tường chắn, bể, neo) | X |
 
-**Chữ số 2: bộ** — 0 chung · 1 TCVN · 2 ACI/ASCE · 3 AISC. **Hai số cuối** = số của mã (D01 → 01, P04 → 04).
+**Chữ số 2: bộ** — 0 chung · 1 TCVN · 2 ACI/ASCE · 3 AISC. **Hai số cuối** = số của mã (B01 → 01, L04 → 04).
 Không dùng chữ G cho mã (trùng tên cổng G0–G5). Số 9 còn trống.
 
-`D01` + `TCVN` → `XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx` · `P04` + `TCVN` → `…-6104_TaiTrongToHop.xlsx` · `T01` + `ASCE` → `…-7201_StoryDrift.xlsx`
+`B01` + `TCVN` → `B01_TCVN_RCBeam.xlsx` (số 1101) · `L04` + `TCVN` → `L04_TCVN_LoadCombination.xlsx` (số 6104) · `A01` + `ASCE` → `A01_ASCE_StoryDrift.xlsx` (số 7201)
 
-Mô tả: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết tiếng Anh.
+Mô tả: tiếng Anh, giống nhau ở mọi bộ (cột "Tên file mẫu" trong danh mục). Mã cũ trước 15/12/2026: P→L, T→A, D→B, M→F, K→M (C, S, X giữ nguyên); tag cũ như `D01-TCVN-b15` giữ nguyên tên.
 
 ## 2. Danh mục
 
@@ -32,13 +32,13 @@ Mô tả: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết ti
 
 | Mã | Việc | TCVN (Huy) | ACI / ASCE / AISC (Đức) |
 |---|---|---|---|
-| P01–P07 | Tĩnh tải, hoạt tải, gió tĩnh, tổ hợp, động đất, gió động, áp lực đất nước | TCVN 2737:2023, TCVN 9386-1:2025 | ASCE 7-22 (không có P06: đã gồm trong P03) |
-| T01–T07 | Chuyển vị ngang, P-Delta, tính đều đặn, kiểm tra mô hình, lật trượt, gia tốc đỉnh, sơ bộ tiết diện | TCVN 5574, 9386-1, 2737 | ASCE 7-22, ACI 318-19 (không có T06) |
-| D01–D04 | Dầm; dầm cao; console ngắn; dầm có lỗ mở | TCVN 5574:2018 | ACI 318-19 |
+| L01–L07 | Tĩnh tải, hoạt tải, gió tĩnh, tổ hợp, động đất, gió động, áp lực đất nước | TCVN 2737:2023, TCVN 9386-1:2025 | ASCE 7-22 (không có L06: đã gồm trong L03) |
+| A01–A07 | Chuyển vị ngang, P-Delta, tính đều đặn, kiểm tra mô hình, lật trượt, gia tốc đỉnh, sơ bộ tiết diện | TCVN 5574, 9386-1, 2737 | ASCE 7-22, ACI 318-19 (không có A06) |
+| B01–B04 | Dầm; dầm cao; console ngắn; dầm có lỗ mở | TCVN 5574:2018 | ACI 318-19 |
 | C01–C03 | Cột vách; vách lõi chịu cắt; nút khung | TCVN 5574:2018, 9386-1:2025 | ACI 318-19 (Ch.18 kháng chấn để v3) |
 | S01–S02 | Sàn có dầm; sàn phẳng, chọc thủng | TCVN 5574:2018 | ACI 318-19 |
-| M01–M07 | Móng nông; đài cọc; sức chịu tải cọc; móng bè; lún; cọc chịu tải ngang; thân cọc | TCVN 5574, 9362:2026, 10304:2025 | ACI 318-19 cho M01, M02, M04, M07 |
-| K01–K07 | Kéo nén; dầm; nén uốn; bu lông; hàn; bản đế; dầm liên hợp | TCVN 5575:2024 cho K01–K03 (v3) | AISC 360-22 |
+| F01–F07 | Móng nông; đài cọc; sức chịu tải cọc; móng bè; lún; cọc chịu tải ngang; thân cọc | TCVN 5574, 9362:2026, 10304:2025 | ACI 318-19 cho F01, F02, F04, F07 |
+| M01–M07 | Kéo nén; dầm; nén uốn; bu lông; hàn; bản đế; dầm liên hợp | TCVN 5575:2024 cho M01–M03 (v3) | AISC 360-22 |
 | X01–X05 | Cầu thang; tường tầng hầm; tường chắn; bể chứa; neo trong bê tông | TCVN 5574, 9362 (X01–X04) | ACI 318-19 (X01–X03, X05) |
 
 **Đợt:** Đợt 1 = kế hoạch đã chốt đến quý 2/2027 (17 bảng tính). Đợt 2 = sau bản đầu (39). Đợt 3 = khi dự án cần (17). v3 = ngoài v2 (3). Thứ tự trong đợt 2 chốt khi phát hành bản đầu.

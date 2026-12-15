@@ -1,4 +1,4 @@
-# D01 Dầm — Phần 7: thuyết minh và giao diện cho add-in C#
+# B01 Dầm — Phần 7: thuyết minh và giao diện cho add-in C#
 
 > Trạng thái: **bản đầu**, ngày 27/11/2026. Anh Huy chốt: add-in viết bằng **C# (Excel-DNA)**; trước mắt thuyết minh làm bằng sheet công thức, chừa sẵn chỗ để add-in nối vào.
 
