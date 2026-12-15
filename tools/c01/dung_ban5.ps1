@@ -1,6 +1,6 @@
 ﻿param([string]$Ban4, [string]$Out, [string]$Tam)
 # Dựng C01 bản 5 bằng cách vá bản 4 (giữ định dạng anh đã chỉnh). $Tam: thư mục tạm cho kế hoạch và mã VBA.
-#   powershell -ExecutionPolicy Bypass -File tools\c01\dung_ban5.ps1 -Ban4 <...\C01_CotVach_ban4.xlsm> -Out <...\C01_Cot_ban5.xlsm> -Tam <thư mục tạm>
+#   powershell -ExecutionPolicy Bypass -File tools\c01\dung_ban5.ps1 -Ban4 <...\CC1-TKB-CAL-S-Column-Rev03.xlsm> -Out <...\CC1-TKB-CAL-S-Column-Rev04.xlsm> -Tam <thư mục tạm>
 # Đường dẫn đầy đủ. Cần bật "Trust access to the VBA project object model". Khoảng 3 phút.
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path

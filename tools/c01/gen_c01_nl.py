@@ -2,7 +2,7 @@ r"""Sinh spec cho phần NHIỀU TỔ HỢP (bản 2) từ spec của bản 1.
 
   python -I tools/c01/gen_c01.py <spec1.json>
   python -I tools/c01/gen_c01_nl.py <spec1.json> <spec_nl.json> <c01_nl.bas> [ban4]
-  powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/C01_CotVach_ban1.xlsx -SpecPath <spec_nl.json> -Vba <c01_nl.bas> -Out templates/C01_CotVach_ban2.xlsm -Logo docs/assets/cc1_logo_header.png
+  powershell -File tools/c01/apply_c01_nl.ps1 -Base templates/CC1-TKB-CAL-S-Column-Rev00.xlsx -SpecPath <spec_nl.json> -Vba <c01_nl.bas> -Out templates/CC1-TKB-CAL-S-Column-Rev01.xlsm -Logo docs/assets/cc1_logo_header.png
 
 Giữ nguyên TinhCot, TT, THDL, 00_ThongTin của bản 1 (chỉ thêm tên ETABS vào nhãn TinhCot).
 Thêm: NoiLuc, KetQua, Report (hiện); TinhCot_NL, TT_NL (bản sao y hệt TinhCot, TT, đổi tên vùng thêm _Q), BD_NL (ẩn).
