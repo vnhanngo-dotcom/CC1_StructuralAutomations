@@ -6,7 +6,7 @@
 
 **Thay đổi v2.0 so với v1.2:**
 
-1. **Nhiều bộ tiêu chuẩn chạy song song:** TCVN (Huy), ACI 318 và AISC 360 (Đức). Thêm **kết cấu thép** vào phạm vi (v1.2 để ngoài).
+1. **Nhiều bộ tiêu chuẩn chạy song song:** TCVN (Huy), ACI 318-19 và AISC 360-22 (Đức). Thêm **kết cấu thép** vào phạm vi (v1.2 để ngoài).
 2. **Không có AI trong khâu tính.** AI chỉ giúp viết công cụ và soạn văn. Mọi con số trong hồ sơ do công thức Excel hoặc code cố định sinh ra (mục 2).
 3. **Kiểm ba tầng** T1 / T2 / T3 và **nhập tay ngay trên bảng tính chính** (mục 6).
 4. **Cổng phát triển G0–G5** cho từng bảng tính, tách khỏi **Cổng thiết kế 1–4** của từng dự án (mục 7).
@@ -20,7 +20,7 @@
 **Đầu vào:** bản vẽ kiến trúc, công năng, yêu cầu tải trọng, mô hình ETABS/SAFE/SAP2000.
 **Đầu ra:** bảng tính cấu kiện, thuyết minh, dữ liệu thép cho bản vẽ và Revit (CC1-Rebar, CC1-AS).
 
-| Phạm vi v2 | Bộ TCVN (Huy) | Bộ ACI 318 / AISC 360 (Đức) |
+| Phạm vi v2 | Bộ TCVN (Huy) | Bộ ACI 318-19 / AISC 360-22 (Đức) |
 |---|---|---|
 | Bê tông cốt thép | TCVN 5574:2018: dầm, cột–vách, sàn, móng | ACI 318-19: dầm, cột–vách, sàn, móng |
 | Kết cấu thép | TCVN 5575:2024 (sau) | AISC 360-22: cấu kiện chịu kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
@@ -132,7 +132,7 @@ Chi tiết tiêu chí và bằng chứng: [`QD03_Cong_KiemTra.md`](quy-dinh/QD03
 | **G1** | Bảng tính chạy | Đúng QD01 (header, sheet, ô nhập, nhập tay); không ô lỗi; có T1, T2 |
 | **G2** | Ca kiểm chuẩn | Ít nhất 3 ca tính tay hoặc tính độc lập trong `tests/cases/`, khớp dung sai; có ca biên |
 | **G3** | Đối chiếu ngoài | Khớp một công cụ ngoài (DCE, ETABS design, spColumn, RAM, IDEA StatiCa…) trên ít nhất 1 bộ số dự án; mọi chênh lệch có giải thích |
-| **G4** | Back-test | Chạy trên một dự án đã hoàn thành, sai số thép trong ngưỡng (đề xuất ±3%) |
+| **G4** | Back-test | Chạy trên một dự án đã hoàn thành, sai số thép trong ngưỡng ±3% (tạm, chốt lại sau back-test) |
 | **G5** | Phát hành | Merge vào `main`, gắn tag, cập nhật tracker; được dùng cho dự án thật |
 
 Bảng tính **chưa qua G3 không được dùng để nộp hồ sơ**, chỉ dùng thử song song với cách làm hiện có.
@@ -209,8 +209,8 @@ Bảng tính hiện tại của Huy (`templates/D01_Dam_ban*.xlsx`, `templates/C
 | Mốc | Nội dung | Ai | Tiêu chí xong |
 |---|---|---|---|
 | **E0** | Khung quy định v2.0 (bản này), cấu trúc repo, mẫu, tracker | Nhân | Đã có trên `main` |
-| **E1** | TCVN: D01, C01 qua G2; chốt phương án C01 (P1–P3); nhập tay | Huy | D01, C01 đạt G2 |
-| **E2** | ACI: D01, C01 qua G2. AISC: K01–K03 qua G2 | Đức | Các mã đạt G2 |
+| **E1** | TCVN: D01, C01 qua G2; Huy chốt phương án C01 (P1–P3); nhập tay | Huy | D01, C01 đạt G2 |
+| **E2** | ACI D01 trước, rồi ACI C01; sau đó AISC K02, K01, K03 — đều qua G2 | Đức | Các mã đạt G2 |
 | **E3** | Đối chiếu ngoài và back-test (G3, G4) cho các mã đã G2 | Huy, Đức | Đạt G4 |
 | **M0–M1** | Khung .NET, Open XML, mã băm, CLI; Tải và tổ hợp (P04) | Theo phân công | Như v1.2 mục 15 |
 | **N1** | Engine C# cho các mã đã G3; Excel-DNA | Theo phân công | Engine trùng bảng tính E trên mọi ca kiểm |
@@ -233,11 +233,12 @@ D1–D12 của v1.2 giữ nguyên (xem `archive/KienTruc_v1.2.md` mục 16). Th�
 
 ## 16. Cần xác nhận
 
-- [ ] Phông sheet Excel: Arial (đang dùng) hay Segoe UI (chuẩn giao diện) — QD01 mục 3 tạm giữ Arial cho sheet tính.
-- [ ] Màu ô nhập: chữ xanh nền vàng nhạt (quy ước bảng tính) hay nền `#F8F8F6` (chuẩn CC1BIMTools).
-- [ ] Ngưỡng: tỷ lệ mẫu kiểm tay, ±3% thép, dung sai từng đại lượng — chốt sau back-test.
-- [ ] Dự án mẫu cho back-test: một cho TCVN, một cho ACI/AISC.
-- [ ] Phiên bản ACI 318 (19 hay 25) và AISC 360 (16 hay 22) theo yêu cầu dự án thực tế.
+- [x] Phông: header Segoe UI, thân sheet tính Arial (Nhân chốt 15/12/2026).
+- [x] Ô nhập: chữ xanh `#106B3C`, nền `#F8F8F6`, viền `#E0E0DC` (Nhân chốt 15/12/2026).
+- [ ] Ngưỡng: ±3% thép dùng tạm (Nhân chốt 15/12/2026); tỷ lệ mẫu kiểm tay, dung sai từng đại lượng — chốt sau back-test.
+- [ ] Dự án mẫu cho back-test: Huy đề xuất một cho TCVN, Đức một cho ACI/AISC, Nhân duyệt.
+- [x] Phiên bản: ACI 318-19, AISC 360-22 (Nhân chốt 15/12/2026).
+- [x] Phương án tính C01 TCVN (P1–P3): giao Huy chốt, ghi trong tài liệu phương pháp; Nhân duyệt ở G0.
 - [ ] Hợp đồng dữ liệu thép sang CC1-Rebar và CC1-AS.
 - [ ] Các mục còn mở của v1.2 mục 17 (CSiAPIv1, UDF, hiệu năng Excel lớn).
 

@@ -20,7 +20,7 @@ Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết
 
 ### 2.2 Bê tông cốt thép
 
-| Mã | Cấu kiện | TCVN 5574:2018 | ACI 318 |
+| Mã | Cấu kiện | TCVN 5574:2018 | ACI 318-19 |
 |---|---|---|---|
 | D01 | Dầm: uốn, cắt, xoắn, nứt, võng | Huy — đang có (bản 15) | Đức |
 | C01 | Cột, vách: nén uốn xiên, uốn dọc | Huy — đang có (bản 5) | Đức |
@@ -30,7 +30,7 @@ Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết
 
 ### 2.3 Kết cấu thép
 
-| Mã | Cấu kiện | AISC 360 | TCVN 5575:2024 |
+| Mã | Cấu kiện | AISC 360-22 | TCVN 5575:2024 |
 |---|---|---|---|
 | K01 | Cấu kiện chịu kéo, chịu nén đúng tâm | Đức | Sau |
 | K02 | Cấu kiện chịu uốn (dầm) | Đức | Sau |
@@ -39,7 +39,7 @@ Tên ngắn: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết
 | K05 | Liên kết hàn | Đức | Sau |
 | K06 | Bản đế chân cột, bu lông neo | Đức | Sau |
 
-Thứ tự ưu tiên trong mỗi bộ do Nhân chốt ở `PhanCong.md`.
+Thứ tự ưu tiên trong mỗi bộ do Nhân chốt ở `PhanCong.md`. Đức: ACI D01 trước, rồi ACI C01, sau đó AISC.
 
 ## 3. Phiên bản tiêu chuẩn
 
@@ -48,8 +48,8 @@ Thứ tự ưu tiên trong mỗi bộ do Nhân chốt ở `PhanCong.md`.
 | TCVN | TCVN 5574 | 2018 | Không dùng bản PDF có lớp chữ lưu hành trên mạng (xem `docs/tieu-chuan/README.md`) |
 | TCVN | TCVN 2737 | 2023 | |
 | TCVN | TCVN 5575 | 2024 | Cần xác nhận bản đã công bố |
-| ACI | ACI 318 | **Cần chốt: 19 hay 25** | Theo yêu cầu dự án thực tế |
-| AISC | AISC 360 | **Cần chốt: 16 hay 22** | Kèm AISC Steel Construction Manual cho bảng tra tiết diện |
+| ACI | ACI 318 | **19** (chốt 15/12/2026) | |
+| AISC | AISC 360 | **22** (chốt 15/12/2026) | Kèm AISC Steel Construction Manual 16th cho bảng tra tiết diện |
 
 Mỗi bảng tính ghi **bản tiêu chuẩn** ở `00_ThongTin` (`BT_TieuChuan`). Một bảng tính chỉ theo một bản.
 

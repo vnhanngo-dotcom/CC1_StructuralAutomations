@@ -5,8 +5,8 @@ Bộ bảng tính kết cấu của CC1 theo nhiều bộ tiêu chuẩn, kiểm 
 | Bộ tiêu chuẩn | Người phụ trách | Bảng tính |
 |---|---|---|
 | TCVN (5574:2018, 2737:2023…) | Huy | `templates/` → `templates/TCVN/` |
-| ACI 318 | Đức | `templates/ACI/` |
-| AISC 360 | Đức | `templates/AISC/` |
+| ACI 318-19 | Đức | `templates/ACI/` |
+| AISC 360-22 | Đức | `templates/AISC/` |
 
 Người duyệt và merge `main`: Nhân, hằng tuần.
 
@@ -24,7 +24,7 @@ git checkout main && git pull
 git checkout -b huy/C01-nhap-tay        # hoặc duc/ACI-D01-beam
 # ... làm, tự kiểm, chạy ca kiểm ...
 git push -u origin huy/C01-nhap-tay
-# mở PR vào main trước 17:00 thứ Sáu, kèm báo cáo tuần
+# mở PR vào main trước 24:00 thứ Bảy, kèm báo cáo tuần
 ```
 
 ## Dùng bảng tính cho dự án

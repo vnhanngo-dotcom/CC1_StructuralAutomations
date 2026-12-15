@@ -35,7 +35,7 @@ Sheet hiện có của D01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Repo
 | Thành phần | Quy định |
 |---|---|
 | Phông header | Segoe UI |
-| Phông sheet tính | **Tạm giữ Arial** cho tới khi Nhân chốt (kiến trúc mục 16) |
+| Phông sheet tính | Arial (Nhân chốt 15/12/2026) |
 | Màu | Chỉ bảng màu CC1: `#106B3C`, `#0A4F2C`, `#E8F5EE`, `#FF3100`, `#FDEAE6`, `#B8860B`, `#FFF6E5`, `#3B3838`, `#888884`, `#E0E0DC`, `#F0F0EE`, `#F8F8F6`. **Cấm** `#005BAC`, `#F5B82E` |
 | Nghĩa màu | Xanh `#E8F5EE` = đạt · vàng `#FFF6E5` = cần xem / số tay · đỏ `#FDEAE6` = không đạt, lỗi, CŨ · xám `#F0F0EE` = tiêu đề bảng, trung tính |
 | Trạng thái | Luôn có chữ (OK, Not OK, KIỂM LẠI, TAY…). Không dùng màu một mình |
@@ -44,7 +44,7 @@ Sheet hiện có của D01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Repo
 
 | Loại ô | Kiểu | Khóa |
 |---|---|---|
-| Ô nhập | Theo kiểu đang dùng: chữ xanh, nền nhập (chờ chốt màu, kiến trúc mục 16) | Không |
+| Ô nhập | Chữ xanh `#106B3C`, nền `#F8F8F6`, viền `#E0E0DC` (Nhân chốt 15/12/2026) | Không |
 | Ô nhập tay (mục 5) | Nền trắng khi trống; tự đổi `#FFF6E5` + chữ **TAY** khi có số | Không |
 | Ô công thức | Chữ `#3B3838` | Có (sau khi qua G1) |
 | Ô cần đối chiếu | Nền cam / vàng theo nghĩa màu | Có |

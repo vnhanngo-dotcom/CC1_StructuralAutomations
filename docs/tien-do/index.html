@@ -65,7 +65,7 @@ footer{color:var(--mu);font-size:13px}
 
 <section class="band alt"><div class="in">
 <h2>Nhật ký duyệt tuần</h2>
-<p class="sub">PR nộp trước 17:00 thứ Sáu, Nhân duyệt đầu tuần sau, squash merge vào main.</p>
+<p class="sub">PR và báo cáo tuần nộp trước 24:00 thứ Bảy, Nhân duyệt đầu tuần sau, squash merge vào main.</p>
 <table class="stack"><thead><tr><th>Tuần</th><th>Đã merge</th><th>Ghi chú</th></tr></thead><tbody id="weeks"></tbody></table>
 </div></section>
 
@@ -73,22 +73,22 @@ footer{color:var(--mu);font-size:13px}
 
 <script>
 {
-const UPDATED="15/12/2026", MAIN="c3a4740";
+const UPDATED="15/12/2026", MAIN="f8b7f6b";
 // [mã/bộ, người, [G0..G5] với ok|wip|blk|no, chữ hiển thị, ghi chú]
 const GATES=[
 ["D01 / TCVN","Huy",["wip","no","no","wip","no","no"],["Chờ duyệt","—","—","Sơ bộ","—","—"],"Bản 15 (tag D01-TCVN-b15). Đã đối chiếu DCE 3 bộ số; ca kiểm chưa có trong tests/"],
-["C01 / TCVN","Huy",["blk","no","no","wip","no","no"],["Chờ P1–P3","—","—","Đang làm","—","—"],"Bản 5 (tag C01-TCVN-b5). Python độc lập khớp tài liệu: FS 0,985 vách C14"],
+["C01 / TCVN","Huy",["wip","no","no","wip","no","no"],["Chờ H-03","—","—","Đang làm","—","—"],"Bản 5 (tag C01-TCVN-b5). Python độc lập khớp tài liệu: FS 0,985 vách C14"],
 ["P04 / TCVN","Huy",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Có bản nháp templates/_nhap"],
-["D01 / ACI","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Chờ chốt bản ACI 318"],
+["D01 / ACI","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"ACI 318-19. Đức làm trước"],
 ["C01 / ACI","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],""],
-["K02 / AISC","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"Chờ chốt bản AISC 360"],
+["K02 / AISC","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],"AISC 360-22. Sau ACI D01"],
 ["K01, K03 / AISC","Đức",["no","no","no","no","no","no"],["—","—","—","—","—","—"],""]
 ];
 // [ID, người, việc, mức, bị chặn bởi]
 const TASKS=[
 ["H-01","Huy","Sắp xếp theo cấu trúc v2: templates/TCVN, docs/tinh-toan/TCVN, đường dẫn skill","Planned",""],
 ["H-02","Huy","Đưa ca kiểm D01, C01 vào tests/cases/TCVN; bỏ phụ thuộc thư mục tạm","Planned",""],
-["H-03","Huy","C01: cập nhật phương pháp theo P1–P3 (G0)","Planned","N-02"],
+["H-03","Huy","C01: tự chốt phương án P1–P3, cập nhật phương pháp (G0)","Planned",""],
 ["H-04","Huy","C01: nhập tay trong TinhCot_NL","Planned",""],
 ["H-05","Huy","D01: nhóm cột nhập tay trong TinhDam","Planned",""],
 ["H-06","Huy","D01, C01: đổi tên sheet theo QD01, tự kiểm G1","Planned",""],
@@ -96,29 +96,27 @@ const TASKS=[
 ["H-08","Huy","P04 tải và tổ hợp (M1)","Planned",""],
 ["H-09","Huy","S01 sàn TCVN","Planned",""],
 ["D-01","Đức","Mục lục tiêu chuẩn ACI, AISC; đề xuất bản dùng","Planned",""],
-["D-02","Đức","ACI D01 dầm: tài liệu phương pháp (G0)","Planned","N-03"],
+["D-02","Đức","ACI D01 dầm: tài liệu phương pháp (G0)","Planned",""],
 ["D-03","Đức","ACI D01 dầm: bảng tính (G1)","Planned",""],
 ["D-04","Đức","ACI D01 dầm: ca kiểm (G2)","Planned",""],
 ["D-05","Đức","ACI C01 cột: phương pháp nén uốn hai phương (G0)","Planned",""],
-["D-06","Đức","AISC K02 dầm thép: tài liệu phương pháp (G0)","Planned","N-03"],
+["D-06","Đức","AISC K02 dầm thép: tài liệu phương pháp (G0)","Planned","D-04"],
 ["D-07","Đức","AISC K02: bảng tính, ca kiểm (G1, G2)","Planned",""],
 ["D-08","Đức","AISC K01, K03: kéo, nén, nén uốn","Planned",""]
 ];
 const ASKS=[
 ["N-01","Cài GitHub: nhánh mặc định main, bảo vệ main, mời Huy và Đức","Mọi PR"],
-["N-02","Chốt phương pháp C01 TCVN (câu P1–P3)","H-03"],
-["N-03","Chốt phông, màu ô nhập; bản ACI 318 và AISC 360","D-02, D-06"],
-["N-04","Chọn dự án back-test: một TCVN, một ACI/AISC","Cổng G4"]
+["N-04","Duyệt dự án back-test do Huy, Đức đề xuất trong báo cáo tuần","Cổng G4"]
 ];
 const WEEKS=[
-["2026-W51","Khung quy định v2.0 (Nhân)","Bắt đầu quy trình duyệt tuần"]
+["2026-W51","Khung quy định v2.0 (Nhân)","Bắt đầu quy trình duyệt tuần. Đã chốt: ACI 318-19, AISC 360-22; Arial thân sheet; ô nhập chữ xanh nền #F8F8F6; nộp 24:00 thứ Bảy; ±3% tạm; Huy tự chốt phương án C01"]
 ];
 const LV=["Planned","Implemented","SelfChecked","Reviewed","Gate"];
 const COL={Planned:"var(--bd)",Implemented:"var(--blt)",SelfChecked:"#B8860B",Reviewed:"var(--g)",Gate:"var(--gd)"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("meta").textContent=`Cập nhật ${UPDATED} · main ${MAIN} · TCVN: Huy · ACI, AISC: Đức · Duyệt: Nhân`;
 document.getElementById("gates").innerHTML=GATES.map(([m,p,s,t,n])=>`<tr><td><b>${esc(m)}</b></td><td>${esc(p)}</td>${s.map((k,i)=>`<td class="c ${k}">${esc(t[i])}</td>`).join("")}<td>${esc(n)}</td></tr>`).join("");
-const people=[["Huy","Bộ TCVN","H-"],["Đức","Bộ ACI 318, AISC 360","D-"]];
+const people=[["Huy","Bộ TCVN","H-"],["Đức","Bộ ACI 318-19, AISC 360-22","D-"]];
 document.getElementById("people").innerHTML=people.map(([n,r,pre])=>{
  const ts=TASKS.filter(t=>t[0].startsWith(pre));
  const cnt=LV.map(l=>ts.filter(t=>t[3]===l).length);

@@ -11,7 +11,7 @@
 | **G1 Chạy được** | Đúng QD01 (header, sheet, vùng tên, ô nhập, nhập tay); không ô lỗi; có T1 và T2 (`TM_*`) | Ảnh chụp header, `TM_*`; danh sách tự kiểm QD01 mục 7 | Nhân |
 | **G2 Ca kiểm chuẩn** | ≥ 3 ca trong `tests/cases/<TC>/<Mã>/`, nguồn `tinh_tay` hoặc `doc_lap` (người khác hoặc chương trình khác tính); ≥ 1 ca biên (mục 3); tất cả khớp dung sai | Log chạy ca kiểm (mục 4) | Nhân |
 | **G3 Đối chiếu ngoài** | Khớp một công cụ ngoài trên ≥ 1 bộ số dự án thật; mọi chênh lệch vượt dung sai có giải thích bằng điều khoản hoặc khác biệt phương pháp | Ca kiểm nguồn `doi_chieu` + bảng chênh lệch | Nhân |
-| **G4 Back-test** | Chạy trên một dự án đã hoàn thành; thép chênh trong ngưỡng (đề xuất ±3%); kỹ sư dự án xác nhận | Báo cáo back-test `docs/tinh-toan/<TC>/<Mã>_BackTest.md` | Nhân + kỹ sư dự án |
+| **G4 Back-test** | Chạy trên một dự án đã hoàn thành; thép chênh trong ngưỡng ±3% (tạm, chốt lại sau back-test); kỹ sư dự án xác nhận | Báo cáo back-test `docs/tinh-toan/<TC>/<Mã>_BackTest.md` | Nhân + kỹ sư dự án |
 | **G5 Phát hành** | Đã merge `main`, gắn tag `<Mã>-<TC>-b<N>`, cập nhật `PhanCong.md` và tracker | Tag trên GitHub | Nhân |
 
 **Dùng cho dự án:** chưa qua G3 thì chỉ chạy thử song song, không nộp hồ sơ. Qua G3 nhưng chưa G4 thì nộp được khi kỹ sư chủ trì đồng ý và có kiểm tay theo mẫu 100% cấu kiện tới hạn.
