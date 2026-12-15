@@ -37,6 +37,9 @@ th{font-weight:600;font-size:14px;color:var(--mu)}
 .dots i.done{background:var(--g)}.dots i.doing{background:#D9A400}
 .name b{display:block}.name span{font-size:14px;color:var(--mu)}
 .now{font-weight:600}
+.tb{font-size:19px;font-weight:600;margin:22px 0 6px}
+.muted{color:var(--mu);font-size:14px}
+.tot td{border-bottom:0}
 .key2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu);margin-top:12px}
 .key2 i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .plan{display:grid;gap:10px}
@@ -80,9 +83,12 @@ footer{color:var(--mu);font-size:14px}
 
 <section class="band alt"><div class="in">
 <h2>Cần làm 76 bảng tính, chia 3 đợt</h2>
-<p class="sub">Xếp theo thứ tự một kỹ sư thiết kế công trình: tính tải trọng, kiểm tra tổng thể, rồi tính từng cấu kiện từ trên xuống móng. Mỗi bảng tính có một bản tiêu chuẩn Việt Nam và, nếu cần, một bản tiêu chuẩn Mỹ. Danh sách chi tiết nằm trong file danh mục Excel.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="groups"></tbody></table></div>
-<p class="sub" style="margin-top:12px">Đợt 1: làm ngay, phát hành quý 2/2027. Đợt 2: làm sau bản đầu tiên. Đợt 3: làm khi có dự án cần. Có thêm 3 bảng tính thép theo tiêu chuẩn Việt Nam để cho giai đoạn sau.</p>
+<p class="sub">Xếp theo thứ tự một kỹ sư thiết kế công trình: tính tải trọng, kiểm tra tổng thể, rồi tính từng cấu kiện từ trên xuống móng. Chia hai bảng theo tiêu chuẩn sử dụng. Danh sách chi tiết nằm trong file danh mục Excel.</p>
+<h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Tiêu chuẩn sử dụng</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="g_vn"></tbody></table></div>
+<h3 class="tb">Bảng 2. Tiêu chuẩn Mỹ — Đức làm</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Tiêu chuẩn sử dụng</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="g_us"></tbody></table></div>
+<p class="sub" style="margin-top:12px">Ngoài hai bảng còn 3 file dùng chung (file mẫu, mẫu so sánh kết quả, thư viện vật liệu) do Huy làm, Đức dùng lại. Đợt 1: làm ngay, phát hành quý 2/2027. Đợt 2: làm sau bản đầu tiên. Đợt 3: làm khi có dự án cần.</p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -179,16 +185,26 @@ const TODO=[
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
 // [bước, nhóm, gồm, đợt 1, đợt 2, đợt 3]
-const GROUPS=[
-[1,"Tải trọng","Tĩnh tải, hoạt tải, gió, động đất, áp lực đất và nước, tổ hợp tải trọng",1,11,1],
-[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị ngang, ổn định, độ đều đặn, lật, gia tốc đỉnh, sơ bộ tiết diện",0,9,4],
-[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở",2,3,3],
-[4,"Cột, vách","Cột và vách, vách lõi, nút khung",2,3,1],
-[5,"Sàn","Sàn có dầm, sàn phẳng không dầm",2,2,0],
-[6,"Móng, cọc","Móng nông, đài cọc, sức chịu tải cọc, móng bè, lún, cọc chịu tải ngang, thân cọc",4,5,2],
-[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép, liên kết bu lông và hàn, chân cột, dầm liên hợp",3,3,1],
-[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, bể chứa, neo vào bê tông",0,3,5],
-[0,"Dùng chung","File mẫu, mẫu so sánh kết quả, thư viện vật liệu",3,0,0]
+// [bước, nhóm, gồm, tiêu chuẩn sử dụng, đợt 1, đợt 2, đợt 3, ghi chú]
+const G_VN=[
+[1,"Tải trọng","Tĩnh tải, hoạt tải, gió tĩnh, gió động, động đất, áp lực đất và nước, tổ hợp","TCVN 2737:2023, TCVN 9386-1:2025, QCVN 02:2022/BXD",1,6,0,""],
+[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị ngang, ổn định, độ đều đặn, lật trượt, gia tốc đỉnh, sơ bộ tiết diện","TCVN 5574:2018, TCVN 9386-1:2025, TCVN 2737:2023, TCVN 9362:2026",0,5,2,""],
+[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở","TCVN 5574:2018",1,2,1,""],
+[4,"Cột, vách","Cột và vách, vách lõi, nút khung","TCVN 5574:2018, TCVN 9386-1:2025",1,2,0,""],
+[5,"Sàn","Sàn có dầm, sàn phẳng không dầm","TCVN 5574:2018",1,1,0,""],
+[6,"Móng, cọc","Móng nông, đài cọc, sức chịu tải cọc, móng bè, lún, cọc chịu tải ngang, thân cọc","TCVN 5574:2018, TCVN 9362:2026, TCVN 10304:2025",3,4,0,""],
+[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép","TCVN 5575:2024",0,0,0,"3 bảng, để giai đoạn sau"],
+[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, bể chứa","TCVN 5574:2018, TCVN 9362:2026",0,2,2,""]
+];
+const G_US=[
+[1,"Tải trọng","Tĩnh tải, hoạt tải, gió, động đất, áp lực đất và nước, tổ hợp","ASCE 7-22",0,5,1,""],
+[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị lệch tầng, ổn định, độ đều đặn, lật trượt, sơ bộ tiết diện","ASCE 7-22, ACI 318-19",0,4,2,""],
+[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở","ACI 318-19",1,1,2,""],
+[4,"Cột, vách","Cột và vách, vách chịu cắt, nút khung","ACI 318-19",1,1,1,""],
+[5,"Sàn","Sàn một phương, hai phương; sàn phẳng","ACI 318-19",1,1,0,""],
+[6,"Móng, cọc","Móng nông, đài cọc, móng bè, thân cọc","ACI 318-19",1,1,2,""],
+[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép, liên kết bu lông và hàn, chân cột, dầm liên hợp","AISC 360-22; ACI 318-19 cho bu lông neo",3,3,1,""],
+[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, neo vào bê tông","ACI 318-19",0,1,3,""]
 ];
 const LOG=[
 ["Tuần 15/12/2026","Chốt quy định làm việc: tiêu chuẩn Mỹ dùng ACI 318-19 và AISC 360-22; hạn nộp bài 24 giờ tối thứ Bảy; thép lệch tối đa 3% khi thử trên dự án cũ (con số tạm)."],
@@ -213,7 +229,8 @@ $("people").innerHTML=who.map(([n,r])=>{
  return `<div class="card"><h3>${esc(n)}</h3><p class="role">${esc(r)} · đã duyệt ${done}/${ts.length} việc</p>${ts.map(([,v,s,w])=>`<div class="task"><span>${esc(v)}</span><span class="chip ${w&&s<2?'wait':'s'+s}">${esc(w&&s<2?w:ST[s])}</span></div>`).join("")}</div>`;
 }).join("");
 $("todo").innerHTML=TODO.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
-$("groups").innerHTML=GROUPS.map(([s,n,g,a,b,c])=>`<tr><td>${s||"—"}</td><td><b>${esc(n)}</b></td><td>${esc(g)}</td><td class="now">${a||"—"}</td><td>${b||"—"}</td><td>${c||"—"}</td></tr>`).join("");
+const grp=rows=>{const tot=[4,5,6].map(i=>rows.reduce((s,r)=>s+r[i],0));return rows.map(([s,n,g,std,a,b,c,note])=>`<tr><td>${s}</td><td><b>${esc(n)}</b></td><td>${esc(g)}${note?`<br><span class="muted">${esc(note)}</span>`:""}</td><td>${esc(std)}</td><td class="now">${a||"—"}</td><td>${b||"—"}</td><td>${c||"—"}</td></tr>`).join("")+`<tr class="tot"><td></td><td><b>Cộng</b></td><td></td><td></td>${tot.map(x=>`<td><b>${x}</b></td>`).join("")}</tr>`};
+$("g_vn").innerHTML=grp(G_VN);$("g_us").innerHTML=grp(G_US);
 $("log").innerHTML=LOG.map(([w,t])=>`<div><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("");
 $("foot").textContent=`Cập nhật ${UPDATED}. Trang do Claude cập nhật sau mỗi lần duyệt tuần. Mã phiên bản kho: ${MAIN}.`;
 }

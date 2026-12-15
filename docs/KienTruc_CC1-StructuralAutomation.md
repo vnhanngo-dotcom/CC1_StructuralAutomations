@@ -24,7 +24,7 @@
 | Kết cấu thép | TCVN 5575:2024 (v3) | AISC 360-22: kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
 | Tải và tổ hợp | P04 theo TCVN 2737:2023 | ASCE 7 khi dự án yêu cầu |
 
-Danh mục đủ **76 bảng tính** theo luồng thiết kế (tải trọng → kiểm tra tổng thể → dầm, cột, sàn → móng, cọc → thép, cấu kiện khác), chia 3 đợt: sheet `DanhMuc`, `LuongTinh` của file danh mục. **Đợt 1** (17 bảng tính) là phạm vi của lộ trình mục 9; đợt 2, đợt 3 làm sau bản đầu.
+Danh mục đủ **76 bảng tính** theo luồng thiết kế (tải trọng → kiểm tra tổng thể → dầm, cột, sàn → móng, cọc → thép, cấu kiện khác), chia 3 đợt: sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng; sheet `LuongTinh` của file danh mục. **Đợt 1** (17 bảng tính) là phạm vi của lộ trình mục 9; đợt 2, đợt 3 làm sau bản đầu.
 
 **Đầu vào của bảng tính:** bảng nội lực xuất từ ETABS (dán nguyên), kích thước, thép, vật liệu do kỹ sư nhập.
 

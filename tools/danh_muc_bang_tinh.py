@@ -16,7 +16,7 @@ fA = lambda **k: Font(name="Arial", size=10, color=BK, **k)
 fill = lambda c: PatternFill("solid", fgColor=c)
 wrap = Alignment(wrap_text=True, vertical="top")
 TEN_FILE = "XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh"
-NGAY, REV = "15/12/2026", "P02"
+NGAY, REV = "15/12/2026", "P03"
 
 NHOM = {"0": "Chung", "6": "Tải trọng", "7": "Kiểm tra tổng thể", "1": "Dầm", "2": "Cột, vách",
         "3": "Sàn", "4": "Móng, cọc", "5": "Kết cấu thép", "8": "Cấu kiện khác"}
@@ -167,51 +167,57 @@ ws = wb.active; ws.title = "00_ThongTin"
 info = [("Mã dự án", "XXX", "Thay bằng mã dự án theo BEP khi dùng cho dự án"), ("Đơn vị thực hiện", "CC1", "Tổng công ty CC1 (Phòng Thiết kế BIM lập)"),
         ("Bộ môn", "S", "Kết cấu"), ("Loại tài liệu", "SH", "Bảng danh mục. Bảng tính dùng CA"),
         ("Tên tài liệu", "Danh mục bảng tính Excel — CC1 Structural Automation", ""), ("Trạng thái", "S0", "Đang làm"),
-        ("Lần sửa", REV, "P01: 22 bảng tính. P02: đủ luồng thiết kế, thêm nhóm tải trọng, kiểm tra tổng thể, cấu kiện khác"),
+        ("Lần sửa", REV, "P01: 22 bảng tính. P02: đủ luồng thiết kế, thêm nhóm tải trọng, kiểm tra tổng thể, cấu kiện khác. P03: tách hai bảng TCVN và Mỹ, có cột tiêu chuẩn sử dụng"),
         ("Nguồn", "docs/KienTruc_CC1-StructuralAutomation.md, docs/quy-dinh/QD02_MaBangTinh_TieuChuan.md", ""),
         ("Cách sửa", "Sửa mảng ITEMS trong tools/danh_muc_bang_tinh.py rồi chạy lại", "Không sửa tay file này"),
         ("Ghi chú", "Mã loại SH, CA, bộ môn S, trạng thái và lần sửa theo quy ước phụ lục Anh của ISO 19650-2; cần đối chiếu bản phụ lục gốc", "")]
 header(ws, "Thông tin", 5)
 table(ws, ["Mục", "Giá trị", "Ghi chú"], info, [26, 60, 60, 14, 18])
 
-# DanhMuc
-ws = wb.create_sheet("DanhMuc")
-header(ws, "Danh mục bảng tính", 16)
-data = []
-for (s, ma, mota, tc, nd, kt, dv, dot, gd, ban, gc) in ITEMS:
-    if s in ("0001", "0002"): ng = "Huy"
-    elif s[0] == "0": ng = "Huy, Đức"
-    elif dot == "v3": ng = "—"
-    else: ng = NGUOI[s[1]]
-    data.append((len(data) + 1, NHOM[s[0]], f"XXX-CC1-XX-XX-CA-S-{s}_{mota}", s, ma, BO[s[1]], tc, nd, kt, dv, ng, dot, gd,
-                 "Chưa" if ban == "Chưa có" else "Xem ghi chú", ban, gc))
-end = table(ws, ["STT", "Nhóm", "Tên file mẫu (thư viện)", "Số", "Mã", "Bộ", "Tiêu chuẩn", "Nội dung", "Kiểm tra chính", "Đầu vào chính",
-                 "Phụ trách", "Đợt", "Giai đoạn", "Cổng", "Bản hiện có", "Ghi chú"],
-            data, [5, 13, 42, 6, 6, 9, 22, 24, 40, 28, 9, 8, 9, 9, 20, 28])
-dvl = DataValidation(type="list", formula1='"Chưa,G0,G1,G2,G3,G4,G5,Xem ghi chú"', allow_blank=True)
-ws.add_data_validation(dvl); dvl.add(f"N6:N{end}")
-ws.conditional_formatting.add(f"A6:P{end}", FormulaRule(formula=['$L6="Đợt 1"'], fill=fill(GLT)))
-ws.conditional_formatting.add(f"A6:P{end}", FormulaRule(formula=['$L6="v3"'], font=Font(color=MU)))
+# Hai bảng danh mục: TCVN (Huy) và Mỹ ACI/ASCE/AISC (Đức). Mục dùng chung (bộ 0) có ở cả hai bảng.
+BANG = [("DanhMuc_TCVN", "Danh mục bảng tính — tiêu chuẩn Việt Nam (Huy)", ("0", "1")),
+        ("DanhMuc_ACI_AISC", "Danh mục bảng tính — tiêu chuẩn Mỹ ACI, ASCE, AISC (Đức)", ("0", "2", "3"))]
+COLS = ["STT", "Nhóm", "Tên file mẫu (thư viện)", "Số", "Mã", "Nội dung", "Tiêu chuẩn sử dụng", "Kiểm tra chính", "Đầu vào chính",
+        "Phụ trách", "Đợt", "Giai đoạn", "Cổng", "Bản hiện có", "Ghi chú"]
+END = {}
+for name, title, bos in BANG:
+    ws = wb.create_sheet(name)
+    header(ws, title, len(COLS))
+    data = []
+    for (s, ma, mota, tc, nd, kt, dv, dot, gd, ban, gc) in ITEMS:
+        if s[1] not in bos: continue
+        if s in ("0001", "0002"): ng = "Huy"
+        elif s[0] == "0": ng = "Huy, Đức"
+        elif dot == "v3": ng = "—"
+        else: ng = NGUOI[s[1]]
+        data.append((len(data) + 1, NHOM[s[0]], f"XXX-CC1-XX-XX-CA-S-{s}_{mota}", s, ma, nd, tc, kt, dv, ng, dot, gd,
+                     "Chưa" if ban == "Chưa có" else "Xem ghi chú", ban, gc))
+    end = END[name] = table(ws, COLS, data, [5, 13, 42, 6, 6, 24, 26, 40, 28, 9, 8, 9, 9, 20, 28])
+    dvl = DataValidation(type="list", formula1='"Chưa,G0,G1,G2,G3,G4,G5,Xem ghi chú"', allow_blank=True)
+    ws.add_data_validation(dvl); dvl.add(f"M6:M{end}")
+    ws.conditional_formatting.add(f"A6:O{end}", FormulaRule(formula=['$K6="Đợt 1"'], fill=fill(GLT)))
+    ws.conditional_formatting.add(f"A6:O{end}", FormulaRule(formula=['$K6="v3"'], font=Font(color=MU)))
 
-# TongHop: đếm bằng công thức từ DanhMuc
+# TongHop: đếm bằng công thức từ hai bảng; mục dùng chung chỉ đếm một lần (ở bảng TCVN)
 ws = wb.create_sheet("TongHop")
-header(ws, "Tổng hợp số bảng tính", 7)
-head_row(ws, ["Nhóm", *DOT, "Tổng", "Thứ tự trong luồng"])
+header(ws, "Tổng hợp số bảng tính", 10)
+head_row(ws, ["Nhóm", "TCVN Đợt 1", "TCVN Đợt 2", "TCVN Đợt 3", "TCVN v3", "Mỹ Đợt 1", "Mỹ Đợt 2", "Mỹ Đợt 3", "Tổng", "Thứ tự trong luồng"])
 r = 6
 for k in THU_TU:
     ws.cell(r, 1, NHOM[k])
-    for j, d in enumerate(DOT, 2):
-        ws.cell(r, j, f'=COUNTIFS(DanhMuc!$B$6:$B${end},$A{r},DanhMuc!$L$6:$L${end},"{d}")')
-    ws.cell(r, 6, f"=SUM(B{r}:E{r})"); ws.cell(r, 7, THU_TU.index(k) + 1)
+    for j, (sh, d) in enumerate([("DanhMuc_TCVN", x) for x in DOT] + [("DanhMuc_ACI_AISC", x) for x in DOT[:3]], 2):
+        e = END[sh]
+        ws.cell(r, j, 0 if (k == "0" and sh != "DanhMuc_TCVN") else f'=COUNTIFS({sh}!$B$6:$B${e},$A{r},{sh}!$K$6:$K${e},"{d}")')
+    ws.cell(r, 9, f"=SUM(B{r}:H{r})"); ws.cell(r, 10, THU_TU.index(k) + 1)
     r += 1
 ws.cell(r, 1, "Tổng")
-for j in range(2, 7):
+for j in range(2, 10):
     L = ws.cell(5, j).column_letter; ws.cell(r, j, f"=SUM({L}6:{L}{r-1})")
 for rr in range(6, r + 1):
-    for c in range(1, 8):
+    for c in range(1, 11):
         x = ws.cell(rr, c); x.font = fA(bold=(rr == r)); x.border = box
-for i, w in enumerate([22, 10, 10, 10, 10, 10, 18], 1): ws.column_dimensions[ws.cell(5, i).column_letter].width = w
-ws.cell(r + 2, 1, "Đợt 1 = kế hoạch đã chốt đến quý 2/2027. Đợt 2 = làm sau bản đầu. Đợt 3 = khi dự án cần. v3 = ngoài phạm vi v2.").font = fA(italic=True)
+for i, w in enumerate([22, 11, 11, 11, 10, 11, 11, 11, 9, 16], 1): ws.column_dimensions[ws.cell(5, i).column_letter].width = w
+ws.cell(r + 2, 1, "Đợt 1 = kế hoạch đã chốt đến quý 2/2027. Đợt 2 = làm sau bản đầu. Đợt 3 = khi dự án cần. v3 = ngoài phạm vi v2. Mục dùng chung có ở cả hai bảng, chỉ đếm một lần.").font = fA(italic=True)
 
 
 # LuongTinh

@@ -1,7 +1,7 @@
 # QD02 — Mã bảng tính và bộ tiêu chuẩn
 
 > Bản v2.2, 15/12/2026. Thêm mã mới phải qua PR và Nhân duyệt. Không dùng lại mã, số đã bỏ.
-> Danh sách đầy đủ kèm tên file: sheet `DanhMuc` trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx` (sinh từ `tools/danh_muc_bang_tinh.py`; sửa danh mục thì sửa script rồi chạy lại).
+> Danh sách đầy đủ kèm tên file: sheet `DanhMuc_TCVN`, `DanhMuc_ACI_AISC` trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx` (sinh từ `tools/danh_muc_bang_tinh.py`; sửa danh mục thì sửa script rồi chạy lại).
 
 ## 1. Quy tắc mã và số
 
@@ -28,7 +28,7 @@ Mô tả: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết ti
 
 ## 2. Danh mục
 
-**Danh mục đầy đủ (76 bảng tính, lần sửa P02):** sheet `DanhMuc` trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`, gồm nội dung, kiểm tra chính, đầu vào, người phụ trách, đợt, giai đoạn. Sheet `LuongTinh` xếp bảng tính theo luồng thiết kế. Bảng dưới chỉ là tóm tắt mã.
+**Danh mục đầy đủ (76 bảng tính, lần sửa P03):** hai bảng sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng, trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`, gồm nội dung, kiểm tra chính, đầu vào, người phụ trách, đợt, giai đoạn. Sheet `LuongTinh` xếp bảng tính theo luồng thiết kế. Bảng dưới chỉ là tóm tắt mã.
 
 | Mã | Việc | TCVN (Huy) | ACI / ASCE / AISC (Đức) |
 |---|---|---|---|
