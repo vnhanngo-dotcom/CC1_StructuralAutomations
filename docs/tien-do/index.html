@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CC1 Structural Automation — Tiến độ</title>
-<meta name="claude:search" content="Trang theo dõi tiến độ làm bộ bảng tính kết cấu Excel, viết bằng lời thường cho người không làm IT. Liệt kê từng bảng tính trong danh mục, chia hai bảng theo tiêu chuẩn Việt Nam và tiêu chuẩn Mỹ, mỗi bảng tính có thanh sáu bước từ viết cách tính đến dùng chính thức, lọc được theo đợt. Có kế hoạch theo giai đoạn, việc của từng người, việc người duyệt cần làm và nhật ký từng tuần.">
+<meta name="claude:search" content="Trang theo dõi tiến độ làm bộ bảng tính kết cấu Excel, viết bằng lời thường cho người không làm IT. Liệt kê từng bảng tính trong danh mục, chia hai bảng theo tiêu chuẩn Việt Nam và tiêu chuẩn Mỹ, mỗi bảng tính có thanh ba bước: làm bảng tính, kiểm tra chéo, dùng chính thức, lọc được theo đợt. Có kế hoạch theo giai đoạn, việc của từng người, việc người duyệt cần làm và nhật ký từng tuần.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#3B3838,#e9ece9);--mu:light-dark(#6f6f6b,#9aa39d);--bd:light-dark(#E0E0DC,#2a352e);--g:#106B3C;--gd:#0A4F2C;--glt:light-dark(#E8F5EE,#163d27);--gtx:light-dark(#106B3C,#7fd3a3);--amb:light-dark(#FFF6E5,#3a3015);--ambt:light-dark(#8a6508,#f0c96a);--r:light-dark(#c42700,#ff7a55);--rlt:light-dark(#FDEAE6,#3d1a12);--neu:light-dark(#F5F5F2,#1c2620)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -34,8 +34,9 @@ th,td{border-bottom:1px solid var(--bd);padding:9px 10px;text-align:left;vertica
 th{font-weight:600;font-size:14px;color:var(--mu)}
 td.no{color:var(--mu);font-size:14px;white-space:nowrap}
 td.std{font-size:14px}
-.dots{display:flex;gap:4px;min-width:130px;margin-top:5px}
-.dots i{flex:1;height:12px;border-radius:3px;background:var(--bd)}
+.dots{display:flex;gap:4px;min-width:120px;max-width:180px;margin-top:5px}
+.dots i{flex:1;height:18px;border-radius:3px;background:var(--bd);font:600 12px/18px "Segoe UI",sans-serif;text-align:center;color:var(--mu)}
+.dots i.done,.dots i.doing{color:#fff}
 .dots i.done{background:var(--g)}.dots i.doing{background:#D9A400}
 .now{font-weight:600}
 .muted{color:var(--mu);font-size:14px}
@@ -85,17 +86,17 @@ footer{color:var(--mu);font-size:14px}
 </div></header>
 
 <section class="band"><div class="in">
-<h2>Một bảng tính đi qua 6 bước</h2>
-<p class="sub">Bảng tính chỉ được dùng chính thức khi đi hết 6 bước. Mỗi bước đều do anh Nhân duyệt.</p>
+<h2>Một bảng tính đi qua 3 bước</h2>
+<p class="sub">Mỗi bước đều do anh Nhân duyệt.</p>
 <ol class="steps" id="steps"></ol>
-<div class="flag">Chưa qua bước 4 thì chưa được dùng để nộp hồ sơ.</div>
+<div class="flag">Xong bước 2 mới được dùng để nộp hồ sơ.</div>
 </div></section>
 
 <section class="band alt"><div class="in">
 <h2>Tiến độ từng bảng tính</h2>
 <p class="sub">Đủ danh mục, xếp theo thứ tự thiết kế: tải trọng, kiểm tra tổng thể, rồi từng cấu kiện từ trên xuống móng. Đợt 1 làm ngay, phát hành quý 2/2027. Đợt 2 làm sau bản đầu tiên. Đợt 3 làm khi có dự án cần.</p>
 <div class="bar" id="filter" role="group" aria-label="Lọc theo đợt"></div>
-<div class="key2"><span><i style="background:var(--g)"></i>Bước đã qua</span><span><i style="background:#D9A400"></i>Bước đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
+<div class="key2"><span>Thanh dưới tên bảng tính: <b>1</b> Làm bảng tính · <b>2</b> Kiểm tra chéo · <b>3</b> Dùng chính thức</span><span><i style="background:var(--g)"></i>Đã xong</span><span><i style="background:#D9A400"></i>Đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
 <h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm <span id="c_vn"></span></h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_vn"></tbody></table></div>
 <h3 class="tb">Bảng 2. Tiêu chuẩn Mỹ — Đức làm <span id="c_us"></span></h3>
@@ -212,16 +213,16 @@ const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đ
 {
 const UPDATED="15/12/2026", MAIN="889c6f4";
 const CUR=0; // giai đoạn hiện tại: chỉ số trong PLAN
+// 3 bước hiển thị; mỗi bước gộp các cổng G0–G5 của quy định (QD03)
 const STEPS=[
-["Viết cách tính","Ghi công thức, điều khoản tiêu chuẩn sẽ dùng"],
-["Làm file Excel","File chạy được, đúng mẫu chung, có ô nhập tay để tự kiểm"],
-["Thử với bài tính tay","Ít nhất 3 bài tính tay cho ra cùng kết quả"],
-["So với phần mềm khác","Khớp với DCE Pro hoặc ETABS trên số liệu thật"],
-["Thử trên dự án cũ","Tính lại một dự án đã xong, thép lệch không quá 3%"],
-["Dùng chính thức","Phát hành để cả phòng dùng"]
+["Làm bảng tính","Viết cách tính, làm file Excel, thử với bài tính tay",[0,1,2]],
+["Kiểm tra chéo","So kết quả với DCE Pro hoặc ETABS trên số liệu thật",[3]],
+["Dùng chính thức","Thử lại trên một dự án cũ, rồi phát hành cho cả phòng",[4,5]]
 ];
+// Gộp 6 cổng thành 3 bước: 2 đã xong, 1 đang làm, 0 chưa
+const gop=st=>STEPS.map(([,,g])=>{const v=g.map(i=>st[i]);return v.every(x=>x===2)?2:v.some(x=>x>0)?1:0});
 // Tiến độ theo số bảng tính. Bảng tính không có ở đây = chưa bắt đầu.
-// số: [6 bước (2 đã qua, 1 đang làm, 0 chưa), đang ở, ghi chú]
+// số: [6 cổng G0–G5 (2 đã qua, 1 đang làm, 0 chưa), đang ở, ghi chú] — trang gộp thành 3 bước
 const TIENDO={
 "1101":[[1,0,0,1,0,0],"Bước 1, chờ duyệt","Đã có bản 15. Đã so thử với DCE trên 3 bộ số"],
 "2101":[[1,0,0,1,0,0],"Bước 1, Huy đang chọn cách tính","Đã có bản 5. Tính lại độc lập cho vách C14: khớp"],
@@ -234,9 +235,9 @@ const NHOM_STT={"Chung":"Dùng chung","Tải trọng":"1. Tải trọng","Kiểm
 // [tên, thời gian, [việc]]
 const PLAN=[
 ["Chuẩn bị","16–31/12/2026",["Sắp xếp lại thư mục, đổi tên file theo quy tắc mới","Huy làm file Excel mẫu chung để mọi bảng tính dùng lại","Đức lập mục lục tiêu chuẩn Mỹ"]],
-["Giai đoạn 1","Tháng 01/2027",["Dầm, cột Việt Nam: thêm ô nhập tay, thử với bài tính tay (đến bước 3)","Dầm Mỹ: viết cách tính, làm file Excel (đến bước 2)"]],
-["Giai đoạn 2","Tháng 02/2027",["Dầm, cột Việt Nam: so với DCE Pro (đến bước 4)","Dầm Mỹ: thử với bài tính tay; bắt đầu cột Mỹ","Chọn dự án cũ để thử"]],
-["Giai đoạn 3","Tháng 03/2027",["Bắt đầu tổ hợp tải trọng, sàn Việt Nam","Cột Mỹ đến bước 3; bắt đầu dầm thép"]],
+["Giai đoạn 1","Tháng 01/2027",["Dầm, cột Việt Nam: thêm ô nhập tay, thử với bài tính tay (xong bước 1)","Dầm Mỹ: viết cách tính, làm file Excel"]],
+["Giai đoạn 2","Tháng 02/2027",["Dầm, cột Việt Nam: so với DCE Pro (xong bước 2)","Dầm Mỹ: thử với bài tính tay; bắt đầu cột Mỹ","Chọn dự án cũ để thử"]],
+["Giai đoạn 3","Tháng 03/2027",["Bắt đầu tổ hợp tải trọng, sàn Việt Nam","Cột Mỹ xong bước 1; bắt đầu dầm thép"]],
 ["Giai đoạn 4","Quý 2/2027",["Thử trên dự án cũ, phát hành bản đầu tiên","Thêm móng, đài cọc, cọc Việt Nam; các bảng tính thép còn lại"]]
 ];
 // [người, việc, trạng thái 0 chưa bắt đầu | 1 đang làm | 2 xong, chờ duyệt | 3 đã duyệt, chờ việc của ai]
@@ -259,7 +260,7 @@ const TASKS=[
 ["Đức","Dầm Mỹ: làm file Excel",0,"Chờ file mẫu chung của Huy"],
 ["Đức","Dầm Mỹ: thử với bài tính tay",0,""],
 ["Đức","Cột Mỹ: viết cách tính",0,""],
-["Đức","Dầm thép: viết cách tính",0,"Chờ dầm Mỹ qua bước 3"],
+["Đức","Dầm thép: viết cách tính",0,"Chờ dầm Mỹ xong bước 1"],
 ["Đức","Dầm thép: làm file Excel, thử với bài tính tay",0,""],
 ["Đức","Thanh thép chịu kéo, nén, nén uốn",0,""]
 ];
@@ -269,6 +270,7 @@ const TODO=[
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
 const LOG=[
+["Tuần 15/12/2026","Trang tiến độ gộp thành 3 bước cho dễ đọc: làm bảng tính, kiểm tra chéo, dùng chính thức. Quy trình kiểm tra bên trong không đổi."],
 ["Tuần 15/12/2026","Trang tiến độ liệt kê đủ từng bảng tính trong danh mục. Giữ tải gió, động đất, kiểm tra mô hình ở đợt 2."],
 ["Tuần 15/12/2026","Chốt tiêu chuẩn tải trọng của bộ Mỹ: ASCE 7-22."],
 ["Tuần 15/12/2026","Chốt quy định làm việc: tiêu chuẩn Mỹ dùng ACI 318-19 và AISC 360-22; hạn nộp bài 24 giờ tối thứ Bảy; thép lệch tối đa 3% khi thử trên dự án cũ (con số tạm)."],
@@ -277,14 +279,14 @@ const LOG=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const rows=(typeof DM!=="undefined"?DM:[]).map(([so,ma,nhom,ten,std,dot,gd,ben])=>{const t=TIENDO[so]||[[0,0,0,0,0,0],dot==="v3"?"Để giai đoạn sau":"Chưa bắt đầu",""];return {so,nhom,ten,std,dot,gd,ben,st:t[0],now:t[1],note:t[2]}});
-const dot1=rows.filter(r=>r.dot==="Đợt 1"), used=dot1.filter(r=>r.st[5]===2).length;
+const rows=(typeof DM!=="undefined"?DM:[]).map(([so,ma,nhom,ten,std,dot,gd,ben])=>{const t=TIENDO[so]||[[0,0,0,0,0,0],dot==="v3"?"Để giai đoạn sau":"Chưa bắt đầu",""];return {so,nhom,ten,std,dot,gd,ben,st:gop(t[0]),now:t[1],note:t[2]}});
+const dot1=rows.filter(r=>r.dot==="Đợt 1"), used=dot1.filter(r=>r.st[2]===2).length;
 $("stats").innerHTML=[
 [`${used} / ${dot1.length}`,"bảng tính đợt 1 đã được dùng chính thức"],
 [PLAN[CUR][0],`giai đoạn hiện tại (${PLAN[CUR][1]})`],
 [`${rows.length}`,"bảng tính trong danh mục"]
 ].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
-$("steps").innerHTML=STEPS.map(([b,s],i)=>`<li${i===3?' class="key"':''}><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+$("steps").innerHTML=STEPS.map(([b,s],i)=>`<li${i===1?' class="key"':''}><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
 const cls=["","doing","done"], dcl={"Đợt 1":"d1","Đợt 2":"d2","Đợt 3":"d3","v3":"dv3"}, dtx={"v3":"Để sau"};
 const FIL=["Tất cả","Đợt 1","Đợt 2","Đợt 3"];
 let cur="Tất cả";
@@ -293,7 +295,7 @@ const draw=()=>{
   const list=rows.filter(r=>bens.includes(r.ben)), shown=list.filter(r=>cur==="Tất cả"||r.dot===cur);
   $(cid).textContent=cur==="Tất cả"?`(${list.length} bảng tính)`:`(${shown.length} / ${list.length} bảng tính)`;
   const groups=[...new Set(shown.map(r=>r.nhom))];
-  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="dots" title="${r.st.map((v,i)=>`Bước ${i+1}: ${["chưa làm","đang làm","đã qua"][v]}`).join(", ")}">${r.st.map(v=>`<i class="${cls[v]}"></i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
+  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="dots" title="${r.st.map((v,i)=>`${i+1}. ${STEPS[i][0]}: ${["chưa làm","đang làm","đã xong"][v]}`).join(", ")}">${r.st.map((v,i)=>`<i class="${cls[v]}">${i+1}</i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
  }
  $("filter").innerHTML=FIL.map(f=>`<button type="button" id="f${FIL.indexOf(f)}" aria-pressed="${f===cur}">${esc(f)}${f==="Tất cả"?"":` (${rows.filter(r=>r.dot===f).length})`}</button>`).join("");
 };
