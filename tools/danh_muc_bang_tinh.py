@@ -299,5 +299,22 @@ table(ws, ["Giai đoạn", "Thời gian", "Huy (TCVN)", "Đức (ACI, AISC)", "N
 for w in wb.worksheets: w.sheet_view.showGridLines = False
 wb.active = 1
 wb.save(OUT)
-c = Counter((i[7], NGUOI.get(i[0][1], "chung") if i[7] != "v3" else "—") for i in ITEMS)
-print("ok", len(ITEMS), dict(Counter(i[7] for i in ITEMS)), dict(c))
+
+# Dữ liệu cho trang tiến độ: docs/tien-do/danhmuc.js (tên tiếng Việt cho mọi bảng tính)
+import json, pathlib
+TEN_VN = {i[1]: i[4] for i in ITEMS if i[0][1] == "1"}
+TEN_VN.update({"K04": "Liên kết bu lông", "K05": "Liên kết hàn", "K06": "Bản đế chân cột, bu lông neo",
+               "K07": "Dầm liên hợp thép – bê tông", "X05": "Neo vào bê tông, cấy thép"})
+dm = []
+for (s, ma, mota, tc, nd, kt, dv, dot, gd, ban, gc) in ITEMS:
+    ten = nd if s[1] in "01" else TEN_VN[ma]
+    ben = "chung" if s[1] == "0" else ("vn" if s[1] == "1" else "us")
+    dm.append([s, ma, NHOM[s[0]], ten, tc, dot, gd, ben])
+# Ghi dữ liệu vào trang tiến độ, giữa hai dòng đánh dấu DM:BAT_DAU / DM:KET_THUC
+html = pathlib.Path(OUT).parent / "tien-do" / "index.html"
+h = html.read_text(encoding="utf-8")
+i, j = h.index("// DM:BAT_DAU"), h.index("// DM:KET_THUC")
+block = ("// DM:BAT_DAU — sinh tự động từ tools/danh_muc_bang_tinh.py, không sửa tay\n"
+         "// [số, mã, nhóm, tên, tiêu chuẩn sử dụng, đợt, giai đoạn, bảng]\nconst DM=" +
+         json.dumps(dm, ensure_ascii=False).replace("], [", "],\n[") + ";\n")
+html.write_text(h[:i] + block + h[j:], encoding="utf-8")

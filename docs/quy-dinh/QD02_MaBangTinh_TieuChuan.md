@@ -43,7 +43,7 @@ Mô tả: bộ TCVN viết tiếng Việt không dấu, bộ ACI, AISC viết ti
 
 **Đợt:** Đợt 1 = kế hoạch đã chốt đến quý 2/2027 (17 bảng tính). Đợt 2 = sau bản đầu (39). Đợt 3 = khi dự án cần (17). v3 = ngoài v2 (3). Thứ tự trong đợt 2 chốt khi phát hành bản đầu.
 
-Thêm, bỏ hay đổi đợt của một bảng tính: sửa mảng `ITEMS` trong `tools/danh_muc_bang_tinh.py`, chạy lại, nộp PR.
+Thêm, bỏ hay đổi đợt của một bảng tính: sửa mảng `ITEMS` trong `tools/danh_muc_bang_tinh.py`, chạy lại, nộp PR. Script sinh lại file Excel và danh sách bảng tính trên trang tiến độ (`docs/tien-do/index.html`); tiến độ từng bảng tính ghi ở mục `TIENDO` của trang đó.
 
 ## 3. Phiên bản tiêu chuẩn
 

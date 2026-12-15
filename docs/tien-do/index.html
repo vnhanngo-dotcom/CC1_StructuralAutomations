@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CC1 Structural Automation — Tiến độ</title>
-<meta name="claude:search" content="Trang theo dõi tiến độ làm bộ bảng tính kết cấu Excel, viết bằng lời thường cho người không làm IT. Mỗi bảng tính đi qua sáu bước từ viết cách tính đến được dùng chính thức, hiện bằng thanh bước. Có kế hoạch theo giai đoạn, danh sách việc của từng người, việc người duyệt cần làm và nhật ký từng tuần.">
+<meta name="claude:search" content="Trang theo dõi tiến độ làm bộ bảng tính kết cấu Excel, viết bằng lời thường cho người không làm IT. Liệt kê từng bảng tính trong danh mục, chia hai bảng theo tiêu chuẩn Việt Nam và tiêu chuẩn Mỹ, mỗi bảng tính có thanh sáu bước từ viết cách tính đến dùng chính thức, lọc được theo đợt. Có kế hoạch theo giai đoạn, việc của từng người, việc người duyệt cần làm và nhật ký từng tuần.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#3B3838,#e9ece9);--mu:light-dark(#6f6f6b,#9aa39d);--bd:light-dark(#E0E0DC,#2a352e);--g:#106B3C;--gd:#0A4F2C;--glt:light-dark(#E8F5EE,#163d27);--gtx:light-dark(#106B3C,#7fd3a3);--amb:light-dark(#FFF6E5,#3a3015);--ambt:light-dark(#8a6508,#f0c96a);--r:light-dark(#c42700,#ff7a55);--rlt:light-dark(#FDEAE6,#3d1a12);--neu:light-dark(#F5F5F2,#1c2620)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,18 +29,28 @@ h2{font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.2}
 .steps li span{font-size:14px;color:var(--mu)}
 .steps li.key{border-color:var(--g);border-width:2px}
 .flag{display:inline-block;margin-top:14px;background:var(--amb);color:var(--ambt);padding:8px 12px;border-radius:6px;font-weight:600}
-table{border-collapse:collapse;width:100%}
-th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border-bottom:1px solid var(--bd);padding:9px 10px;text-align:left;vertical-align:top}
 th{font-weight:600;font-size:14px;color:var(--mu)}
-.dots{display:flex;gap:4px;min-width:150px}
+td.no{color:var(--mu);font-size:14px;white-space:nowrap}
+td.std{font-size:14px}
+.dots{display:flex;gap:4px;min-width:130px;margin-top:5px}
 .dots i{flex:1;height:12px;border-radius:3px;background:var(--bd)}
 .dots i.done{background:var(--g)}.dots i.doing{background:#D9A400}
-.name b{display:block}.name span{font-size:14px;color:var(--mu)}
 .now{font-weight:600}
-.tb{font-size:19px;font-weight:600;margin:22px 0 6px}
 .muted{color:var(--mu);font-size:14px}
-.tot td{border-bottom:0}
-.key2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu);margin-top:12px}
+tr.grp td{background:var(--glt);color:var(--gtx);font-weight:600;border-bottom:0;padding-block:8px}
+tr.grp td span{font-weight:400;color:var(--mu);font-size:14px;margin-left:8px}
+tr.later td{color:var(--mu)}
+.dot{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.d1{background:var(--g);color:#fff}.d2{background:var(--amb);color:var(--ambt)}.d3,.dv3{background:var(--neu);color:var(--mu);border:1px solid var(--bd)}
+.tb{font-size:20px;font-weight:600;margin:28px 0 8px}
+.tb span{font-weight:400;color:var(--mu);font-size:15px;margin-left:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.bar button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.key2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu);margin:8px 0 0}
 .key2 i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .plan{display:grid;gap:10px}
 .ph{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;border:1px solid var(--bd);border-radius:6px;padding:14px 16px;background:var(--bg)}
@@ -62,7 +72,7 @@ th{font-weight:600;font-size:14px;color:var(--mu)}
 .log div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;border-top:1px solid var(--bd);padding-top:12px}
 .log b{color:var(--gtx)}
 footer{color:var(--mu);font-size:14px}
-@media(max-width:600px){.ph,.log div{grid-template-columns:1fr;gap:6px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:700px){.ph,.log div{grid-template-columns:1fr;gap:6px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}.stack tr.grp{padding:0}.stack tr.grp td{padding:8px 10px}.stack tr.grp td::before{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -70,7 +80,7 @@ footer{color:var(--mu);font-size:14px}
 
 <header class="band"><div class="in">
 <h1>Bảng tính kết cấu CC1 — Tiến độ</h1>
-<p>Huy làm các bảng tính theo tiêu chuẩn Việt Nam. Đức làm theo tiêu chuẩn Mỹ (bê tông ACI, thép AISC). Anh Nhân xem và duyệt bài của hai bạn mỗi đầu tuần.</p>
+<p>Huy làm các bảng tính theo tiêu chuẩn Việt Nam. Đức làm theo tiêu chuẩn Mỹ (bê tông ACI, tải trọng ASCE, thép AISC). Anh Nhân xem và duyệt bài của hai bạn mỗi đầu tuần.</p>
 <div class="stats" id="stats"></div>
 </div></header>
 
@@ -82,41 +92,36 @@ footer{color:var(--mu);font-size:14px}
 </div></section>
 
 <section class="band alt"><div class="in">
-<h2>Cần làm 76 bảng tính, chia 3 đợt</h2>
-<p class="sub">Xếp theo thứ tự một kỹ sư thiết kế công trình: tính tải trọng, kiểm tra tổng thể, rồi tính từng cấu kiện từ trên xuống móng. Chia hai bảng theo tiêu chuẩn sử dụng. Danh sách chi tiết nằm trong file danh mục Excel.</p>
-<h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Tiêu chuẩn sử dụng</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="g_vn"></tbody></table></div>
-<h3 class="tb">Bảng 2. Tiêu chuẩn Mỹ — Đức làm</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Bước</th><th>Nhóm bảng tính</th><th>Gồm những gì</th><th>Tiêu chuẩn sử dụng</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr></thead><tbody id="g_us"></tbody></table></div>
-<p class="sub" style="margin-top:12px">Ngoài hai bảng còn 3 file dùng chung (file mẫu, mẫu so sánh kết quả, thư viện vật liệu) do Huy làm, Đức dùng lại. Đợt 1: làm ngay, phát hành quý 2/2027. Đợt 2: làm sau bản đầu tiên. Đợt 3: làm khi có dự án cần.</p>
+<h2>Tiến độ từng bảng tính</h2>
+<p class="sub">Đủ danh mục, xếp theo thứ tự thiết kế: tải trọng, kiểm tra tổng thể, rồi từng cấu kiện từ trên xuống móng. Đợt 1 làm ngay, phát hành quý 2/2027. Đợt 2 làm sau bản đầu tiên. Đợt 3 làm khi có dự án cần.</p>
+<div class="bar" id="filter" role="group" aria-label="Lọc theo đợt"></div>
+<div class="key2"><span><i style="background:var(--g)"></i>Bước đã qua</span><span><i style="background:#D9A400"></i>Bước đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
+<h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm <span id="c_vn"></span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_vn"></tbody></table></div>
+<h3 class="tb">Bảng 2. Tiêu chuẩn Mỹ — Đức làm <span id="c_us"></span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_us"></tbody></table></div>
+<p class="muted" style="margin-top:12px">Nhóm "Dùng chung" nằm ở Bảng 1: Huy làm, Đức dùng lại. Số là 4 chữ số cuối trong tên file, ví dụ 1101 = dầm bê tông theo TCVN.</p>
 </div></section>
 
 <section class="band"><div class="in">
-<h2>Từng bảng tính đợt 1 đang ở đâu</h2>
-<p class="sub">Các bảng tính đang làm hoặc sắp làm trong đợt 1.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Bảng tính</th><th>Người làm</th><th>6 bước</th><th>Đang ở</th><th>Ghi chú</th></tr></thead><tbody id="sheets"></tbody></table></div>
-<div class="key2"><span><i style="background:var(--g)"></i>Đã qua</span><span><i style="background:#D9A400"></i>Đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
-</div></section>
-
-<section class="band alt"><div class="in">
 <h2>Kế hoạch theo giai đoạn</h2>
 <p class="sub">Mốc thời gian sẽ xem lại vào giữa tháng 01/2027, sau 3 tuần làm thật.</p>
 <div class="plan" id="plan"></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>Việc của từng người</h2>
 <p class="sub">Xếp theo thứ tự làm.</p>
 <div class="people" id="people"></div>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band"><div class="in">
 <h2>Việc anh Nhân cần làm</h2>
 <p class="sub">Các việc này đang làm chậm việc của Huy và Đức.</p>
 <div class="todo" id="todo"></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>Nhật ký từng tuần</h2>
 <p class="sub">Huy và Đức nộp bài trước 24 giờ tối thứ Bảy. Anh Nhân duyệt vào đầu tuần sau.</p>
 <div class="log" id="log"></div>
@@ -125,10 +130,88 @@ footer{color:var(--mu);font-size:14px}
 <footer class="band"><div class="in" id="foot"></div></footer>
 
 <script>
+// DM:BAT_DAU — sinh tự động từ tools/danh_muc_bang_tinh.py, không sửa tay
+// [số, mã, nhóm, tên, tiêu chuẩn sử dụng, đợt, giai đoạn, bảng]
+const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đợt 1", "GĐ0", "chung"],
+["0002", "—", "Chung", "Mẫu đối chiếu công cụ ngoài", "—", "Đợt 1", "GĐ2", "chung"],
+["0003", "—", "Chung", "Thư viện vật liệu và tiết diện", "TCVN 5574:2018, ASTM A615, AISC Manual 16th", "Đợt 1", "GĐ1", "chung"],
+["6101", "P01", "Tải trọng", "Tĩnh tải", "TCVN 2737:2023", "Đợt 2", "", "vn"],
+["6201", "P01", "Tải trọng", "Tĩnh tải", "ASCE 7-22", "Đợt 2", "", "us"],
+["6102", "P02", "Tải trọng", "Hoạt tải", "TCVN 2737:2023", "Đợt 2", "", "vn"],
+["6202", "P02", "Tải trọng", "Hoạt tải", "ASCE 7-22", "Đợt 2", "", "us"],
+["6103", "P03", "Tải trọng", "Tải trọng gió, thành phần tĩnh", "TCVN 2737:2023, QCVN 02:2022/BXD", "Đợt 2", "", "vn"],
+["6203", "P03", "Tải trọng", "Tải trọng gió, thành phần tĩnh", "ASCE 7-22 Ch.26–27", "Đợt 2", "", "us"],
+["6104", "P04", "Tải trọng", "Tổ hợp tải trọng", "TCVN 2737:2023", "Đợt 1", "GĐ3", "vn"],
+["6204", "P04", "Tải trọng", "Tổ hợp tải trọng", "ASCE 7-22 §2.3, §2.4", "Đợt 2", "", "us"],
+["6105", "P05", "Tải trọng", "Tải trọng động đất", "TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["6205", "P05", "Tải trọng", "Tải trọng động đất", "ASCE 7-22 Ch.11–12", "Đợt 2", "", "us"],
+["6106", "P06", "Tải trọng", "Tải trọng gió, thành phần động", "TCVN 2737:2023", "Đợt 2", "", "vn"],
+["6107", "P07", "Tải trọng", "Áp lực đất, áp lực nước", "TCVN 2737:2023", "Đợt 2", "", "vn"],
+["6207", "P07", "Tải trọng", "Áp lực đất, áp lực nước", "ASCE 7-22 §3.2", "Đợt 3", "", "us"],
+["7101", "T01", "Kiểm tra tổng thể", "Chuyển vị ngang", "TCVN 5574:2018, TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["7201", "T01", "Kiểm tra tổng thể", "Chuyển vị ngang", "ASCE 7-22 §12.8.6, §12.12", "Đợt 2", "", "us"],
+["7102", "T02", "Kiểm tra tổng thể", "Hiệu ứng P-Delta, ổn định tổng thể", "TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["7202", "T02", "Kiểm tra tổng thể", "Hiệu ứng P-Delta, ổn định tổng thể", "ASCE 7-22 §12.8.7", "Đợt 2", "", "us"],
+["7103", "T03", "Kiểm tra tổng thể", "Tính đều đặn của kết cấu", "TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["7203", "T03", "Kiểm tra tổng thể", "Tính đều đặn của kết cấu", "ASCE 7-22 §12.3", "Đợt 2", "", "us"],
+["7104", "T04", "Kiểm tra tổng thể", "Kiểm tra kết quả mô hình", "TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["7204", "T04", "Kiểm tra tổng thể", "Kiểm tra kết quả mô hình", "ASCE 7-22 §12.9", "Đợt 2", "", "us"],
+["7105", "T05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "TCVN 2737:2023, TCVN 9362:2026", "Đợt 3", "", "vn"],
+["7205", "T05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "ASCE 7-22", "Đợt 3", "", "us"],
+["7106", "T06", "Kiểm tra tổng thể", "Gia tốc đỉnh do gió", "TCVN 2737:2023", "Đợt 3", "", "vn"],
+["7107", "T07", "Kiểm tra tổng thể", "Sơ bộ tiết diện", "TCVN 5574:2018, TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["7207", "T07", "Kiểm tra tổng thể", "Sơ bộ tiết diện", "ACI 318-19", "Đợt 3", "", "us"],
+["1101", "D01", "Dầm", "Dầm bê tông cốt thép", "TCVN 5574:2018", "Đợt 1", "GĐ1–2", "vn"],
+["1201", "D01", "Dầm", "Dầm bê tông cốt thép", "ACI 318-19", "Đợt 1", "GĐ1–2", "us"],
+["1102", "D02", "Dầm", "Dầm cao, dầm chuyển", "TCVN 5574:2018", "Đợt 3", "", "vn"],
+["1202", "D02", "Dầm", "Dầm cao, dầm chuyển", "ACI 318-19 Ch.23", "Đợt 3", "", "us"],
+["1103", "D03", "Dầm", "Console ngắn, vai cột", "TCVN 5574:2018", "Đợt 2", "", "vn"],
+["1203", "D03", "Dầm", "Console ngắn, vai cột", "ACI 318-19 §16.5", "Đợt 2", "", "us"],
+["1104", "D04", "Dầm", "Dầm có lỗ mở", "TCVN 5574:2018", "Đợt 2", "", "vn"],
+["1204", "D04", "Dầm", "Dầm có lỗ mở", "ACI 318-19", "Đợt 3", "", "us"],
+["2101", "C01", "Cột, vách", "Cột, vách bê tông cốt thép", "TCVN 5574:2018", "Đợt 1", "GĐ1–2", "vn"],
+["2201", "C01", "Cột, vách", "Cột, vách bê tông cốt thép", "ACI 318-19", "Đợt 1", "GĐ2–3", "us"],
+["2102", "C02", "Cột, vách", "Vách, lõi chịu cắt", "TCVN 5574:2018, TCVN 9386-1:2025", "Đợt 2", "", "vn"],
+["2202", "C02", "Cột, vách", "Vách, lõi chịu cắt", "ACI 318-19 Ch.11", "Đợt 2", "", "us"],
+["2103", "C03", "Cột, vách", "Nút khung dầm – cột", "TCVN 9386-1:2025, TCVN 5574:2018", "Đợt 2", "", "vn"],
+["2203", "C03", "Cột, vách", "Nút khung dầm – cột", "ACI 318-19 Ch.15", "Đợt 3", "", "us"],
+["3101", "S01", "Sàn", "Sàn có dầm", "TCVN 5574:2018", "Đợt 1", "GĐ3", "vn"],
+["3201", "S01", "Sàn", "Sàn có dầm", "ACI 318-19 Ch.7–8", "Đợt 1", "GĐ4", "us"],
+["3102", "S02", "Sàn", "Sàn phẳng không dầm", "TCVN 5574:2018", "Đợt 2", "", "vn"],
+["3202", "S02", "Sàn", "Sàn phẳng không dầm", "ACI 318-19 Ch.8, §22.6", "Đợt 2", "", "us"],
+["4101", "M01", "Móng, cọc", "Móng đơn, móng băng", "TCVN 5574:2018, TCVN 9362:2026", "Đợt 1", "GĐ4", "vn"],
+["4201", "M01", "Móng, cọc", "Móng đơn, móng băng", "ACI 318-19 Ch.13", "Đợt 1", "GĐ4", "us"],
+["4102", "M02", "Móng, cọc", "Đài cọc", "TCVN 5574:2018, TCVN 10304:2025", "Đợt 1", "GĐ4", "vn"],
+["4202", "M02", "Móng, cọc", "Đài cọc", "ACI 318-19 Ch.13", "Đợt 2", "", "us"],
+["4103", "M03", "Móng, cọc", "Sức chịu tải cọc", "TCVN 10304:2025", "Đợt 1", "GĐ4", "vn"],
+["4104", "M04", "Móng, cọc", "Móng bè", "TCVN 5574:2018, TCVN 9362:2026", "Đợt 2", "", "vn"],
+["4204", "M04", "Móng, cọc", "Móng bè", "ACI 318-19 Ch.13", "Đợt 3", "", "us"],
+["4105", "M05", "Móng, cọc", "Lún nền, lún móng cọc", "TCVN 9362:2026, TCVN 10304:2025", "Đợt 2", "", "vn"],
+["4106", "M06", "Móng, cọc", "Cọc chịu tải ngang", "TCVN 10304:2025", "Đợt 2", "", "vn"],
+["4107", "M07", "Móng, cọc", "Kết cấu thân cọc", "TCVN 5574:2018, TCVN 10304:2025", "Đợt 2", "", "vn"],
+["4207", "M07", "Móng, cọc", "Kết cấu thân cọc", "ACI 318-19 Ch.13", "Đợt 3", "", "us"],
+["5101", "K01", "Kết cấu thép", "Cấu kiện thép chịu kéo, nén", "TCVN 5575:2024", "v3", "", "vn"],
+["5301", "K01", "Kết cấu thép", "Cấu kiện thép chịu kéo, nén", "AISC 360-22 Ch.D, E", "Đợt 1", "GĐ4", "us"],
+["5102", "K02", "Kết cấu thép", "Dầm thép", "TCVN 5575:2024", "v3", "", "vn"],
+["5302", "K02", "Kết cấu thép", "Dầm thép", "AISC 360-22 Ch.F, G", "Đợt 1", "GĐ3–4", "us"],
+["5103", "K03", "Kết cấu thép", "Cấu kiện thép nén uốn", "TCVN 5575:2024", "v3", "", "vn"],
+["5303", "K03", "Kết cấu thép", "Cấu kiện thép nén uốn", "AISC 360-22 Ch.H", "Đợt 1", "GĐ4", "us"],
+["5304", "K04", "Kết cấu thép", "Liên kết bu lông", "AISC 360-22 Ch.J", "Đợt 2", "", "us"],
+["5305", "K05", "Kết cấu thép", "Liên kết hàn", "AISC 360-22 Ch.J", "Đợt 2", "", "us"],
+["5306", "K06", "Kết cấu thép", "Bản đế chân cột, bu lông neo", "AISC 360-22, AISC DG1, ACI 318-19 Ch.17", "Đợt 2", "", "us"],
+["5307", "K07", "Kết cấu thép", "Dầm liên hợp thép – bê tông", "AISC 360-22 Ch.I", "Đợt 3", "", "us"],
+["8101", "X01", "Cấu kiện khác", "Cầu thang bê tông cốt thép", "TCVN 5574:2018", "Đợt 2", "", "vn"],
+["8201", "X01", "Cấu kiện khác", "Cầu thang bê tông cốt thép", "ACI 318-19", "Đợt 3", "", "us"],
+["8102", "X02", "Cấu kiện khác", "Tường tầng hầm", "TCVN 5574:2018", "Đợt 2", "", "vn"],
+["8202", "X02", "Cấu kiện khác", "Tường tầng hầm", "ACI 318-19 Ch.11", "Đợt 3", "", "us"],
+["8103", "X03", "Cấu kiện khác", "Tường chắn đất", "TCVN 9362:2026, TCVN 5574:2018", "Đợt 3", "", "vn"],
+["8203", "X03", "Cấu kiện khác", "Tường chắn đất", "ACI 318-19", "Đợt 3", "", "us"],
+["8104", "X04", "Cấu kiện khác", "Bể chứa bê tông cốt thép", "TCVN 5574:2018", "Đợt 3", "", "vn"],
+["8205", "X05", "Cấu kiện khác", "Neo vào bê tông, cấy thép", "ACI 318-19 Ch.17", "Đợt 2", "", "us"]];
+// DM:KET_THUC
 {
 const UPDATED="15/12/2026", MAIN="d90a02f";
-// Giai đoạn hiện tại: chỉ số trong PLAN
-const CUR=0;
+const CUR=0; // giai đoạn hiện tại: chỉ số trong PLAN
 const STEPS=[
 ["Viết cách tính","Ghi công thức, điều khoản tiêu chuẩn sẽ dùng"],
 ["Làm file Excel","File chạy được, đúng mẫu chung, có ô nhập tay để tự kiểm"],
@@ -137,25 +220,26 @@ const STEPS=[
 ["Thử trên dự án cũ","Tính lại một dự án đã xong, thép lệch không quá 3%"],
 ["Dùng chính thức","Phát hành để cả phòng dùng"]
 ];
-// [tên, tiêu chuẩn, người, trạng thái 6 bước: 2 qua, 1 đang làm, 0 chưa; đang ở; ghi chú]
-const SHEETS=[
-["Dầm bê tông","Tiêu chuẩn Việt Nam","Huy",[1,0,0,1,0,0],"Bước 1, chờ duyệt","Đã có bản 15. Đã so thử với DCE trên 3 bộ số"],
-["Cột, vách bê tông","Tiêu chuẩn Việt Nam","Huy",[1,0,0,1,0,0],"Bước 1, Huy đang chọn cách tính","Đã có bản 5. Tính lại độc lập cho vách C14: khớp"],
-["Tải trọng và tổ hợp","Tiêu chuẩn Việt Nam","Huy",[0,0,0,0,0,0],"Chưa bắt đầu","Có bản nháp. Làm từ tháng 03/2027"],
-["Dầm bê tông","Tiêu chuẩn Mỹ ACI","Đức",[0,0,0,0,0,0],"Chưa bắt đầu","Đức làm bảng này đầu tiên"],
-["Cột, vách bê tông","Tiêu chuẩn Mỹ ACI","Đức",[0,0,0,0,0,0],"Chưa bắt đầu","Từ tháng 02/2027"],
-["Dầm thép","Tiêu chuẩn Mỹ AISC","Đức",[0,0,0,0,0,0],"Chưa bắt đầu","Từ tháng 03/2027"],
-["Thanh thép chịu kéo, nén","Tiêu chuẩn Mỹ AISC","Đức",[0,0,0,0,0,0],"Chưa bắt đầu","Quý 2/2027"]
-];
+// Tiến độ theo số bảng tính. Bảng tính không có ở đây = chưa bắt đầu.
+// số: [6 bước (2 đã qua, 1 đang làm, 0 chưa), đang ở, ghi chú]
+const TIENDO={
+"1101":[[1,0,0,1,0,0],"Bước 1, chờ duyệt","Đã có bản 15. Đã so thử với DCE trên 3 bộ số"],
+"2101":[[1,0,0,1,0,0],"Bước 1, Huy đang chọn cách tính","Đã có bản 5. Tính lại độc lập cho vách C14: khớp"],
+"6104":[[0,0,0,0,0,0],"Chưa bắt đầu","Đã có bản nháp"],
+"1201":[[0,0,0,0,0,0],"Chưa bắt đầu","Đức làm bảng này đầu tiên"],
+"5302":[[0,0,0,0,0,0],"Chưa bắt đầu","Bảng thép Đức làm đầu tiên"]
+};
+const KEHOACH={"GĐ0":"12/2026","GĐ1":"01/2027","GĐ2":"02/2027","GĐ3":"03/2027","GĐ4":"Quý 2/2027","GĐ1–2":"01–02/2027","GĐ2–3":"02–03/2027","GĐ3–4":"03/2027 – quý 2/2027"};
+const NHOM_STT={"Chung":"Dùng chung","Tải trọng":"1. Tải trọng","Kiểm tra tổng thể":"2. Kiểm tra tổng thể","Dầm":"3. Dầm","Cột, vách":"4. Cột, vách","Sàn":"5. Sàn","Móng, cọc":"6. Móng, cọc","Kết cấu thép":"7. Kết cấu thép","Cấu kiện khác":"8. Cấu kiện khác"};
 // [tên, thời gian, [việc]]
 const PLAN=[
 ["Chuẩn bị","16–31/12/2026",["Sắp xếp lại thư mục, đổi tên file theo quy tắc mới","Huy làm file Excel mẫu chung để mọi bảng tính dùng lại","Đức lập mục lục tiêu chuẩn Mỹ"]],
 ["Giai đoạn 1","Tháng 01/2027",["Dầm, cột Việt Nam: thêm ô nhập tay, thử với bài tính tay (đến bước 3)","Dầm Mỹ: viết cách tính, làm file Excel (đến bước 2)"]],
 ["Giai đoạn 2","Tháng 02/2027",["Dầm, cột Việt Nam: so với DCE Pro (đến bước 4)","Dầm Mỹ: thử với bài tính tay; bắt đầu cột Mỹ","Chọn dự án cũ để thử"]],
-["Giai đoạn 3","Tháng 03/2027",["Bắt đầu tải trọng, sàn Việt Nam","Cột Mỹ đến bước 3; bắt đầu dầm thép"]],
+["Giai đoạn 3","Tháng 03/2027",["Bắt đầu tổ hợp tải trọng, sàn Việt Nam","Cột Mỹ đến bước 3; bắt đầu dầm thép"]],
 ["Giai đoạn 4","Quý 2/2027",["Thử trên dự án cũ, phát hành bản đầu tiên","Thêm móng, đài cọc, cọc Việt Nam; các bảng tính thép còn lại"]]
 ];
-// [người, việc, trạng thái 0 chưa bắt đầu | 1 đang làm | 2 đã xong, chờ duyệt | 3 đã duyệt, chờ việc của ai]
+// [người, việc, trạng thái 0 chưa bắt đầu | 1 đang làm | 2 xong, chờ duyệt | 3 đã duyệt, chờ việc của ai]
 const TASKS=[
 ["Huy","Sắp xếp lại thư mục, đổi tên file theo quy tắc mới",0,""],
 ["Huy","Làm file Excel mẫu chung (đầu trang, ô nhập, ô nhập tay)",0,""],
@@ -167,9 +251,9 @@ const TASKS=[
 ["Huy","Dầm: thêm ô nhập tay",0,""],
 ["Huy","Dầm, cột: đặt lại tên các trang tính cho thống nhất",0,""],
 ["Huy","Cột, vách: rà lại macro trong file",0,""],
-["Huy","Tải trọng và tổ hợp",0,""],
+["Huy","Tổ hợp tải trọng",0,""],
 ["Huy","Sàn bê tông",0,""],
-["Đức","Lập mục lục tiêu chuẩn Mỹ ACI, AISC",0,""],
+["Đức","Lập mục lục tiêu chuẩn Mỹ ACI, ASCE, AISC",0,""],
 ["Đức","Viết công cụ kiểm tra tên file",0,""],
 ["Đức","Dầm Mỹ: viết cách tính",0,""],
 ["Đức","Dầm Mỹ: làm file Excel",0,"Chờ file mẫu chung của Huy"],
@@ -184,56 +268,47 @@ const TODO=[
 ["Cài đặt kho GitHub và mời Huy, Đức vào","Huy và Đức chưa nộp bài được cho đến khi xong việc này."],
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
-// [bước, nhóm, gồm, đợt 1, đợt 2, đợt 3]
-// [bước, nhóm, gồm, tiêu chuẩn sử dụng, đợt 1, đợt 2, đợt 3, ghi chú]
-const G_VN=[
-[1,"Tải trọng","Tĩnh tải, hoạt tải, gió tĩnh, gió động, động đất, áp lực đất và nước, tổ hợp","TCVN 2737:2023, TCVN 9386-1:2025, QCVN 02:2022/BXD",1,6,0,""],
-[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị ngang, ổn định, độ đều đặn, lật trượt, gia tốc đỉnh, sơ bộ tiết diện","TCVN 5574:2018, TCVN 9386-1:2025, TCVN 2737:2023, TCVN 9362:2026",0,5,2,""],
-[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở","TCVN 5574:2018",1,2,1,""],
-[4,"Cột, vách","Cột và vách, vách lõi, nút khung","TCVN 5574:2018, TCVN 9386-1:2025",1,2,0,""],
-[5,"Sàn","Sàn có dầm, sàn phẳng không dầm","TCVN 5574:2018",1,1,0,""],
-[6,"Móng, cọc","Móng nông, đài cọc, sức chịu tải cọc, móng bè, lún, cọc chịu tải ngang, thân cọc","TCVN 5574:2018, TCVN 9362:2026, TCVN 10304:2025",3,4,0,""],
-[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép","TCVN 5575:2024",0,0,0,"3 bảng, để giai đoạn sau"],
-[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, bể chứa","TCVN 5574:2018, TCVN 9362:2026",0,2,2,""]
-];
-const G_US=[
-[1,"Tải trọng","Tĩnh tải, hoạt tải, gió, động đất, áp lực đất và nước, tổ hợp","ASCE 7-22",0,5,1,""],
-[2,"Kiểm tra tổng thể","Kiểm tra mô hình, chuyển vị lệch tầng, ổn định, độ đều đặn, lật trượt, sơ bộ tiết diện","ASCE 7-22, ACI 318-19",0,4,2,""],
-[3,"Dầm","Dầm thường, dầm cao, console, dầm có lỗ mở","ACI 318-19",1,1,2,""],
-[4,"Cột, vách","Cột và vách, vách chịu cắt, nút khung","ACI 318-19",1,1,1,""],
-[5,"Sàn","Sàn một phương, hai phương; sàn phẳng","ACI 318-19",1,1,0,""],
-[6,"Móng, cọc","Móng nông, đài cọc, móng bè, thân cọc","ACI 318-19",1,1,2,""],
-[7,"Kết cấu thép","Thanh kéo nén, dầm thép, cột thép, liên kết bu lông và hàn, chân cột, dầm liên hợp","AISC 360-22; ACI 318-19 cho bu lông neo",3,3,1,""],
-[8,"Cấu kiện khác","Cầu thang, tường tầng hầm, tường chắn, neo vào bê tông","ACI 318-19",0,1,3,""]
-];
 const LOG=[
+["Tuần 15/12/2026","Trang tiến độ liệt kê đủ từng bảng tính trong danh mục. Giữ tải gió, động đất, kiểm tra mô hình ở đợt 2."],
 ["Tuần 15/12/2026","Chốt tiêu chuẩn tải trọng của bộ Mỹ: ASCE 7-22."],
 ["Tuần 15/12/2026","Chốt quy định làm việc: tiêu chuẩn Mỹ dùng ACI 318-19 và AISC 360-22; hạn nộp bài 24 giờ tối thứ Bảy; thép lệch tối đa 3% khi thử trên dự án cũ (con số tạm)."],
 ["Tuần 15/12/2026","Lập danh mục đủ 76 bảng tính theo luồng thiết kế, từ tải trọng, kiểm tra tổng thể đến dầm, cột, sàn, móng, thép. Chia 3 đợt: đợt 1 có 17 bảng tính (kế hoạch đã chốt), phần còn lại làm sau bản đầu."],
-["Tuần 15/12/2026","Chốt kế hoạch: đợt này chỉ làm bảng tính Excel; đặt tên file theo chuẩn quốc tế ISO 19650; lập danh mục bảng tính; so kết quả với DCE Pro và ETABS; phát hành bản đầu quý 2/2027."]
+["Tuần 15/12/2026","Chốt kế hoạch: đợt này chỉ làm bảng tính Excel; đặt tên file theo chuẩn quốc tế ISO 19650; so kết quả với DCE Pro và ETABS; phát hành bản đầu quý 2/2027."]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const used=SHEETS.filter(s=>s[3][5]===2).length;
+const rows=(typeof DM!=="undefined"?DM:[]).map(([so,ma,nhom,ten,std,dot,gd,ben])=>{const t=TIENDO[so]||[[0,0,0,0,0,0],dot==="v3"?"Để giai đoạn sau":"Chưa bắt đầu",""];return {so,nhom,ten,std,dot,gd,ben,st:t[0],now:t[1],note:t[2]}});
+const dot1=rows.filter(r=>r.dot==="Đợt 1"), used=dot1.filter(r=>r.st[5]===2).length;
 $("stats").innerHTML=[
-[`${used} / 17`,"bảng tính đợt 1 đã được dùng chính thức"],
+[`${used} / ${dot1.length}`,"bảng tính đợt 1 đã được dùng chính thức"],
 [PLAN[CUR][0],`giai đoạn hiện tại (${PLAN[CUR][1]})`],
-["Quý 2/2027","phát hành bản đầu tiên"]
+[`${rows.length}`,"bảng tính trong danh mục"]
 ].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 $("steps").innerHTML=STEPS.map(([b,s],i)=>`<li${i===3?' class="key"':''}><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
-const cls=["","doing","done"];
-$("sheets").innerHTML=SHEETS.map(([n,tc,p,st,now,note])=>`<tr><td class="name"><b>${esc(n)}</b><span>${esc(tc)}</span></td><td>${esc(p)}</td><td><div class="dots" title="${st.map((v,i)=>`Bước ${i+1}: ${["chưa làm","đang làm","đã qua"][v]}`).join(", ")}">${st.map(v=>`<i class="${cls[v]}"></i>`).join("")}</div></td><td class="now">${esc(now)}</td><td>${esc(note)}</td></tr>`).join("");
+const cls=["","doing","done"], dcl={"Đợt 1":"d1","Đợt 2":"d2","Đợt 3":"d3","v3":"dv3"}, dtx={"v3":"Để sau"};
+const FIL=["Tất cả","Đợt 1","Đợt 2","Đợt 3"];
+let cur="Tất cả";
+const draw=()=>{
+ for(const [id,cid,bens] of [["t_vn","c_vn",["chung","vn"]],["t_us","c_us",["us"]]]){
+  const list=rows.filter(r=>bens.includes(r.ben)), shown=list.filter(r=>cur==="Tất cả"||r.dot===cur);
+  $(cid).textContent=cur==="Tất cả"?`(${list.length} bảng tính)`:`(${shown.length} / ${list.length} bảng tính)`;
+  const groups=[...new Set(shown.map(r=>r.nhom))];
+  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="dots" title="${r.st.map((v,i)=>`Bước ${i+1}: ${["chưa làm","đang làm","đã qua"][v]}`).join(", ")}">${r.st.map(v=>`<i class="${cls[v]}"></i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
+ }
+ $("filter").innerHTML=FIL.map(f=>`<button type="button" id="f${FIL.indexOf(f)}" aria-pressed="${f===cur}">${esc(f)}${f==="Tất cả"?"":` (${rows.filter(r=>r.dot===f).length})`}</button>`).join("");
+};
+$("filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=FIL[+b.id.slice(1)];draw();try{localStorage.setItem("cc1sa-dot",cur)}catch(_){}$("f"+FIL.indexOf(cur)).focus()});
+try{const s=localStorage.getItem("cc1sa-dot");if(FIL.includes(s))cur=s}catch(_){}
+draw();
 $("plan").innerHTML=PLAN.map(([n,t,items],i)=>`<div class="ph${i===CUR?' cur':''}"><div class="when"><b>${esc(n)}</b><span>${esc(t)}</span>${i===CUR?'<br><span class="cur-tag">Đang ở đây</span>':''}</div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
-const who=[["Huy","Bảng tính tiêu chuẩn Việt Nam"],["Đức","Bảng tính tiêu chuẩn Mỹ (ACI, AISC)"]];
+const who=[["Huy","Bảng tính tiêu chuẩn Việt Nam"],["Đức","Bảng tính tiêu chuẩn Mỹ (ACI, ASCE, AISC)"]];
 $("people").innerHTML=who.map(([n,r])=>{
  const ts=TASKS.filter(t=>t[0]===n), done=ts.filter(t=>t[2]===3).length;
  return `<div class="card"><h3>${esc(n)}</h3><p class="role">${esc(r)} · đã duyệt ${done}/${ts.length} việc</p>${ts.map(([,v,s,w])=>`<div class="task"><span>${esc(v)}</span><span class="chip ${w&&s<2?'wait':'s'+s}">${esc(w&&s<2?w:ST[s])}</span></div>`).join("")}</div>`;
 }).join("");
 $("todo").innerHTML=TODO.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
-const grp=rows=>{const tot=[4,5,6].map(i=>rows.reduce((s,r)=>s+r[i],0));return rows.map(([s,n,g,std,a,b,c,note])=>`<tr><td>${s}</td><td><b>${esc(n)}</b></td><td>${esc(g)}${note?`<br><span class="muted">${esc(note)}</span>`:""}</td><td>${esc(std)}</td><td class="now">${a||"—"}</td><td>${b||"—"}</td><td>${c||"—"}</td></tr>`).join("")+`<tr class="tot"><td></td><td><b>Cộng</b></td><td></td><td></td>${tot.map(x=>`<td><b>${x}</b></td>`).join("")}</tr>`};
-$("g_vn").innerHTML=grp(G_VN);$("g_us").innerHTML=grp(G_US);
 $("log").innerHTML=LOG.map(([w,t])=>`<div><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join("");
-$("foot").textContent=`Cập nhật ${UPDATED}. Trang do Claude cập nhật sau mỗi lần duyệt tuần. Mã phiên bản kho: ${MAIN}.`;
+$("foot").textContent=`Cập nhật ${UPDATED}. Trang do Claude cập nhật sau mỗi lần duyệt tuần. Danh mục lấy từ file danh mục Excel. Mã phiên bản kho: ${MAIN}.`;
 }
 </script>
 </body>
