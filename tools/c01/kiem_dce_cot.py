@@ -1,7 +1,7 @@
 r"""kiem_dce_cot.py tm.txt — kiểm lại đặc tả DCE cột trên các đoạn cột trong sheet "TM Column".
 
 Tạo tm.txt (Windows, tại thư mục gốc dự án):
-  python -I tools/d01/xl_dump.py <file DCE cột .xlsm> "TM Column" 13 26 > tm.txt
+  python -I tools/b01/xl_dump.py <file DCE cột .xlsm> "TM Column" 13 26 > tm.txt
 Chạy bằng Python có numpy:
   .claude\skills\pdf-sang-md\.venv\Scripts\python.exe -I tools\c01\kiem_dce_cot.py tm.txt
 

@@ -42,7 +42,7 @@
 
 - Khi một bảng tính qua G5, Nhân gắn tag `<Số>-<Lần sửa>` (ví dụ `1101-C01`), trùng `BT_Rev` trong file. Trong quá trình phát triển, `BT_Rev` là `P01`, `P02`…; tag cũ `D01-TCVN-b15`, `C01-TCVN-b5` giữ làm lịch sử.
 - Trong `templates/<TC>/` chỉ giữ **một** file mỗi số. Bản cũ lấy từ tag (`git show <tag>:<đường dẫn>`).
-- File Excel là nhị phân, git không so khác được: PR thay bảng tính phải kèm **danh sách thay đổi** (sheet, ô, công thức) trong mô tả PR và kết quả so từng ô với bản trước (công cụ `tools/d01/xl_dump.py`).
+- File Excel là nhị phân, git không so khác được: PR thay bảng tính phải kèm **danh sách thay đổi** (sheet, ô, công thức) trong mô tả PR và kết quả so từng ô với bản trước (công cụ `tools/b01/xl_dump.py`).
 
 ## 5. Cài đặt GitHub (Nhân làm một lần)
 

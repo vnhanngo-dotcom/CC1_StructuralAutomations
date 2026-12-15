@@ -1,10 +1,10 @@
-param([string]$SP)
+﻿param([string]$SP, [string]$Base = (Join-Path $PSScriptRoot "..\..\templates\TCVN\B01_TCVN_RCBeam.xlsx"))
 $ErrorActionPreference = 'Stop'
 function Set-T($c, [string]$v) { $c.Value2 = $v }
 function Set-N($c, [double]$v) { $c.Value2 = $v }
 $cols = @{}; Import-Csv "$SP\d01\cols2.csv" | % { $cols[$_.key] = $_.col }
 $nl = Get-Content -Raw -Encoding UTF8 "$SP\d01\test_noiluc.json" | ConvertFrom-Json
-$base = "$SP\d01\D01_Dam_thu12.xlsx"
+$base = (Resolve-Path $Base).Path  # mặc định bảng tính hiện hành; chỉ làm trên bản sao trong $SP
 $cases = @(
   @{ name = 'test2'; nl = $nl.test2.vals; lbl = 'B1'; ten = 'B1-1'; L = 3.9;
      inp = @{ HS_CapBT = 'B22.5'; HS_ThepDoc = 'CB400-V'; HS_ThepDai8 = 'CB240-T'; HS_ThepDai10 = 'CB400-V'; HS_cTren = 30; HS_cDuoi = 30; HS_sLop = 30 };

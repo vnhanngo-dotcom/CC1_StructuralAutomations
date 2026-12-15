@@ -553,7 +553,7 @@ def bars(S):
         parts.append(f'IF(N({n})>0,{sep}{n}&{Q}Ø{Q}&{d},{Q}{Q})')
     return "=" + "&".join(parts)
 KT = lambda cond: f'=IF({cond},{Q}OK{Q},{Q}Not OK{Q})'
-# chỉ số dưới cho ký hiệu trong chữ thuyết minh: "h0" → "h_{0}" (apply_d01.ps1 đặt Subscript)
+# chỉ số dưới cho ký hiệu trong chữ thuyết minh: "h0" → "h_{0}" (apply_b01.ps1 đặt Subscript)
 _SUBS = [("Rbt,ser", 1), ("Rb,ser", 1), ("St,red", 1), ("A's,chọn", 2), ("A's,tt", 2), ("As,chọn", 1), ("As,tt", 1), ("εs,el", 1),
          ("acrc,1", 1), ("acrc,2", 1), ("acrc,3", 1), ("Sw.max", 1), ("Mcrc", 1), ("acrc", 1), ("Ired", 1), ("Ared", 1),
          ("Rbt", 1), ("Rsc", 1), ("Rsw", 1), ("Asw", 1), ("Qmax", 1), ("μmin", 1), ("ksw", 1), ("qsw", 1), ("Qsw", 1), ("Qbt", 1),

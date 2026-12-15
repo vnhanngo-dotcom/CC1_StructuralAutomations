@@ -63,7 +63,7 @@ So với bản đối chứng Python `tools/c01/ndm_ref.py` (cùng phương phá
 
 Không có ô lỗi ở sheet `TT` trong cả 6 trường hợp. Cả hai bản đều do Claude viết: **chưa được kỹ sư kiểm**, nên đây chưa phải xác nhận độc lập.
 
-So với DCE: FS khác vì phương pháp khác (xem `C01_CotVach_01_SoSanhPhuongAn.md`); ngoài ra Eb của B22.5 nội suy 28 750 (DCE 29 000) làm η lệch nhẹ.
+So với DCE: FS khác vì phương pháp khác (xem `C01_TCVN_01_SoSanhPhuongAn.md`); ngoài ra Eb của B22.5 nội suy 28 750 (DCE 29 000) làm η lệch nhẹ.
 
 ## 5. Giới hạn của bản 1
 

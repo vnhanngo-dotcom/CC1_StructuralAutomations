@@ -16,7 +16,7 @@ Phiên bản gói quy định: **v2.1** (15/12/2026, bản chốt). Thay gói v1
 
 | Thư mục | Nội dung |
 |---|---|
-| `tinh-toan/` | Tài liệu phương pháp. Bộ TCVN đang ở gốc, chuyển vào `tinh-toan/TCVN/` theo việc H-01. ACI, AISC dùng `tinh-toan/ACI/`, `tinh-toan/AISC/` |
+| `tinh-toan/` | Tài liệu phương pháp theo bộ: `tinh-toan/TCVN/` (tên `<Mã>_TCVN_<NN>_<NoiDung>.md`). ACI, AISC dùng `tinh-toan/ACI/`, `tinh-toan/AISC/` |
 | `doi-chieu/` | Đặc tả công cụ ngoài dùng để đối chiếu (DCE…) |
 | `tieu-chuan/` | Mục lục tiêu chuẩn. PDF không lên git |
 | `bao-cao-tuan/` | Báo cáo tuần của Huy, Đức |

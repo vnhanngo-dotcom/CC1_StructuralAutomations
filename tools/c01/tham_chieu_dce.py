@@ -10,7 +10,7 @@ Chạy tại thư mục gốc dự án (chỉ dùng thư viện chuẩn của Py
 Chỉ đọc file, không mở Excel, không chạy macro hay add-in.
 Đây là mô hình suy từ kết quả của DCE, KHÔNG phải mã của DCE và KHÔNG dùng để thiết kế:
 có những chỗ cố ý làm theo DCE dù khác TCVN 5574:2018
-(xem docs/tinh-toan/C01_CotVach_00_GiongDCE.md).
+(xem docs/tinh-toan/TCVN/C01_TCVN_00_GiongDCE.md).
 """
 import argparse
 import math

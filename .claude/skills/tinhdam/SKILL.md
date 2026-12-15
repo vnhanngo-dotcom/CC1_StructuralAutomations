@@ -14,9 +14,9 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 | Tệp | Nội dung |
 |---|---|
 | `templates/TCVN/B01_TCVN_RCBeam.xlsx` | Bảng tính (Beam-Rev12, tức bản 15 cũ). Bản cũ lấy từ tag: `B01-TCVN-rev12` (`CC1-TKB-CAL-S-Beam-Rev00…Rev12`) hoặc `D01-TCVN-b15` (`D01_Dam_banN`), ví dụ `git show B01-TCVN-rev12:templates/CC1-TKB-CAL-S-Beam-Rev11.xlsx > <tệp ra>` |
-| `docs/tinh-toan/B01_Dam_01…07_*.md` | Phương pháp, công thức, điều khoản TCVN, các quyết định đã chốt. Đọc phần liên quan trước khi trả lời câu hỏi về cách tính |
+| `docs/tinh-toan/TCVN/B01_TCVN_01…07_*.md` | Phương pháp, công thức, điều khoản TCVN, các quyết định đã chốt. Đọc phần liên quan trước khi trả lời câu hỏi về cách tính |
 | `docs/doi-chieu/DCE_Beam_DacTa.md` | Đặc tả DCE để đối chiếu |
-| `tools/d01/` | Bộ sinh file từ đầu (`gen_d01.py` + `apply_d01.ps1`), script vá mẫu (`patch_ban11.ps1`, `patch_xi.ps1`) |
+| `tools/b01/` | Bộ sinh file từ đầu (`gen_b01.py` + `apply_b01.ps1`), script vá mẫu (`patch_ban11.ps1`, `patch_xi.ps1`) |
 | `.claude/skills/tinhdam/scripts/doi_chieu_dce.ps1` | Đối chiếu một file B01 với DCE trên 3 bộ số (mục 5) |
 | `.claude/skills/tinhdam/fixtures/dce_doi_chieu.json` | Đầu vào và kết quả DCE của 3 bộ số (chỉ con số) |
 
@@ -27,7 +27,7 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 3. **Nội lực** (chỉ ETABS ở giai đoạn này) — dán bảng xuất từ ETABS, giữ nguyên tên sheet và cột:
    - `BEAM FORCES` (tổ hợp bao TTGH I), `BEAM FORCES TT` (TTGH II toàn phần), `BEAM FORCES DH` (TTGH II dài hạn): Story, Beam, CaseCombo, Station, P, V2, V3, T, M2, M3.
    - `FRAME SECTION PROPERTIES`, `FRAME ASSIGNMENTS SUMMARY`.
-   - **`LocNoiLuc` chưa tự lọc**: bước lọc BEAM FORCES → LocNoiLuc (y chang sheet NoiLuc của DCE, quy tắc ở `docs/tinh-toan/B01_Dam_06_NhapNoiLuc.md` mục 3) dự kiến làm trong add-in C#. Hiện phải điền tay đúng bố cục, hoặc viết script lọc theo đúng quy tắc đó. Báo rõ cho anh Huy biết khi nào số liệu LocNoiLuc là số điền tay.
+   - **`LocNoiLuc` chưa tự lọc**: bước lọc BEAM FORCES → LocNoiLuc (y chang sheet NoiLuc của DCE, quy tắc ở `docs/tinh-toan/TCVN/B01_TCVN_06_NhapNoiLuc.md` mục 3) dự kiến làm trong add-in C#. Hiện phải điền tay đúng bố cục, hoặc viết script lọc theo đúng quy tắc đó. Báo rõ cho anh Huy biết khi nào số liệu LocNoiLuc là số điền tay.
 4. **Dầm** — sheet `TinhDam`, mỗi dầm-nhịp 3 hàng Start / Mid / End từ hàng 18: tên dầm-nhịp, nhãn ETABS (khớp cột A của LocNoiLuc), vị trí, L (m); thép trên và dưới n1 d1 … n3 d3 (n4–n5 mở nhóm cột ẩn); đai: số nhánh n, đường kính Đk, bước Sw. Một lớp chỉ một loại đường kính.
 5. **Đọc kết quả** — cột Kết luận / Check:
 
@@ -49,7 +49,7 @@ Thao tác với file Excel bằng Excel COM qua PowerShell (Windows, có cài Ex
 
 **File anh Huy đã chỉnh định dạng tay là bản chính.** Mọi thay đổi phải **vá thẳng lên file đó** (làm trên bản sao, lưu thành bản số mới), không dựng lại từ bộ sinh rồi gửi — bộ sinh không giữ được định dạng anh chỉnh.
 
-Quy tắc khi vá (mẫu: `tools/d01/patch_ban11.ps1`, `patch_xi.ps1`):
+Quy tắc khi vá (mẫu: `tools/b01/patch_ban11.ps1`, `patch_xi.ps1`):
 
 1. Hỏi và chốt nội dung sửa với anh Huy trước; anh muốn **sửa một lần** sau khi duyệt, không sửa trước.
 2. Kiểm tra file có đang mở trong Excel của anh không (`GetActiveObject`). Đang mở mà chưa lưu thì báo anh lưu hoặc đóng. Không sửa file đang mở; làm trên bản sao.
@@ -66,7 +66,7 @@ Quy tắc khi vá (mẫu: `tools/d01/patch_ban11.ps1`, `patch_xi.ps1`):
    - nếu thêm điều kiện mới, thử trên bản sao một trường hợp làm điều kiện đó bật lên.
 10. Cập nhật tài liệu phương pháp `docs/tinh-toan/` khi đổi cách tính. Commit chỉ khi anh Huy bảo.
 
-Bộ sinh `tools/d01/gen_d01.py` (Python sinh `spec.json`) + `apply_d01.ps1` (PowerShell dựng file) chỉ dùng khi cần dựng lại từ đầu; khi đó phải đưa lại các chỉnh sửa tay của anh Huy vào.
+Bộ sinh `tools/b01/gen_b01.py` (Python sinh `spec.json`) + `apply_b01.ps1` (PowerShell dựng file) chỉ dùng khi cần dựng lại từ đầu; khi đó phải đưa lại các chỉnh sửa tay của anh Huy vào.
 
 ## 4. Quyết định đã chốt (chi tiết trong `docs/tinh-toan/`)
 
@@ -98,4 +98,4 @@ Chênh lệch đã biết và được chấp nhận: [Qbt], [Q] thấp hơn DCE
 
 ## 6. Chưa làm
 
-Lọc tự động BEAM FORCES → LocNoiLuc, SAP2000/SAFE, add-in C# (Excel-DNA; giao diện tên vùng ở `docs/tinh-toan/B01_Dam_07_ThuyetMinh_GiaoDienAddIn.md`), xuất AutoCAD/Revit, thép giá, khóa sheet, tiết diện chữ T.
+Lọc tự động BEAM FORCES → LocNoiLuc, SAP2000/SAFE, add-in C# (Excel-DNA; giao diện tên vùng ở `docs/tinh-toan/TCVN/B01_TCVN_07_ThuyetMinh_GiaoDienAddIn.md`), xuất AutoCAD/Revit, thép giá, khóa sheet, tiết diện chữ T.

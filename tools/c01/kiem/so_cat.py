@@ -1,4 +1,4 @@
-r"""Kiểm độc lập phần chịu cắt Rev05 (KetQua U:AA) theo docs/tinh-toan/C01_CotVach_04_ChiuCat.md.
+r"""Kiểm độc lập phần chịu cắt Rev05 (KetQua U:AA) theo docs/tinh-toan/TCVN/C01_TCVN_04_ChiuCat.md.
 
   python -I tools/c01/kiem/so_cat.py <dump2.json>
 

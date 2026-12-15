@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 function Set-T($c, [string]$v) { $c.Value2 = $v }
 function Set-F($c, [string]$v) { $c.Formula = $v }
 function Set-Rich($cell, [string]$v) {
-    # "h_{0}" → h₀ : ghi chữ thường rồi đặt chỉ số dưới (giống apply_d01.ps1)
+    # "h_{0}" → h₀ : ghi chữ thường rồi đặt chỉ số dưới (giống apply_b01.ps1)
     $plain = ''; $subs = @(); $i = 0
     while ($i -lt $v.Length) {
         if ($v.Substring($i).StartsWith('_{')) { $j = $v.IndexOf('}', $i); $seg = $v.Substring($i + 2, $j - $i - 2); $subs += ,@(($plain.Length + 1), $seg.Length); $plain += $seg; $i = $j + 1 }

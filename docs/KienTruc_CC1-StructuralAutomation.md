@@ -52,10 +52,10 @@ Mỗi bộ tiêu chuẩn là một gói độc lập gồm 4 phần:
 
 | Phần | Thư mục | Ví dụ |
 |---|---|---|
-| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `docs/tinh-toan/TCVN/B01_Dam_01_CongThuc_Uon.md` |
+| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `docs/tinh-toan/TCVN/B01_TCVN_01_CongThuc_Uon.md` |
 | Bảng tính mẫu | `templates/<TC>/` | `templates/TCVN/B01_TCVN_RCBeam.xlsx` |
 | Ca kiểm chuẩn | `tests/cases/<TC>/<Mã>/` | `tests/cases/TCVN/C01/C14_Tret_TangLung.json` |
-| Công cụ sinh, vá | `tools/<mã hoặc tc>/` | `tools/c01/`, `tools/d01/`, `tools/aci/` |
+| Công cụ sinh, vá | `tools/<mã hoặc tc>/` | `tools/c01/`, `tools/b01/`, `tools/aci/` |
 
 `<TC>` ∈ `TCVN`, `ACI`, `AISC`. Các gói **không dùng chung công thức**. Dùng chung: file khởi tạo `0001_CalcTemplate`, header, quy ước đơn vị và dấu, định dạng ca kiểm, công cụ kiểm (`tools/kiem/`), quy trình cổng.
 

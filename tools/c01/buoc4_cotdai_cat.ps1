@@ -3,7 +3,7 @@
 #     đường kính đai, số nhánh đai song song X | Y, bước đai vùng đầu | giữa cột;
 #   - tọa độ thép dọc: a = C/2 − c − dsw − d/2 (TT, TT_NL, TD_NL); biểu đồ mặt cắt vẽ đai ngoài và các nhánh trong;
 #   - Nhóm 5 – Kiểm tra cấu tạo (10.3.1, 10.3.2, 10.3.3.3, 10.3.4.2, 10.3.4.4, 10.3.4.5) và cảnh báo cạnh dài > 4 lần cạnh ngắn;
-#   - II. NỘI LỰC: V2, V3; mục V. KIỂM TRA CHỊU CẮT (TinhCot, TinhCot_NL) theo docs/tinh-toan/C01_CotVach_04_ChiuCat.md;
+#   - II. NỘI LỰC: V2, V3; mục V. KIỂM TRA CHỊU CẮT (TinhCot, TinhCot_NL) theo docs/tinh-toan/TCVN/C01_TCVN_04_ChiuCat.md;
 #   - nhiều tổ hợp: VBA TinhCatNL (cat_nl.vba) ghi KetQua U:AA, Report mục II thêm tổng hợp cắt.
 $ErrorActionPreference = 'Stop'
 . (Join-Path $here 'buoc4_ham.ps1')

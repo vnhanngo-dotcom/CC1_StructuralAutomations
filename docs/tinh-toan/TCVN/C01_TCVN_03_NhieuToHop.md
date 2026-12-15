@@ -75,7 +75,7 @@ Với mỗi tổ hợp, VBA:
 2. cho Excel tính lại;
 3. đọc η, M*, FS, Nu, Mu.
 
-Toàn bộ phần tính là công thức của bản 1: uốn dọc mục V, thớ 40 × 40, dò góc 18 lần, dò k 12 lần (xem `C01_CotVach_02_BanCoBan.md`).
+Toàn bộ phần tính là công thức của bản 1: uốn dọc mục V, thớ 40 × 40, dò góc 18 lần, dò k 12 lần (xem `C01_TCVN_02_BanCoBan.md`).
 
 **7 đường cong:** VBA ghi N = 0, M3 = cos α, M2 = sin α. Với N ≤ 0 bản 1 không kể uốn dọc, nên mô men đúng góc α. Sau đó chép 39 điểm biểu đồ (điểm kéo đúng tâm và 38 điểm k).
 
@@ -220,11 +220,11 @@ Tên bảng tính: `CC1-TKB-CAL-S-<loại>-RevNN`, loại = `Beam` (dầm), `Col
 - TinhCot_NL cạnh mục IV: hình trạng thái giới hạn của tổ hợp đang xét ở mục I, số liệu lấy từ TT_NL (`TT_Theta_Q`, `TT_x_Q`, `TT_eb_Q`, `TT_es_Q`, thép `B_X_Q`, `B_Y_Q`, `B_A_Q`, FS `KQ_FS_Q`). `VeTTGHNL` vẽ lại khi đổi tổ hợp (Worksheet_Calculate, bỏ qua lúc ChayNL đang chạy) và cuối ChayNL (lúc đó là tổ hợp nguy hiểm nhất). Khung hình đặt theo hàng rồi chỉnh theo ô Excel báo (TopLeftCell), vì Excel vẽ hàng theo lưới điểm ảnh, hàng càng xa đầu sheet càng lệch với `Rows().Top`;
 - in từ cột B (logo nằm trong cột B), khổ A4; ngắt trang trước mục IV (TinhCot, TinhCot_NL), trước mục III (Report: 8 biểu đồ lưới 2 cột × 4 hàng trên một trang, tiêu đề "β = …°").
 - Dời ô bằng Cut nên tên vùng, công thức, VBA theo ô mới. Kiểm: ChayNL 1452 tổ hợp, FS trùng Rev04 (lệch 0), không ô lỗi.
-- Bước 4 (07/12/2026): cốt đai, c tới mép ngoài cốt đai, Nhóm 5 – Kiểm tra cấu tạo, V2, V3, mục V. KIỂM TRA CHỊU CẮT, cắt mọi tổ hợp (KetQua U:AA). Chi tiết và kết quả kiểm: [C01_CotVach_04_ChiuCat.md](C01_CotVach_04_ChiuCat.md), mục 6. Từ bước này FS không còn trùng Rev04, vì tọa độ thép dọc trừ thêm dsw.
+- Bước 4 (07/12/2026): cốt đai, c tới mép ngoài cốt đai, Nhóm 5 – Kiểm tra cấu tạo, V2, V3, mục V. KIỂM TRA CHỊU CẮT, cắt mọi tổ hợp (KetQua U:AA). Chi tiết và kết quả kiểm: [C01_TCVN_04_ChiuCat.md](C01_TCVN_04_ChiuCat.md), mục 6. Từ bước này FS không còn trùng Rev04, vì tọa độ thép dọc trừ thêm dsw.
 
 ## 10. Column-Rev06 (08/12/2026)
 
-Dựng: `tools/c01/dung_rev06.ps1 -In <templates\CC1-TKB-CAL-S-Column-Rev04.xlsm> -Out <...\Column-Rev06.xlsm>` = Bước 1–4 của `dung_rev05.ps1` rồi Bước 5 (`tools/c01/buoc5_rev06.ps1`) và Bước 6 (`tools/c01/buoc6_rev06.ps1`). `templates/…-Rev05.xlsm` giữ nguyên (bản đó mới qua Bước 1–2, không dùng làm đầu vào). Rev06 có Bước 4 (cốt đai, chịu cắt, xem [C01_CotVach_04_ChiuCat.md](C01_CotVach_04_ChiuCat.md) mục 6) và các thay đổi theo góp ý 08/12/2026, áp cho TinhCot, TinhCot_NL, Report:
+Dựng: `tools/c01/dung_rev06.ps1 -In <templates\CC1-TKB-CAL-S-Column-Rev04.xlsm> -Out <...\Column-Rev06.xlsm>` = Bước 1–4 của `dung_rev05.ps1` rồi Bước 5 (`tools/c01/buoc5_rev06.ps1`) và Bước 6 (`tools/c01/buoc6_rev06.ps1`). `templates/…-Rev05.xlsm` giữ nguyên (bản đó mới qua Bước 1–2, không dùng làm đầu vào). Rev06 có Bước 4 (cốt đai, chịu cắt, xem [C01_TCVN_04_ChiuCat.md](C01_TCVN_04_ChiuCat.md) mục 6) và các thay đổi theo góp ý 08/12/2026, áp cho TinhCot, TinhCot_NL, Report:
 
 - Mục I sắp lại: Nhóm 1 – Chiều dài tính toán (H, ψx, ψy); Nhóm 2 – Thông số khác (φL, lệch tâm ngẫu nhiên, [FS], điều kiện làm việc, cmin); Nhóm 3 – Vật liệu (a) Bê tông, b) Cốt thép); Nhóm 4 – Tiết diện và cốt thép (a) Tiết diện: Cx, Cy, c, A; b) Thép dọc: nX, nY, d, n, As,tot, μ; c) Thép đai: dsw, nsw,X, nsw,Y, s1, s2).
 - cmin không nhập: chọn **điều kiện làm việc** (danh sách `DieuKien_DS`), cmin = VLOOKUP trong `DieuKien_Bang` (THDL O13:Q18, TCVN 5574:2018 Bảng 19: trong nhà độ ẩm ≤ 75 % 20; trong nhà độ ẩm > 75 % 25; ngoài trời 30; trong đất, móng có bê tông lót 40 mm). cmin chỉ dùng ở hai hàng kiểm lớp bảo vệ của mục II. TinhCot_NL lấy điều kiện từ Report.

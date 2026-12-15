@@ -1,5 +1,5 @@
 ' ---------- Rev05: kiem tra chiu cat (TCVN 5574:2018 muc 8.1.3), moi to hop ----------
-' Cach tinh: docs/tinh-toan/C01_CotVach_04_ChiuCat.md (chot 07/12/2026). Giong cong thuc Excel muc V cua TinhCot / TinhCot_NL.
+' Cach tinh: docs/tinh-toan/TCVN/C01_TCVN_04_ChiuCat.md (chot 07/12/2026). Giong cong thuc Excel muc V cua TinhCot / TinhCot_NL.
 '   Qx = |V3|: b = Cy, h = Cx, nsw = nswX.  Qy = |V2|: b = Cx, h = Cy, nsw = nswY.
 '   h0 = h - c - dsw - d/2.  sigma = P / A (A + Es/Eb.As khi mu > 3 %), P theo ETABS (am: nen).
 '   phi_n: nen theo TCVN 8.1.3.3.2; keo: 1 - sigma_t/(2Rbt) >= 0 (sigma_t > Rbt: muon SP 63.13330.2018 sua doi 2, 8.1.34).

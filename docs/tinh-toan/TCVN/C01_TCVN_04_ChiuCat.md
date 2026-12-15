@@ -4,7 +4,7 @@
 >
 > Căn cứ: TCVN 5574:2018 mục 8.1.3, đọc từ ảnh trang PDF (trang in 70–73). Cấu tạo cốt đai lấy theo mục 10.3.4.
 > Tài liệu Nga để tham khảo những chỗ TCVN không nói: SP 63.13330.2018 sửa đổi số 2 (2022), điều 8.1.34 (https://meganorm.ru/mega_doc/dop_fire/postanovlenie_sedmogo_arbitrazhnogo_apellyatsionnogo_suda_ot_532/0/sp_63_13330_2018_svod_pravil_betonnye_i_zhelezobetonnye.html); Пособие к СП 52-101-2003, mục 3.31 và 3.71 (https://files.stroyinf.ru/Data2/1/4293851/4293851498.htm).
-> Cách DCE làm và các lỗi S4, S8, S13, S18, S20, H6: xem [C01_CotVach_00_GiongDCE.md](C01_CotVach_00_GiongDCE.md), mục 5.
+> Cách DCE làm và các lỗi S4, S8, S13, S18, S20, H6: xem [C01_TCVN_00_GiongDCE.md](C01_TCVN_00_GiongDCE.md), mục 5.
 >
 > Bảng tính chỉ đưa ra số và tỉ số Q/[Q]; kỹ sư kiểm và quyết định.
 
@@ -218,7 +218,7 @@ DCE cho [Q] lớn hơn 35 %, kết luận đạt trong khi TCVN không đạt.
 
 ## 6. Đã làm (Bước 4, 07/12/2026; phát hành trong Column-Rev06)
 
-Bước 4 của `tools/c01/dung_rev05.ps1` (`tools/c01/buoc4_cotdai_cat.ps1`, hàm chung `tools/c01/buoc4_ham.ps1`, VBA `tools/c01/cat_nl.vba`), áp cho TinhCot, TinhCot_NL, Report. Bước 5 (Rev06, 08/12/2026) đổi chỗ và số mục, Bước 6 chỉ đổi trình bày (kẻ ô, chiều cao hàng, ngắt trang, xem C01_CotVach_03 mục 10); tên mục ghi ở đây theo Bước 4, chỗ trong Rev06 ghi trong ngoặc:
+Bước 4 của `tools/c01/dung_rev05.ps1` (`tools/c01/buoc4_cotdai_cat.ps1`, hàm chung `tools/c01/buoc4_ham.ps1`, VBA `tools/c01/cat_nl.vba`), áp cho TinhCot, TinhCot_NL, Report. Bước 5 (Rev06, 08/12/2026) đổi chỗ và số mục, Bước 6 chỉ đổi trình bày (kẻ ô, chiều cao hàng, ngắt trang, xem C01_TCVN_03 mục 10); tên mục ghi ở đây theo Bước 4, chỗ trong Rev06 ghi trong ngoặc:
 
 - THDL O5:P11: bảng thép đai (Bảng 14: CB240-T 170, CB300-T 210, CB300-V 210, CB400-V 280, CB500-V 300 MPa).
 - Nhóm 1b: mác thép đai, Rsw. Nhóm 2: c đổi nghĩa thành lớp bảo vệ **tới mép ngoài cốt đai**; thêm cmin, dsw, nsw,X | nsw,Y, s1 | s2 (Rev06: Nhóm 4 – Tiết diện và cốt thép, chia a) Tiết diện, b) Thép dọc, c) Thép đai; cmin không nhập mà lấy theo điều kiện làm việc, Bảng 19, ở Nhóm 2). Tọa độ thép dọc a = C/2 − c − dsw − d/2 (TT, TT_NL, TD_NL), nên FS đổi so với Rev04 khi dsw > 0.

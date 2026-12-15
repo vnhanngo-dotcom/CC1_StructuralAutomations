@@ -2,7 +2,7 @@
 
 > Trạng thái: **đã chốt hướng** (mục 0). Ngày 27/11/2026.
 > Nguồn: ảnh trang PDF `TCVN-5574-2018-v3`. Cột "Trang" là số in trên trang.
-> Phạm vi: dầm chữ nhật, không ứng suất trước, không lực dọc (φn = 1), cốt đai vuông góc trục dầm. Vật liệu, hình học lấy từ phần 1 ([B01_Dam_01_CongThuc_Uon.md](B01_Dam_01_CongThuc_Uon.md)).
+> Phạm vi: dầm chữ nhật, không ứng suất trước, không lực dọc (φn = 1), cốt đai vuông góc trục dầm. Vật liệu, hình học lấy từ phần 1 ([B01_TCVN_01_CongThuc_Uon.md](B01_TCVN_01_CongThuc_Uon.md)).
 
 ## 0. Đã chốt với kỹ sư (27/11/2026)
 

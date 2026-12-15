@@ -285,7 +285,7 @@ u = [
  ("Đối chiếu", "Ví dụ mẫu đã công bố (AISC Design Examples, ví dụ ACI)", "Đức", "Cho phần ETABS không thiết kế"),
  ("Hỗ trợ", "Claude Code", "Không bắt buộc", "Không cần để chạy bảng tính"),
  ("Cần viết", "tools/kiem/chay_ca_kiem.ps1 — chạy mọi bài thử JSON", "Huy", ""),
- ("Cần viết", "tools/kiem/so_khac_excel.py — so từng ô giữa 2 bản", "Huy", "Từ tools/d01/xl_dump.py"),
+ ("Cần viết", "tools/kiem/so_khac_excel.py — so từng ô giữa 2 bản", "Huy", "Từ tools/b01/xl_dump.py"),
  ("Cần viết", "tools/kiem/kiem_ten_file.py — kiểm tên file và 00_ThongTin", "Đức", ""),
  ("v3", ".NET 8 SDK, Visual Studio, Excel-DNA", "—", "Engine C# để v3"),
 ]

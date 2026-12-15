@@ -2,7 +2,7 @@
 # Vá bản 14 → bản 15:
 #  (1) TM_Bang: bỏ cột a', a; thêm As yêu cầu, As bố trí, μ cho thép lớp trên và dưới
 #  (2) TM_Dam: tách ô gộp B:C — B là tên đại lượng, C là ký hiệu/công thức canh phải
-# Bảng tách chữ TM_Dam: tools/d01/tm_dam_tach_cot.json
+# Bảng tách chữ TM_Dam: tools/b01/tm_dam_tach_cot.json
 $ErrorActionPreference = 'Stop'
 if (-not $Split) { $Split = Join-Path $PSScriptRoot 'tm_dam_tach_cot.json' }
 function Set-T($c, [string]$v) { $c.Value2 = $v }
