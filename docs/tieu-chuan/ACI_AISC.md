@@ -11,7 +11,9 @@ Tiêu chuẩn cơ sở cho bảng tính bộ Mỹ (sheet `DanhMuc_ACI_AISC` củ
 | ACI 318-19 | Building Code Requirements for Structural Concrete, kèm Commentary ACI 318R-19 | Chính: bê tông cốt thép | Có, 628 trang, có bookmark, **bản đơn vị Inch-Pound** | Chưa | `ACI/ACI 318-19 Building Code Requirements and Commentary for Structural Concrete.pdf` |
 | AISC 360-22 | Specification for Structural Steel Buildings, kèm Commentary | Chính: kết cấu thép | Có, 780 trang, **bản quét, không có lớp chữ, không có bookmark** | Chưa | `AISC/AISC360-22.pdf` |
 | ASCE/SEI 7-22 | Minimum Design Loads and Associated Criteria for Buildings and Other Structures, kèm Commentary | Chính: tải trọng, tổ hợp, kiểm tra tổng thể (quyết định D25) | Có, 1046 trang, có bookmark | Chưa | `ASCE/ASCE 7-22.pdf` |
-| AISC Steel Construction Manual, 16th Ed. | Bảng tiết diện thép cán W, HSS… | Phụ: dữ liệu tiết diện cho 0003 | Chưa | — | — |
+| AISC Steel Construction Manual, 16th Ed. | Bảng tiết diện thép cán W, HSS… (Part 1) | Phụ: dữ liệu tiết diện cho 0003 (QD02 mục 3) | **Chưa** | — | — |
+| Companion to the AISC Manual v16.0, Vol. 1 | Design Examples, bản "First Semester" (chương C, D, E, F…; trích, không đủ bộ) | Phụ: nguồn ca kiểm cho 5301–5303 (M01–M03) | Có, 180 trang, có lớp chữ | — | Thư viện công ty `AISC/design-examples-v160.pdf` |
+| Companion to the AISC Manual v16.0, Vol. 2 | Design Tables: Table 4-A…4-H (cột HSS, ống nhồi bê tông), 6-A…6-J (W, HSS, ống chịu lực kết hợp), 10-A, 10-B | Phụ: tra đối chiếu cho 5301, 5303 | Có, 774 trang, có lớp chữ | — | Thư viện công ty `AISC/v16-0-vol-2-design-tables-aisc.pdf` |
 | AISC Design Guide 1 | Base Connection Design for Steel Structures | Phụ: 5306 M06 | Chưa | — | — |
 | ASTM A615/A615M | Deformed and plain carbon-steel bars for concrete reinforcement | Phụ: cấp cốt thép cho 0003 | Chưa | — | — |
 
@@ -132,7 +134,8 @@ Khác AISC 360-16: tính đọng nước (ponding) nay nằm ở B3.10, không c
 | ACI 318M-19 (SI) | Không | Không. Bản SI mới nhất là ACI 318M-14 |
 | ACI 318-25 | Không | Có. Bản mới hơn bản đã chốt (N-03) |
 | AISC 360-22 | Có (bản quét) | Không. Có AISC 360-16 (có lớp chữ), 360-10, 360-05 |
-| AISC Manual 16th | Không | Không. Có Manual 13th; "Companion to the AISC Manual v15.1" (vol. 1 design examples, vol. 2 design tables); `aisc-shapes-database-v15.0.xlsx` |
+| AISC Manual 16th | Không | Không. Có Manual 13th; `aisc-shapes-database-v15.0.xlsx`; Companion v15.1 (vol. 1, vol. 2) |
+| Companion v16.0 (theo AISC 360-22) | Không | Có, thêm ngày 16/12/2026: vol. 1 bản "First Semester" (180 trang), vol. 2 Design Tables (774 trang). **Không có bảng tính chất tiết diện** (Part 1 của Manual) |
 | AISC Design Guide 1 | Không | Không |
 | ASTM A615 | Không | Không |
 | ASCE 7-22 | Có (149,5 MB) | Có (188 MB), **trùng từng byte** với bản trên Desktop; cùng số trang và bookmark với bản trong repo |
@@ -142,6 +145,7 @@ Ghi chú:
 - Ba file PDF trong repo do Đức chép vào ngày 16/12/2026. **Chưa xác nhận nguồn mua, bản quyền.**
 - ACI 318-19 là **bản Inch-Pound** (trang bìa ghi "Inch-Pound Units", ứng suất theo psi). ACI có bản SI riêng là ACI 318M-19.
 - AISC 360-22 là bản quét: tìm chữ trong PDF không được; muốn có bản `.md` phải nhận dạng chữ (OCR).
+- Companion v16.0 theo AISC 360-22: dùng được làm ca kiểm nguồn `doc_lap` cho M01–M03. Bản vol. 2 trong Downloads có tên tiền tố của một trang tải lại tài liệu Scribd, **không phải nguồn của AISC**: cần tải lại từ aisc.org trước khi ghi là nguồn hợp pháp.
 - Bộ ví dụ AISC v15.1 và cơ sở dữ liệu tiết diện v15.0 viết theo AISC 360-16. Dùng làm ca kiểm cho bộ 360-22 thì phải kiểm điều khoản liên quan không đổi giữa hai bản.
 - Trên máy Đức còn 4 file tiếng Việt `ASCE_7-22_…pdf` (trích dịch, không phải bản chính thức): chỉ để đọc hiểu, không làm căn cứ.
 - Năm bản của ACI 318 và AISC 360 theo quyết định N-03 (15/12/2026); ASCE 7-22 theo quyết định D25.
@@ -160,5 +164,6 @@ Giống bộ TCVN (`README.md` mục 3): **bản `.md` chỉ để tìm và đ�
 
 - [ ] Nhân chốt: dùng ACI 318-19 bản Inch-Pound đang có hay mua ACI 318M-19 (SI); thư viện công ty không có bản SI. Ca kiểm ghi đầu vào theo SI.
 - [ ] Nhân xác nhận nguồn, bản quyền của ba file PDF.
-- [ ] Bổ sung vào thư viện công ty: AISC Manual 16th (hoặc AISC Shapes Database v16.0), AISC Design Guide 1, ASTM A615.
+- [ ] Bổ sung vào thư viện công ty: AISC Manual 16th hoặc AISC Shapes Database v16.0 (bảng tính chất tiết diện cho 0003; Companion v16.0 không có), AISC Design Guide 1, ASTM A615.
+- [ ] Tải lại Companion v16.0 vol. 2 từ aisc.org thay bản đang có.
 - [ ] Chuyển ASCE 7-22, ACI 318-19 sang `.md` bằng skill `pdf-sang-md`. AISC 360-22 cần OCR trước.
