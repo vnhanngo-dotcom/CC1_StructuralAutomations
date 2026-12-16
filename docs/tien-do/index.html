@@ -39,6 +39,8 @@ td.std{font-size:14px}
 .dots i.done,.dots i.doing{color:#fff}
 .dots i.done{background:var(--g)}.dots i.doing{background:#D9A400}
 .now{font-weight:600}
+.no b{color:var(--g)}
+.no .so{font-size:12px;color:var(--mu)}
 .file{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--mu);overflow-wrap:anywhere}
 .muted{color:var(--mu);font-size:14px}
 tr.grp td{background:var(--glt);color:var(--gtx);font-weight:600;border-bottom:0;padding-block:8px}
@@ -99,10 +101,10 @@ footer{color:var(--mu);font-size:14px}
 <div class="bar" id="filter" role="group" aria-label="Lọc theo đợt"></div>
 <div class="key2"><span>Thanh dưới tên bảng tính: <b>1</b> Làm bảng tính · <b>2</b> Kiểm tra chéo · <b>3</b> Dùng chính thức</span><span><i style="background:var(--g)"></i>Đã xong</span><span><i style="background:#D9A400"></i>Đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
 <h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm <span id="c_vn"></span></h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_vn"></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_vn"></tbody></table></div>
 <h3 class="tb">Bảng 2. Tiêu chuẩn Mỹ — Đức làm <span id="c_us"></span></h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_us"></tbody></table></div>
-<p class="muted" style="margin-top:12px">Nhóm "Dùng chung" nằm ở Bảng 1: Huy làm, Đức dùng lại. Dòng chữ nhỏ dưới tên là tên file Excel dự kiến của bản mẫu; khi dùng cho dự án thì đổi XXX thành mã dự án, XX-XX thành khối, tầng. File có macro sẽ đuôi .xlsm.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_us"></tbody></table></div>
+<p class="muted" style="margin-top:12px">Nhóm "Dùng chung" nằm ở Bảng 1: Huy làm, Đức dùng lại. Mã gồm chữ nhóm và số thứ tự: B dầm, C cột vách, S sàn, F móng cọc, M kết cấu thép, L tải trọng, A kiểm tra tổng thể, X cấu kiện khác. Dòng chữ nhỏ dưới tên là tên file mẫu. Số 4 chữ số dưới mã dùng để ghép tên file nộp theo ISO 19650 khi xuất cho dự án. File có macro sẽ đuôi .xlsm.</p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -243,7 +245,7 @@ const PLAN=[
 ];
 // [người, việc, trạng thái 0 chưa bắt đầu | 1 đang làm | 2 xong, chờ duyệt | 3 đã duyệt, chờ việc của ai]
 const TASKS=[
-["Huy","Sắp xếp lại thư mục, đổi tên file theo quy tắc mới",0,""],
+["Huy","Chạy kiểm dầm B01, cột C01 sau khi đổi mã và tên file",1,"Anh Nhân đã đổi xong, Huy chạy kiểm theo hướng dẫn H-01"],
 ["Huy","Làm file Excel mẫu chung (đầu trang, ô nhập, ô nhập tay)",0,""],
 ["Huy","Viết công cụ tự chạy các bài thử",0,""],
 ["Huy","Viết công cụ so sánh hai phiên bản file Excel",0,""],
@@ -271,6 +273,7 @@ const TODO=[
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
 const LOG=[
+["Tuần 15/12/2026","Đổi mã bảng tính sang chữ tiếng Anh: D→B dầm, P→L tải trọng, T→A tổng thể, M→F móng cọc, K→M thép; C, S, X giữ nguyên. Tên file mẫu dạng B01_TCVN_RCBeam.xlsx. Trang hiện mã ở cột đầu."],
 ["Tuần 15/12/2026","Trang tiến độ gộp thành 3 bước cho dễ đọc: làm bảng tính, kiểm tra chéo, dùng chính thức. Quy trình kiểm tra bên trong không đổi."],
 ["Tuần 15/12/2026","Trang tiến độ liệt kê đủ từng bảng tính trong danh mục. Giữ tải gió, động đất, kiểm tra mô hình ở đợt 2."],
 ["Tuần 15/12/2026","Chốt tiêu chuẩn tải trọng của bộ Mỹ: ASCE 7-22."],
@@ -280,7 +283,7 @@ const LOG=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const rows=(typeof DM!=="undefined"?DM:[]).map(([so,ma,nhom,ten,std,dot,gd,ben,file])=>{const t=TIENDO[so]||[[0,0,0,0,0,0],dot==="v3"?"Để giai đoạn sau":"Chưa bắt đầu",""];return {so,nhom,ten,std,dot,gd,ben,file,st:gop(t[0]),now:t[1],note:t[2]}});
+const rows=(typeof DM!=="undefined"?DM:[]).map(([so,ma,nhom,ten,std,dot,gd,ben,file])=>{const t=TIENDO[so]||[[0,0,0,0,0,0],dot==="v3"?"Để giai đoạn sau":"Chưa bắt đầu",""];return {so,ma,nhom,ten,std,dot,gd,ben,file,st:gop(t[0]),now:t[1],note:t[2]}});
 const dot1=rows.filter(r=>r.dot==="Đợt 1"), used=dot1.filter(r=>r.st[2]===2).length;
 $("stats").innerHTML=[
 [`${used} / ${dot1.length}`,"bảng tính đợt 1 đã được dùng chính thức"],
@@ -296,7 +299,7 @@ const draw=()=>{
   const list=rows.filter(r=>bens.includes(r.ben)), shown=list.filter(r=>cur==="Tất cả"||r.dot===cur);
   $(cid).textContent=cur==="Tất cả"?`(${list.length} bảng tính)`:`(${shown.length} / ${list.length} bảng tính)`;
   const groups=[...new Set(shown.map(r=>r.nhom))];
-  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="file">${esc(r.file)}</div><div class="dots" title="${r.st.map((v,i)=>`${i+1}. ${STEPS[i][0]}: ${["chưa làm","đang làm","đã xong"][v]}`).join(", ")}">${r.st.map((v,i)=>`<i class="${cls[v]}">${i+1}</i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
+  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${r.ma&&r.ma!=="—"?`<b>${esc(r.ma)}</b><div class="so">${esc(r.so)}</div>`:esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="file">${esc(r.file)}</div><div class="dots" title="${r.st.map((v,i)=>`${i+1}. ${STEPS[i][0]}: ${["chưa làm","đang làm","đã xong"][v]}`).join(", ")}">${r.st.map((v,i)=>`<i class="${cls[v]}">${i+1}</i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
  }
  $("filter").innerHTML=FIL.map(f=>`<button type="button" id="f${FIL.indexOf(f)}" aria-pressed="${f===cur}">${esc(f)}${f==="Tất cả"?"":` (${rows.filter(r=>r.dot===f).length})`}</button>`).join("");
 };
