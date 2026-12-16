@@ -54,6 +54,15 @@ tr.later td{color:var(--mu)}
 .bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .bar button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.tools{gap:8px 14px;margin-top:4px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mu)}
+.tools select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+tr.grp td{padding:0}
+tr.grp button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;cursor:pointer;font-weight:600;color:var(--gtx)}
+tr.grp button:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
+tr.grp button i{font-style:normal;display:inline-block;width:14px;transition:transform .15s}
+tr.grp button[aria-expanded=false] i{transform:rotate(-90deg)}
 .key2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu);margin:8px 0 0}
 .key2 i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .plan{display:grid;gap:10px}
@@ -99,6 +108,7 @@ footer{color:var(--mu);font-size:14px}
 <h2>Tiến độ từng bảng tính</h2>
 <p class="sub">Đủ danh mục, xếp theo thứ tự thiết kế: tải trọng, kiểm tra tổng thể, rồi từng cấu kiện từ trên xuống móng. Đợt 1 làm ngay, phát hành quý 2/2027. Đợt 2 làm sau bản đầu tiên. Đợt 3 làm khi có dự án cần.</p>
 <div class="bar" id="filter" role="group" aria-label="Lọc theo đợt"></div>
+<div class="bar tools"><label>Nhóm <select id="s_nhom"></select></label><label>Sắp xếp <select id="s_sort"><option value="flow">Theo thứ tự thiết kế</option><option value="ma">Theo mã</option><option value="dot">Theo đợt</option><option value="tiendo">Đang làm lên trước</option></select></label><button type="button" id="b_gon">Thu gọn tất cả</button><button type="button" id="b_mo">Mở tất cả</button></div>
 <div class="key2"><span>Thanh dưới tên bảng tính: <b>1</b> Làm bảng tính · <b>2</b> Kiểm tra chéo · <b>3</b> Dùng chính thức</span><span><i style="background:var(--g)"></i>Đã xong</span><span><i style="background:#D9A400"></i>Đang làm</span><span><i style="background:var(--bd)"></i>Chưa làm</span></div>
 <h3 class="tb">Bảng 1. Tiêu chuẩn Việt Nam — Huy làm <span id="c_vn"></span></h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Bảng tính</th><th>Tiêu chuẩn sử dụng</th><th>Đợt</th><th>Đang ở</th><th>Kế hoạch</th><th>Ghi chú</th></tr></thead><tbody id="t_vn"></tbody></table></div>
@@ -308,18 +318,32 @@ $("stats").innerHTML=[
 $("steps").innerHTML=STEPS.map(([b,s],i)=>`<li${i===1?' class="key"':''}><b>${i+1}. ${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
 const cls=["","doing","done"], dcl={"Đợt 1":"d1","Đợt 2":"d2","Đợt 3":"d3","v3":"dv3"}, dtx={"v3":"Để sau"};
 const FIL=["Tất cả","Đợt 1","Đợt 2","Đợt 3"];
-let cur="Tất cả";
+let cur="Tất cả", nhomSel="", sortBy="flow", gon=new Set();
+const DOTS=["Đợt 1","Đợt 2","Đợt 3","v3"], keyOf=r=>rows.indexOf(r);
+const sorters={flow:(a,b)=>keyOf(a)-keyOf(b),
+ ma:(a,b)=>(a.ma+a.so).localeCompare(b.ma+b.so),
+ dot:(a,b)=>DOTS.indexOf(a.dot)-DOTS.indexOf(b.dot)||keyOf(a)-keyOf(b),
+ tiendo:(a,b)=>(b.st.reduce((x,y)=>x+y,0)-a.st.reduce((x,y)=>x+y,0))||keyOf(a)-keyOf(b)};
+const luu=()=>{try{localStorage.setItem("cc1sa-loc",JSON.stringify({nhomSel,sortBy,gon:[...gon]}))}catch(_){}};
 const draw=()=>{
  for(const [id,cid,bens] of [["t_vn","c_vn",["chung","vn"]],["t_us","c_us",["us"]]]){
-  const list=rows.filter(r=>bens.includes(r.ben)), shown=list.filter(r=>cur==="Tất cả"||r.dot===cur);
-  $(cid).textContent=cur==="Tất cả"?`(${list.length} bảng tính)`:`(${shown.length} / ${list.length} bảng tính)`;
+  const list=rows.filter(r=>bens.includes(r.ben)), shown=list.filter(r=>(cur==="Tất cả"||r.dot===cur)&&(!nhomSel||r.nhom===nhomSel));
+  $(cid).textContent=cur==="Tất cả"&&!nhomSel?`(${list.length} bảng tính)`:`(${shown.length} / ${list.length} bảng tính)`;
   const groups=[...new Set(shown.map(r=>r.nhom))];
-  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g);return `<tr class="grp"><td colspan="7">${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></td></tr>`+rs.map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${r.ma&&r.ma!=="—"?`<b>${esc(r.ma)}</b><div class="so">${esc(r.so)}</div>`:esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="file">${esc(r.file)}</div><div class="dots" title="${r.st.map((v,i)=>`${i+1}. ${STEPS[i][0]}: ${["chưa làm","đang làm","đã xong"][v]}`).join(", ")}">${r.st.map((v,i)=>`<i class="${cls[v]}">${i+1}</i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào trong ${esc(cur.toLowerCase())}.</td></tr>`;
+  $(id).innerHTML=groups.length?groups.map(g=>{const rs=shown.filter(r=>r.nhom===g).sort(sorters[sortBy]), k=id+"|"+g, mo=!gon.has(k);return `<tr class="grp"><td colspan="7"><button type="button" data-k="${esc(k)}" aria-expanded="${mo}"><i aria-hidden="true">▾</i>${esc(NHOM_STT[g]||g)}<span>${rs.length} bảng tính</span></button></td></tr>`+(mo?rs:[]).map(r=>`<tr${r.dot==="v3"?' class="later"':''}><td class="no">${r.ma&&r.ma!=="—"?`<b>${esc(r.ma)}</b><div class="so">${esc(r.so)}</div>`:esc(r.so)}</td><td><b>${esc(r.ten)}</b><div class="file">${esc(r.file)}</div><div class="dots" title="${r.st.map((v,i)=>`${i+1}. ${STEPS[i][0]}: ${["chưa làm","đang làm","đã xong"][v]}`).join(", ")}">${r.st.map((v,i)=>`<i class="${cls[v]}">${i+1}</i>`).join("")}</div></td><td class="std">${esc(r.std)}</td><td><span class="dot ${dcl[r.dot]}">${esc(dtx[r.dot]||r.dot)}</span></td><td class="now">${esc(r.now)}</td><td>${esc(KEHOACH[r.gd]||({"Đợt 2":"Sau bản đầu","Đợt 3":"Khi dự án cần"}[r.dot]||"—"))}</td><td>${esc(r.note)}</td></tr>`).join("")}).join(""):`<tr><td colspan="7" class="muted">Không có bảng tính nào khớp bộ lọc.</td></tr>`;
  }
  $("filter").innerHTML=FIL.map(f=>`<button type="button" id="f${FIL.indexOf(f)}" aria-pressed="${f===cur}">${esc(f)}${f==="Tất cả"?"":` (${rows.filter(r=>r.dot===f).length})`}</button>`).join("");
 };
 $("filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=FIL[+b.id.slice(1)];draw();try{localStorage.setItem("cc1sa-dot",cur)}catch(_){}$("f"+FIL.indexOf(cur)).focus()});
 try{const s=localStorage.getItem("cc1sa-dot");if(FIL.includes(s))cur=s}catch(_){}
+try{const o=JSON.parse(localStorage.getItem("cc1sa-loc")||"{}");if(o.nhomSel&&rows.some(r=>r.nhom===o.nhomSel))nhomSel=o.nhomSel;if(sorters[o.sortBy])sortBy=o.sortBy;(o.gon||[]).forEach(k=>gon.add(k))}catch(_){}
+$("s_nhom").innerHTML=`<option value="">Tất cả nhóm</option>`+[...new Set(rows.map(r=>r.nhom))].map(g=>`<option value="${esc(g)}">${esc(NHOM_STT[g]||g)}</option>`).join("");
+$("s_nhom").value=nhomSel;$("s_sort").value=sortBy;
+$("s_nhom").addEventListener("change",e=>{nhomSel=e.target.value;luu();draw()});
+$("s_sort").addEventListener("change",e=>{sortBy=e.target.value;luu();draw()});
+for(const id of ["t_vn","t_us"])$(id).addEventListener("click",e=>{const b=e.target.closest("tr.grp button");if(!b)return;const k=b.dataset.k;gon.has(k)?gon.delete(k):gon.add(k);luu();draw();const nb=[...document.querySelectorAll("tr.grp button")].find(x=>x.dataset.k===k);nb&&nb.focus()});
+$("b_gon").addEventListener("click",()=>{document.querySelectorAll("tr.grp button").forEach(b=>gon.add(b.dataset.k));luu();draw()});
+$("b_mo").addEventListener("click",()=>{gon.clear();luu();draw()});
 draw();
 $("plan").innerHTML=PLAN.map(([n,t,items],i)=>`<div class="ph${i===CUR?' cur':''}"><div class="when"><b>${esc(n)}</b><span>${esc(t)}</span>${i===CUR?'<br><span class="cur-tag">Đang ở đây</span>':''}</div><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 const who=[["Huy","Bảng tính tiêu chuẩn Việt Nam"],["Đức","Bảng tính tiêu chuẩn Mỹ (ACI, ASCE, AISC)"]];
