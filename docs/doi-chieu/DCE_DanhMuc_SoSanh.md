@@ -39,7 +39,7 @@ Bản tiêu chuẩn trùng: TCVN 2737:2023, 9386-1:2025, 9362:2026, 10304:2025, 
 | Thuyết minh chung | Bìa, tiêu chuẩn, vật liệu, tải trọng, tổ hợp | Có thể thêm 0004 Cơ sở thiết kế |
 | Chỉ số vật liệu (bê tông, thép / m² sàn) | CONCRETE USAGE INDEX | Có thể thêm 7108 |
 
-**Đã quyết 16/12/2026: có làm nhà công nghiệp khung thép theo TCVN.** Danh mục P04 thêm L08 gió mái (6108, 6208), A08 chuyển vị khung nhà công nghiệp (7108), S03 sàn liên hợp tôn sàn (3103), M04–M06, M08–M14 thép TCVN (5104–5106, 5108–5114); M01–M03 TCVN đưa từ v3 vào đợt 2. Mã trong bảng trên là số cũ của lần sửa P03. Lanh tô, thuyết minh chung, chỉ số vật liệu và mục 2 chưa đưa vào.
+**Đã quyết 16/12/2026: có làm nhà công nghiệp khung thép theo TCVN.** Danh mục P04 thêm L08 gió mái (6108, 6208), A08 chuyển vị khung nhà công nghiệp (7108), S03 sàn liên hợp tôn sàn (3103), M04–M06, M08–M14 thép TCVN (5104–5106, 5108–5114); M01–M03 TCVN đưa từ v3 vào đợt 2. Mã trong bảng trên là số cũ của lần sửa P03. Cùng ngày (P05): thêm 0004 cơ sở thiết kế, 0005 chỉ số vật liệu, X06 lanh tô ô văng; bổ sung nội dung mục 2 vào F03, L05, F01; A05 lên đợt 2. M10, M14, S03 tham chiếu Eurocode (EN 1993-1-3, EN 1993-1-2, EN 1994-1-1).
 
 ## 4. Không đưa vào danh mục (ngoài phạm vi v2)
 

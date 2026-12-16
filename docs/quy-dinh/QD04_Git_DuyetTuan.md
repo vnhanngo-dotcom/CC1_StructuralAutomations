@@ -26,7 +26,7 @@
 | Khi nào | Việc |
 |---|---|
 | Trong tuần | Làm trên nhánh riêng, đẩy lên GitHub thường xuyên |
-| **Hạn nộp: 24:00 thứ Bảy** (Nhân chốt 15/12/2026) | Mở hoặc cập nhật PR vào `main`, điền đủ mẫu PR; nộp báo cáo tuần theo `docs/mau/MAU_BaoCaoTuan.md` (đặt ở `docs/bao-cao-tuan/<yyyy-Www>_<ten>.md`) |
+| **Hạn nộp: 24:00 thứ Bảy** (Nhân chốt 15/12/2026) | Mở hoặc cập nhật PR vào `main`, điền đủ mẫu PR; nộp báo cáo tuần theo `docs/mau/MAU_BaoCaoTuan.md` (đặt ở `docs/bao-cao-tuan/<yyyy-Www>_<ten>.md`; một người nộp nhiều PR trong tuần thì tách theo việc: `<yyyy-Www>_<ten>_<ID việc>.md`, ví dụ `2026-W51_duc_D-09.md`, mỗi PR mang báo cáo của mình — chốt 16/12/2026) |
 | **Duyệt: đầu tuần sau** | Nhân duyệt từng PR: *Approve* → merge; *Request changes* → sửa trong tuần đó |
 
 **Nhân kiểm khi duyệt:**

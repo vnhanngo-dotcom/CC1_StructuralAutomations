@@ -144,11 +144,12 @@ footer{color:var(--mu);font-size:14px}
 <footer class="band"><div class="in" id="foot"></div></footer>
 
 <script>
-// DM:BAT_DAU — sinh tự động từ tools/danh_muc_bang_tinh.py, không sửa tay
-// [số, mã, nhóm, tên, tiêu chuẩn sử dụng, đợt, giai đoạn, bảng, tên file dự kiến]
+// DM:BAT_DAU
 const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đợt 1", "GĐ0", "chung", "0001_CalcTemplate.xlsx"],
 ["0002", "—", "Chung", "Mẫu đối chiếu công cụ ngoài", "—", "Đợt 1", "GĐ2", "chung", "0002_ComparisonTemplate.xlsx"],
 ["0003", "—", "Chung", "Thư viện vật liệu và tiết diện", "TCVN 5574:2018, ASTM A615, AISC Manual 16th", "Đợt 1", "GĐ1", "chung", "0003_MaterialLibrary.xlsx"],
+["0004", "—", "Chung", "Cơ sở thiết kế", "TCVN 2737:2023, TCVN 5574:2018, ACI 318-19, ASCE 7-22", "Đợt 2", "", "chung", "0004_DesignBasis.xlsx"],
+["0005", "—", "Chung", "Chỉ số vật liệu", "TCVN 5574:2018, ACI 318-19", "Đợt 2", "", "chung", "0005_MaterialUsageIndex.xlsx"],
 ["6101", "L01", "Tải trọng", "Tĩnh tải", "TCVN 2737:2023", "Đợt 2", "", "vn", "L01_TCVN_DeadLoad.xlsx"],
 ["6201", "L01", "Tải trọng", "Tĩnh tải", "ASCE 7-22", "Đợt 2", "", "us", "L01_ASCE_DeadLoad.xlsx"],
 ["6102", "L02", "Tải trọng", "Hoạt tải", "TCVN 2737:2023", "Đợt 2", "", "vn", "L02_TCVN_LiveLoad.xlsx"],
@@ -172,8 +173,8 @@ const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đ
 ["7203", "A03", "Kiểm tra tổng thể", "Tính đều đặn của kết cấu", "ASCE 7-22 §12.3", "Đợt 2", "", "us", "A03_ASCE_Irregularity.xlsx"],
 ["7104", "A04", "Kiểm tra tổng thể", "Kiểm tra kết quả mô hình", "TCVN 9386-1:2025", "Đợt 2", "", "vn", "A04_TCVN_ModelCheck.xlsx"],
 ["7204", "A04", "Kiểm tra tổng thể", "Kiểm tra kết quả mô hình", "ASCE 7-22 §12.9", "Đợt 2", "", "us", "A04_ASCE_ModelCheck.xlsx"],
-["7105", "A05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "TCVN 2737:2023, TCVN 9362:2026", "Đợt 3", "", "vn", "A05_TCVN_OverturningSliding.xlsx"],
-["7205", "A05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "ASCE 7-22", "Đợt 3", "", "us", "A05_ASCE_OverturningSliding.xlsx"],
+["7105", "A05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "TCVN 2737:2023, TCVN 9362:2026", "Đợt 2", "", "vn", "A05_TCVN_OverturningSliding.xlsx"],
+["7205", "A05", "Kiểm tra tổng thể", "Lật, trượt tổng thể", "ASCE 7-22", "Đợt 2", "", "us", "A05_ASCE_OverturningSliding.xlsx"],
 ["7106", "A06", "Kiểm tra tổng thể", "Gia tốc đỉnh do gió", "TCVN 2737:2023", "Đợt 3", "", "vn", "A06_TCVN_PeakAcceleration.xlsx"],
 ["7107", "A07", "Kiểm tra tổng thể", "Sơ bộ tiết diện", "TCVN 5574:2018, TCVN 9386-1:2025", "Đợt 2", "", "vn", "A07_TCVN_PreliminarySizing.xlsx"],
 ["7207", "A07", "Kiểm tra tổng thể", "Sơ bộ tiết diện", "ACI 318-19", "Đợt 3", "", "us", "A07_ACI_PreliminarySizing.xlsx"],
@@ -196,7 +197,7 @@ const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đ
 ["3201", "S01", "Sàn", "Sàn có dầm", "ACI 318-19 Ch.7–8", "Đợt 1", "GĐ4", "us", "S01_ACI_RCSlab.xlsx"],
 ["3102", "S02", "Sàn", "Sàn phẳng không dầm", "TCVN 5574:2018", "Đợt 2", "", "vn", "S02_TCVN_FlatPlatePunching.xlsx"],
 ["3202", "S02", "Sàn", "Sàn phẳng không dầm", "ACI 318-19 Ch.8, §22.6", "Đợt 2", "", "us", "S02_ACI_FlatPlatePunching.xlsx"],
-["3103", "S03", "Sàn", "Sàn liên hợp tôn sàn", "TCVN 5575:2024, TCVN 5574:2018", "Đợt 3", "", "vn", "S03_TCVN_CompositeDeckSlab.xlsx"],
+["3103", "S03", "Sàn", "Sàn liên hợp tôn sàn", "TCVN 5575:2024, TCVN 5574:2018, EN 1994-1-1", "Đợt 3", "", "vn", "S03_TCVN_CompositeDeckSlab.xlsx"],
 ["4101", "F01", "Móng, cọc", "Móng đơn, móng băng", "TCVN 5574:2018, TCVN 9362:2026", "Đợt 1", "GĐ4", "vn", "F01_TCVN_Footing.xlsx"],
 ["4201", "F01", "Móng, cọc", "Móng đơn, móng băng", "ACI 318-19 Ch.13", "Đợt 1", "GĐ4", "us", "F01_ACI_Footing.xlsx"],
 ["4102", "F02", "Móng, cọc", "Đài cọc", "TCVN 5574:2018, TCVN 10304:2025", "Đợt 1", "GĐ4", "vn", "F02_TCVN_PileCap.xlsx"],
@@ -223,11 +224,11 @@ const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đ
 ["5307", "M07", "Kết cấu thép", "Dầm liên hợp thép – bê tông", "AISC 360-22 Ch.I", "Đợt 3", "", "us", "M07_AISC_CompositeBeam.xlsx"],
 ["5108", "M08", "Kết cấu thép", "Liên kết mô men", "TCVN 5575:2024", "Đợt 2", "", "vn", "M08_TCVN_MomentConnection.xlsx"],
 ["5109", "M09", "Kết cấu thép", "Liên kết chịu cắt", "TCVN 5575:2024", "Đợt 3", "", "vn", "M09_TCVN_ShearConnection.xlsx"],
-["5110", "M10", "Kết cấu thép", "Xà gồ mái, xà gồ tường", "TCVN 5575:2024", "Đợt 2", "", "vn", "M10_TCVN_Purlin.xlsx"],
+["5110", "M10", "Kết cấu thép", "Xà gồ mái, xà gồ tường", "TCVN 5575:2024, EN 1993-1-3", "Đợt 2", "", "vn", "M10_TCVN_Purlin.xlsx"],
 ["5111", "M11", "Kết cấu thép", "Dầm cầu trục", "TCVN 5575:2024, TCVN 2737:2023", "Đợt 3", "", "vn", "M11_TCVN_CraneBeam.xlsx"],
 ["5112", "M12", "Kết cấu thép", "Giàn thép, nút giàn", "TCVN 5575:2024", "Đợt 3", "", "vn", "M12_TCVN_SteelTruss.xlsx"],
 ["5113", "M13", "Kết cấu thép", "Hệ giằng", "TCVN 5575:2024", "Đợt 3", "", "vn", "M13_TCVN_Bracing.xlsx"],
-["5114", "M14", "Kết cấu thép", "Chịu lửa kết cấu thép", "TCVN 5575:2024, QCVN 06:2022/BXD, EN 1993-1-2", "Đợt 3", "", "vn", "M14_TCVN_SteelFireResistance.xlsx"],
+["5114", "M14", "Kết cấu thép", "Chịu lửa kết cấu thép", "TCVN 5575:2024, EN 1993-1-2, QCVN 06:2022/BXD", "Đợt 3", "", "vn", "M14_TCVN_SteelFireResistance.xlsx"],
 ["8101", "X01", "Cấu kiện khác", "Cầu thang bê tông cốt thép", "TCVN 5574:2018", "Đợt 2", "", "vn", "X01_TCVN_RCStair.xlsx"],
 ["8201", "X01", "Cấu kiện khác", "Cầu thang bê tông cốt thép", "ACI 318-19", "Đợt 3", "", "us", "X01_ACI_RCStair.xlsx"],
 ["8102", "X02", "Cấu kiện khác", "Tường tầng hầm", "TCVN 5574:2018", "Đợt 2", "", "vn", "X02_TCVN_BasementWall.xlsx"],
@@ -235,21 +236,18 @@ const DM=[["0001", "—", "Chung", "Mẫu khởi tạo bảng tính", "—", "Đ
 ["8103", "X03", "Cấu kiện khác", "Tường chắn đất", "TCVN 9362:2026, TCVN 5574:2018", "Đợt 3", "", "vn", "X03_TCVN_RetainingWall.xlsx"],
 ["8203", "X03", "Cấu kiện khác", "Tường chắn đất", "ACI 318-19", "Đợt 3", "", "us", "X03_ACI_RetainingWall.xlsx"],
 ["8104", "X04", "Cấu kiện khác", "Bể chứa bê tông cốt thép", "TCVN 5574:2018", "Đợt 3", "", "vn", "X04_TCVN_RCTank.xlsx"],
-["8205", "X05", "Cấu kiện khác", "Neo vào bê tông, cấy thép", "ACI 318-19 Ch.17", "Đợt 2", "", "us", "X05_ACI_PostInstalledAnchor.xlsx"]];
+["8205", "X05", "Cấu kiện khác", "Neo vào bê tông, cấy thép", "ACI 318-19 Ch.17", "Đợt 2", "", "us", "X05_ACI_PostInstalledAnchor.xlsx"],
+["8106", "X06", "Cấu kiện khác", "Lanh tô, ô văng", "TCVN 5574:2018", "Đợt 3", "", "vn", "X06_TCVN_LintelCanopy.xlsx"]];
 // DM:KET_THUC
 {
 const UPDATED="15/12/2026", MAIN="fe10abc";
-const CUR=0; // giai đoạn hiện tại: chỉ số trong PLAN
-// 3 bước hiển thị; mỗi bước gộp các cổng G0–G5 của quy định (QD03)
+const CUR=0;
 const STEPS=[
 ["Làm bảng tính","Viết cách tính, làm file Excel, thử với bài tính tay",[0,1,2]],
 ["Kiểm tra chéo","So kết quả với DCE Pro hoặc ETABS trên số liệu thật",[3]],
 ["Dùng chính thức","Thử lại trên một dự án cũ, rồi phát hành cho cả phòng",[4,5]]
 ];
-// Gộp 6 cổng thành 3 bước: 2 đã xong, 1 đang làm, 0 chưa
 const gop=st=>STEPS.map(([,,g])=>{const v=g.map(i=>st[i]);return v.every(x=>x===2)?2:v.some(x=>x>0)?1:0});
-// Tiến độ theo số bảng tính. Bảng tính không có ở đây = chưa bắt đầu.
-// số: [6 cổng G0–G5 (2 đã qua, 1 đang làm, 0 chưa), đang ở, ghi chú] — trang gộp thành 3 bước
 const TIENDO={
 "1101":[[1,0,0,1,0,0],"Bước 1, chờ duyệt","Đã có bản 15. Đã so thử với DCE trên 3 bộ số"],
 "2101":[[1,0,0,1,0,0],"Bước 1, Huy đang chọn cách tính","Đã có bản 5. Tính lại độc lập cho vách C14: khớp"],
@@ -259,7 +257,6 @@ const TIENDO={
 };
 const KEHOACH={"GĐ0":"12/2026","GĐ1":"01/2027","GĐ2":"02/2027","GĐ3":"03/2027","GĐ4":"Quý 2/2027","GĐ1–2":"01–02/2027","GĐ2–3":"02–03/2027","GĐ3–4":"03/2027 – quý 2/2027"};
 const NHOM_STT={"Chung":"Dùng chung","Tải trọng":"1. Tải trọng","Kiểm tra tổng thể":"2. Kiểm tra tổng thể","Dầm":"3. Dầm","Cột, vách":"4. Cột, vách","Sàn":"5. Sàn","Móng, cọc":"6. Móng, cọc","Kết cấu thép":"7. Kết cấu thép","Cấu kiện khác":"8. Cấu kiện khác"};
-// [tên, thời gian, [việc]]
 const PLAN=[
 ["Chuẩn bị","16–31/12/2026",["Sắp xếp lại thư mục, đổi tên file theo quy tắc mới","Huy làm file Excel mẫu chung để mọi bảng tính dùng lại","Đức lập mục lục tiêu chuẩn Mỹ"]],
 ["Giai đoạn 1","Tháng 01/2027",["Dầm, cột Việt Nam: thêm ô nhập tay, thử với bài tính tay (xong bước 1)","Dầm Mỹ: viết cách tính, làm file Excel"]],
@@ -267,7 +264,6 @@ const PLAN=[
 ["Giai đoạn 3","Tháng 03/2027",["Bắt đầu tổ hợp tải trọng, sàn Việt Nam","Cột Mỹ xong bước 1; bắt đầu dầm thép"]],
 ["Giai đoạn 4","Quý 2/2027",["Thử trên dự án cũ, phát hành bản đầu tiên","Thêm móng, đài cọc, cọc Việt Nam; các bảng tính thép còn lại"]]
 ];
-// [người, việc, trạng thái 0 chưa bắt đầu | 1 đang làm | 2 xong, chờ duyệt | 3 đã duyệt, chờ việc của ai]
 const TASKS=[
 ["Huy","Chạy kiểm dầm B01, cột C01 sau khi đổi mã và tên file",1,"Anh Nhân đã đổi xong, Huy chạy kiểm theo hướng dẫn H-01"],
 ["Huy","Làm file Excel mẫu chung (đầu trang, ô nhập, ô nhập tay)",0,""],
@@ -297,6 +293,7 @@ const TODO=[
 ["Chọn dự án cũ để thử","Huy và Đức đề xuất trong báo cáo tuần. Cần trước tháng 02/2027."]
 ];
 const LOG=[
+["Tuần 15/12/2026","Duyệt thêm sau khi so với DCE: lanh tô, ô văng; cơ sở thiết kế dùng chung; chỉ số vật liệu; bổ sung nội dung cọc, động đất, móng nông; lật trượt lên đợt 2. Xà gồ thành mỏng, chịu lửa, sàn liên hợp tham chiếu Eurocode. Danh mục 93 bảng tính."],
 ["Tuần 15/12/2026","Thêm thép theo TCVN cho nhà công nghiệp sau khi so với bộ file DCE: gió lên mái, chuyển vị khung, chân cột, liên kết, xà gồ, dầm cầu trục, giàn, giằng, chịu lửa, sàn tôn liên hợp. Danh mục tăng từ 76 lên 90 bảng tính."],
 ["Tuần 15/12/2026","Đổi mã bảng tính sang chữ tiếng Anh: D→B dầm, P→L tải trọng, T→A tổng thể, M→F móng cọc, K→M thép; C, S, X giữ nguyên. Tên file mẫu dạng B01_TCVN_RCBeam.xlsx. Trang hiện mã ở cột đầu."],
 ["Tuần 15/12/2026","Trang tiến độ gộp thành 3 bước cho dễ đọc: làm bảng tính, kiểm tra chéo, dùng chính thức. Quy trình kiểm tra bên trong không đổi."],
