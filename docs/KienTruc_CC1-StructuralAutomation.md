@@ -21,8 +21,8 @@
 | | Bộ TCVN (Huy) | Bộ ACI 318-19 / AISC 360-22 (Đức) |
 |---|---|---|
 | Bê tông cốt thép | TCVN 5574:2018: dầm, cột–vách, sàn, móng, đài cọc; TCVN 10304:2025: sức chịu tải cọc | ACI 318-19: dầm, cột–vách, sàn, móng, đài cọc |
-| Kết cấu thép | TCVN 5575:2024 (v3) | AISC 360-22: kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
-| Tải và tổ hợp | L04 theo TCVN 2737:2023 | ASCE 7 khi dự án yêu cầu |
+| Kết cấu thép | TCVN 5575:2024: nhà công nghiệp khung thép (đợt 2, đợt 3) | AISC 360-22: kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
+| Tải và tổ hợp | L04 theo TCVN 2737:2023 | ASCE 7-22, bảng tính để ở `templates/ASCE/` |
 
 Danh mục đủ **90 bảng tính** (gồm thép TCVN cho nhà công nghiệp) theo luồng thiết kế (tải trọng → kiểm tra tổng thể → dầm, cột, sàn → móng, cọc → thép, cấu kiện khác), chia 3 đợt: sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng; sheet `LuongTinh` của file danh mục. **Đợt 1** (17 bảng tính) là phạm vi của lộ trình mục 9; đợt 2, đợt 3 làm sau bản đầu.
 
@@ -112,10 +112,12 @@ ISO 19650-2 không tự quy định mã; cấu trúc theo phụ lục quốc gia
 | Tầng (phân chia không gian) | `XX` không áp dụng, `ZZ` nhiều tầng, hoặc mã tầng |
 | Loại | `CA` bản tính; `SH` bảng danh mục |
 | Bộ môn | `S` kết cấu |
-| Số | 4 chữ số: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép, 6 tải trọng, 7 tổng thể, 8 cấu kiện khác) + bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC) + số của mã (QD02) |
+| Số | Loại `CA`: 4 chữ số: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép, 6 tải trọng, 7 tổng thể, 8 cấu kiện khác) + bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC) + số của mã (QD02). Loại `SH` có dãy số riêng, không theo danh mục: `SH-S-0001` (file danh mục) không trùng `0001_CalcTemplate` (chốt 16/12/2026) |
 | `_MoTa` | Không phải trường ISO. Giữ nguyên mô tả tiếng Anh của file mẫu (mục 5.1) |
 
 **Trạng thái và lần sửa không nằm trong tên**, ghi ở `00_ThongTin` (vùng tên `BT_TrangThai`, `BT_Rev`): trạng thái `S0` đang làm, `S3` gửi kiểm, `A1` phê duyệt; lần sửa `P01.01` đang làm, `P01` chia sẻ, `C01` phát hành.
+
+Các trường ISO còn lại ghi ở `00_ThongTin` bằng vùng tên `BT_DonVi`, `BT_Khoi`, `BT_Tang`, `BT_Loai`, `BT_BoMon`, `BT_So`. Tên chính thức chốt cùng việc H-10 (`0001_CalcTemplate`); trước khi chốt, công cụ kiểm tên file (`tools/kiem/`) chỉ cảnh báo khi thiếu.
 
 > Mã `CA`, `SH`, `S`, mã trạng thái và lần sửa theo cách dùng phổ biến của phụ lục Anh, **chưa đối chiếu bản phụ lục gốc của BSI**. Dự án có BEP quy định khác thì theo BEP.
 
