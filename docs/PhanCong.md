@@ -44,7 +44,7 @@
 
 | ID | Việc | Mức | Phụ thuộc |
 |---|---|---|---|
-| D-01 | Mục lục tiêu chuẩn `docs/tieu-chuan/ACI_AISC.md` (ACI 318-19, AISC 360-22) | Planned | Giai đoạn 0 |
+| D-01 | Mục lục tiêu chuẩn `docs/tieu-chuan/ACI_AISC.md` (ACI 318-19, AISC 360-22) | Implemented | Giai đoạn 0. 16/12: ghi số hiệu, bản, tên, nguồn theo QD02 mục 4; tên đã đối chiếu với PDF; ACI dùng bản Inch-Pound, hàm chuyển đơn vị làm sau |
 | D-09 | Viết `tools/kiem/kiem_ten_file.py`: kiểm tên file theo ISO 19650 và `00_ThongTin` | Planned | Giai đoạn 0 |
 | D-02 | ACI B01 dầm: tài liệu phương pháp (G0) | Planned | D-01 |
 | D-03 | ACI B01 dầm: bảng tính `templates/ACI/B01_ACI_RCBeam.xlsx` từ `0001_CalcTemplate` (G1) | Planned | D-02 duyệt, H-10 |
