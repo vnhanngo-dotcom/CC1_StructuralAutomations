@@ -35,6 +35,7 @@
 3. Log ca kiểm có trong PR, mọi ca khớp (QD03).
 4. Tài liệu phương pháp cập nhật cùng thay đổi công thức.
 5. Tiến độ ghi đúng mức bằng chứng (QD03 mục 5).
+6. Code không có ghi chú (AGENTS.md quy tắc 11); file sửa trong PR đã xóa hết ghi chú cũ.
 
 **Cách merge:** *Squash and merge*, tiêu đề PR theo mẫu commit. Mỗi PR thành một commit trên `main`.
 
