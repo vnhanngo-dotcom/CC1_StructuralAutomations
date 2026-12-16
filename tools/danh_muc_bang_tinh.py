@@ -16,7 +16,7 @@ fA = lambda **k: Font(name="Arial", size=10, color=BK, **k)
 fill = lambda c: PatternFill("solid", fgColor=c)
 wrap = Alignment(wrap_text=True, vertical="top")
 TEN_FILE = "XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh"
-NGAY, REV = "15/12/2026", "P03"
+NGAY, REV = "16/12/2026", "P04"
 
 NHOM = {"0": "Chung", "6": "Tải trọng", "7": "Kiểm tra tổng thể", "1": "Dầm", "2": "Cột, vách",
         "3": "Sàn", "4": "Móng, cọc", "5": "Kết cấu thép", "8": "Cấu kiện khác"}
@@ -45,6 +45,8 @@ ITEMS = [
  ("6205","L05","Seismic","ASCE 7-22 Ch.11–12","Seismic load","Design spectrum, R, Cd, Ω0, ELF base shear, vertical distribution","Ss, S1, site class, period, story weights","Đợt 2","","Chưa có",""),
  ("6106","L06","DynamicWind","TCVN 2737:2023","Tải trọng gió, thành phần động","Tần số dao động riêng, thành phần động theo các dạng dao động","Chu kỳ, dạng dao động, khối lượng tầng từ ETABS","Đợt 2","","Chưa có","Bộ Mỹ đã gồm trong 6203"),
  ("6107","L07","SoilWaterPressure","TCVN 2737:2023","Áp lực đất, áp lực nước","Áp lực đất tĩnh, chủ động; áp lực nước ngầm; phụ tải mặt đất","Chỉ tiêu đất, mực nước ngầm, chiều sâu hầm","Đợt 2","","Chưa có","Dùng cho tường tầng hầm, tường chắn, bể"),
+ ("6108","L08","RoofCladdingWind","TCVN 2737:2023","Gió lên mái, bao che","Hệ số áp lực mái dốc một, hai phía, mái vòm, mái bằng, mái bốn phía, mái che; tường chắn mái, biển quảng cáo; tải gió lên xà gồ, tôn","Vùng gió, địa hình, hình dạng mái, độ dốc","Đợt 2","","Chưa có","Nhà công nghiệp khung thép (thêm 16/12/2026, đối chiếu DCE)"),
+ ("6208","L08","RoofCladdingWind","ASCE 7-22 Ch.27–30","Wind on roofs, components and cladding","GCp for gable, monoslope, hip roofs; parapets; canopies; signs","Wind speed, exposure, roof geometry","Đợt 3","","Chưa có",""),
  ("6207","L07","SoilWaterPressure","ASCE 7-22 §3.2","Soil and hydrostatic pressure","At-rest, active pressure; groundwater; surcharge","Soil data, water table","Đợt 3","","Chưa có",""),
  # ---- 7 Kiểm tra tổng thể
  ("7101","A01","StoryDrift","TCVN 5574:2018, TCVN 9386-1:2025","Chuyển vị ngang","Chuyển vị đỉnh, chuyển vị lệch tầng do gió và động đất so với giới hạn","ETABS: Story Drifts, Joint Displacements","Đợt 2","","Chưa có",""),
@@ -59,6 +61,7 @@ ITEMS = [
  ("7205","A05","OverturningSliding","ASCE 7-22","Overturning and sliding","Global overturning and sliding factors","Base reactions","Đợt 3","","Chưa có",""),
  ("7106","A06","PeakAcceleration","TCVN 2737:2023","Gia tốc đỉnh do gió","Gia tốc dao động đỉnh so với ngưỡng tiện nghi","Chu kỳ, khối lượng, tải gió động","Đợt 3","","Chưa có","Nhà cao tầng"),
  ("7107","A07","PreliminarySizing","TCVN 5574:2018, TCVN 9386-1:2025","Sơ bộ tiết diện","Chọn sơ bộ dầm, cột, vách, sàn; tỷ số nén cột, vách","Diện truyền tải, số tầng, nhịp","Đợt 2","","Chưa có",""),
+ ("7108","A08","IndustrialFrameDrift","TCVN 5575:2024, TCVN 2737:2023","Chuyển vị khung nhà công nghiệp","Chuyển vị ngang đỉnh cột, chuyển vị đứng kèo, chuyển vị ngang tại cao trình ray cầu trục so với giới hạn","SAP2000/ETABS: chuyển vị nút","Đợt 2","","Chưa có","Nhà công nghiệp khung thép (thêm 16/12/2026, đối chiếu DCE)"),
  ("7207","A07","PreliminarySizing","ACI 318-19","Preliminary sizing","Initial member sizes, minimum thickness, axial ratio","Tributary area, spans","Đợt 3","","Chưa có",""),
  # ---- 1 Dầm
  ("1101","B01","RCBeam","TCVN 5574:2018","Dầm bê tông cốt thép","Uốn, cắt, xoắn, bề rộng vết nứt, độ võng, cấu tạo thép","ETABS: Element Forces – Beams; kích thước, thép","Đợt 1","GĐ1–2","Beam-Rev12 (tag B01-TCVN-rev12)","Đã so sơ bộ với DCE 3 bộ số"),
@@ -81,6 +84,7 @@ ITEMS = [
  ("3201","S01","RCSlab","ACI 318-19 Ch.7–8","RC slab (one-way, two-way)","Flexure, deflection, minimum reinforcement","Strip moments","Đợt 1","GĐ4","Chưa có",""),
  ("3102","S02","FlatPlatePunching","TCVN 5574:2018","Sàn phẳng không dầm","Uốn theo dải, chọc thủng quanh cột, cốt thép chống chọc thủng, võng","SAFE/ETABS: mô men dải, phản lực cột","Đợt 2","","Chưa có",""),
  ("3202","S02","FlatPlatePunching","ACI 318-19 Ch.8, §22.6","Flat plate, punching shear","Two-way shear with unbalanced moment, shear reinforcement","Column reactions, unbalanced moments","Đợt 2","","Chưa có",""),
+ ("3103","S03","CompositeDeckSlab","TCVN 5575:2024, TCVN 5574:2018","Sàn liên hợp tôn sàn","Tôn sàn khi thi công, bản liên hợp khi sử dụng: uốn, cắt dọc, võng; chốt hàn","Loại tôn sàn, nhịp, tải","Đợt 3","","Chưa có","Cần chốt tiêu chuẩn sàn liên hợp (TCVN chưa có mục riêng)"),
  # ---- 4 Móng, cọc
  ("4101","F01","Footing","TCVN 5574:2018, TCVN 9362:2026","Móng đơn, móng băng","Áp lực đáy móng, chọc thủng, uốn bản móng, cắt","ETABS: Joint Reactions; chỉ tiêu đất","Đợt 1","GĐ4","Chưa có",""),
  ("4201","F01","Footing","ACI 318-19 Ch.13","Isolated, strip footing","Bearing pressure, punching, one-way shear, flexure","Joint Reactions, allowable bearing","Đợt 1","GĐ4","Chưa có",""),
@@ -101,9 +105,19 @@ ITEMS = [
  ("5305","M05","WeldedConnection","AISC 360-22 Ch.J","Welded connection","Fillet, groove weld strength","Connection forces","Đợt 2","","Chưa có",""),
  ("5306","M06","BasePlate","AISC 360-22, AISC DG1, ACI 318-19 Ch.17","Base plate, anchor rods","Concrete bearing, plate bending, anchor tension and shear, shear lug","Column base reactions","Đợt 2","","Chưa có",""),
  ("5307","M07","CompositeBeam","AISC 360-22 Ch.I","Composite steel beam","Shear studs, composite flexure, construction and service deflection","Beam forces, deck data","Đợt 3","","Chưa có",""),
- ("5101","M01","SteelTensionCompression","TCVN 5575:2024","Cấu kiện thép chịu kéo, nén","Bền, ổn định tổng thể, ổn định cục bộ","Nội lực ETABS","v3","","Chưa có","Sau khi bộ AISC ổn định"),
- ("5102","M02","SteelBeam","TCVN 5575:2024","Dầm thép","Bền uốn, cắt, ổn định tổng thể, võng","Nội lực ETABS","v3","","Chưa có",""),
- ("5103","M03","SteelBeamColumn","TCVN 5575:2024","Cấu kiện thép nén uốn","Bền, ổn định trong và ngoài mặt phẳng","Nội lực ETABS","v3","","Chưa có",""),
+ ("5101","M01","SteelTensionCompression","TCVN 5575:2024","Cấu kiện thép chịu kéo, nén","Bền, ổn định tổng thể, ổn định cục bộ","Nội lực ETABS","Đợt 2","","Chưa có","Nhà công nghiệp khung thép (thêm 16/12/2026, đối chiếu DCE)"),
+ ("5102","M02","SteelBeam","TCVN 5575:2024","Dầm thép","Bền uốn, cắt, ổn định tổng thể, võng","Nội lực ETABS","Đợt 2","","Chưa có",""),
+ ("5103","M03","SteelBeamColumn","TCVN 5575:2024","Cấu kiện thép nén uốn","Bền, ổn định trong và ngoài mặt phẳng","Nội lực ETABS","Đợt 2","","Chưa có",""),
+ ("5104","M04","BoltedConnection","TCVN 5575:2024","Liên kết bu lông","Bu lông chịu cắt, kéo, ép mặt; bu lông cường độ cao; cắt khối","Nội lực tại liên kết","Đợt 3","","Chưa có",""),
+ ("5105","M05","WeldedConnection","TCVN 5575:2024","Liên kết hàn","Đường hàn góc, hàn đối đầu","Nội lực tại liên kết","Đợt 3","","Chưa có",""),
+ ("5106","M06","BasePlate","TCVN 5575:2024, TCVN 5574:2018","Chân cột thép, bu lông neo","Chân cột khớp, ngàm: ép mặt bê tông, uốn bản đế, sườn, bu lông neo chịu kéo, cắt, chốt chống cắt","Phản lực chân cột","Đợt 2","","Chưa có","Nhà công nghiệp khung thép (thêm 16/12/2026, đối chiếu DCE)"),
+ ("5108","M08","MomentConnection","TCVN 5575:2024","Liên kết mô men","Dầm – cột, nách khung, đỉnh mái, nối dầm, nối cột: bu lông, bản mã, sườn, đường hàn","Nội lực tại nút khung","Đợt 2","","Chưa có","Nhà công nghiệp khung thép (thêm 16/12/2026, đối chiếu DCE)"),
+ ("5109","M09","ShearConnection","TCVN 5575:2024","Liên kết chịu cắt","Dầm vào cánh cột, bụng cột, dầm phụ vào dầm chính: bu lông, bản mã, đường hàn","Phản lực đầu dầm","Đợt 3","","Chưa có",""),
+ ("5110","M10","Purlin","TCVN 5575:2024","Xà gồ mái, xà gồ tường","Xà gồ C, Z: uốn hai phương, ổn định, võng; ty giằng xà gồ","Nhịp, bước xà gồ, tải mái, gió từ L08","Đợt 2","","Chưa có","Thép thành mỏng: cần chốt tiêu chuẩn tham chiếu"),
+ ("5111","M11","CraneBeam","TCVN 5575:2024, TCVN 2737:2023","Dầm cầu trục","Tải cầu trục, bền, ổn định, võng, mỏi; vai cột đỡ dầm","Thông số cầu trục, nhịp","Đợt 3","","Chưa có",""),
+ ("5112","M12","SteelTruss","TCVN 5575:2024","Giàn thép, nút giàn","Thanh giàn chịu kéo, nén; nút giàn: bản mã, đường hàn","Nội lực thanh giàn","Đợt 3","","Chưa có",""),
+ ("5113","M13","Bracing","TCVN 5575:2024","Hệ giằng","Giằng mái, giằng cột: thanh thép tròn, cáp, thép góc; độ mảnh, lực căng trước","Lực gió đầu hồi, lực dọc nhà","Đợt 3","","Chưa có",""),
+ ("5114","M14","SteelFireResistance","TCVN 5575:2024, QCVN 06:2022/BXD, EN 1993-1-2","Chịu lửa kết cấu thép","Hệ số tiết diện Am/V, nhiệt độ tới hạn, chiều dày lớp bảo vệ cho xà gồ, cột, dầm","Giới hạn chịu lửa yêu cầu, tiết diện","Đợt 3","","Chưa có","Cần chốt phương pháp tính chịu lửa"),
  # ---- 8 Cấu kiện khác
  ("8101","X01","RCStair","TCVN 5574:2018","Cầu thang bê tông cốt thép","Bản thang, bản chiếu nghỉ, dầm chiếu nghỉ: uốn, cắt, võng","Kích thước thang, tải","Đợt 2","","Chưa có",""),
  ("8201","X01","RCStair","ACI 318-19","RC stair","Flight and landing flexure, shear, deflection","Stair geometry, loads","Đợt 3","","Chưa có",""),
@@ -300,8 +314,8 @@ l = [
  ("GĐ2", "02/2027", "1101, 2101: đối chiếu DCE → G3; mẫu 0002", "1201 → G2; 2201 → G0, G1", "Chọn dự án cũ để thử"),
  ("GĐ3", "03/2027", "6104 tổ hợp; 3101 → G1", "2201 → G2; 5302 → G0, G1", ""),
  ("GĐ4", "Quý 2/2027", "Thử trên dự án cũ → G4, G5; 4101, 4102, 4103", "5302 → G2, G3; 5301, 5303; 4201, 3201; 1201 → G3", "Phát hành bản đầu"),
- ("Đợt 2", "Sau bản đầu", "Tải trọng 6101–6107, tổng thể 7101–7104, 7107; cấu kiện đợt 2", "Tải trọng, tổng thể bộ Mỹ; liên kết thép; neo cấy", "Chốt thứ tự đợt 2 khi phát hành bản đầu"),
- ("Đợt 3", "Khi dự án cần", "Dầm cao, tường chắn, bể, gia tốc đỉnh…", "Các mục đợt 3 bộ Mỹ", ""),
+ ("Đợt 2", "Sau bản đầu", "Tải trọng 6101–6108, tổng thể 7101–7104, 7107, 7108; cấu kiện đợt 2; thép nhà công nghiệp 5101–5103, 5106, 5108, 5110", "Tải trọng, tổng thể bộ Mỹ; liên kết thép; neo cấy", "Chốt thứ tự đợt 2 khi phát hành bản đầu"),
+ ("Đợt 3", "Khi dự án cần", "Dầm cao, tường chắn, bể, gia tốc đỉnh; liên kết, dầm cầu trục, giàn, giằng, chịu lửa thép; sàn liên hợp…", "Các mục đợt 3 bộ Mỹ", ""),
 ]
 table(ws, ["Giai đoạn", "Thời gian", "Huy (TCVN)", "Đức (ACI, AISC)", "Nhân"], l, [14, 16, 55, 55, 30])
 
