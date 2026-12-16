@@ -46,7 +46,7 @@
 |---|---|---|---|
 | D-01 | Mục lục tiêu chuẩn `docs/tieu-chuan/ACI_AISC.md` (ACI 318-19, AISC 360-22) | Planned | Giai đoạn 0 |
 | D-09 | Viết `tools/kiem/kiem_ten_file.py`: kiểm tên file theo ISO 19650 và `00_ThongTin` | Planned | Giai đoạn 0 |
-| D-02 | ACI B01 dầm: tài liệu phương pháp (G0) | Planned | D-01 |
+| D-02 | ACI B01 dầm: tài liệu phương pháp (G0) | Implemented | D-01. 16/12: 6 file `docs/tinh-toan/ACI/B01_ACI_0x_*.md` (tổng quan, uốn, cắt, xoắn, võng, cấu tạo), 22 lựa chọn phương pháp L1–L22 chờ Nhân chốt |
 | D-03 | ACI B01 dầm: bảng tính `templates/ACI/B01_ACI_RCBeam.xlsx` từ `0001_CalcTemplate` (G1) | Planned | D-02 duyệt, H-10 |
 | D-04 | ACI B01 dầm: ≥ 3 ca kiểm + ca biên (G2) | Planned | D-03 |
 | D-05 | ACI C01 cột: tài liệu phương pháp, chọn cách tính nén uốn hai phương (G0) | Planned | D-02 |
@@ -61,7 +61,7 @@
 | B01 / TCVN | Chờ duyệt | Chưa | Chưa | Có bằng chứng sơ bộ | Chưa | Chưa | Bản 15. Đã đối chiếu DCE 3 bộ số, chưa có ca kiểm trong `tests/` |
 | C01 / TCVN | Chờ H-03 | Chưa | Chưa | Đang làm | Chưa | Chưa | Bản 5. Python độc lập khớp tài liệu (FS 0,985 vách C14) |
 | L04 / TCVN | Chưa | Chưa | Chưa | Chưa | Chưa | Chưa | Có bản nháp |
-| B01 / ACI | Chưa | | | | | | |
+| B01 / ACI | Chờ duyệt | Chưa | Chưa | Chưa | Chưa | Chưa | Tài liệu phương pháp b1 (D-02) |
 | C01 / ACI | Chưa | | | | | | |
 | M02 / AISC | Chưa | | | | | | |
 | M01, M03 / AISC | Chưa | | | | | | |
