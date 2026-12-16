@@ -8,7 +8,7 @@
 |---|---|---|
 | `main` | **Chỉ Nhân** (merge PR) | Luôn chạy được. Không push thẳng |
 | `huy/<mã>-<việc>` | Huy | Ví dụ `huy/C01-nhap-tay`, `huy/H01-sap-xep-templates` |
-| `duc/<mã>-<việc>` | Đức | Ví dụ `duc/ACI-D01-beam`, `duc/AISC-K02-flexure` |
+| `duc/<mã>-<việc>` | Đức | Ví dụ `duc/ACI-B01-beam`, `duc/AISC-M02-flexure` |
 | `nhan/<việc>` | Nhân | Quy định, kiến trúc |
 
 - Mỗi nhánh một việc trong `PhanCong.md`. Tạo nhánh từ `main` mới nhất.
@@ -35,6 +35,7 @@
 3. Log ca kiểm có trong PR, mọi ca khớp (QD03).
 4. Tài liệu phương pháp cập nhật cùng thay đổi công thức.
 5. Tiến độ ghi đúng mức bằng chứng (QD03 mục 5).
+6. Code không có ghi chú (AGENTS.md quy tắc 11); file sửa trong PR đã xóa hết ghi chú cũ.
 
 **Cách merge:** *Squash and merge*, tiêu đề PR theo mẫu commit. Mỗi PR thành một commit trên `main`.
 
@@ -42,7 +43,7 @@
 
 - Khi một bảng tính qua G5, Nhân gắn tag `<Số>-<Lần sửa>` (ví dụ `1101-C01`), trùng `BT_Rev` trong file. Trong quá trình phát triển, `BT_Rev` là `P01`, `P02`…; tag cũ `D01-TCVN-b15`, `C01-TCVN-b5` giữ làm lịch sử.
 - Trong `templates/<TC>/` chỉ giữ **một** file mỗi số. Bản cũ lấy từ tag (`git show <tag>:<đường dẫn>`).
-- File Excel là nhị phân, git không so khác được: PR thay bảng tính phải kèm **danh sách thay đổi** (sheet, ô, công thức) trong mô tả PR và kết quả so từng ô với bản trước (công cụ `tools/d01/xl_dump.py`).
+- File Excel là nhị phân, git không so khác được: PR thay bảng tính phải kèm **danh sách thay đổi** (sheet, ô, công thức) trong mô tả PR và kết quả so từng ô với bản trước (công cụ `tools/b01/xl_dump.py`).
 
 ## 5. Cài đặt GitHub (Nhân làm một lần)
 

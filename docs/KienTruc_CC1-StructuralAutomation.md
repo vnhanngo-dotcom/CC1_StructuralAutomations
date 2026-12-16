@@ -22,9 +22,9 @@
 |---|---|---|
 | Bê tông cốt thép | TCVN 5574:2018: dầm, cột–vách, sàn, móng, đài cọc; TCVN 10304:2025: sức chịu tải cọc | ACI 318-19: dầm, cột–vách, sàn, móng, đài cọc |
 | Kết cấu thép | TCVN 5575:2024 (v3) | AISC 360-22: kéo, nén, uốn, nén uốn; liên kết bu lông, hàn; bản đế |
-| Tải và tổ hợp | P04 theo TCVN 2737:2023 | ASCE 7 khi dự án yêu cầu |
+| Tải và tổ hợp | L04 theo TCVN 2737:2023 | ASCE 7 khi dự án yêu cầu |
 
-Danh mục đủ **76 bảng tính** theo luồng thiết kế (tải trọng → kiểm tra tổng thể → dầm, cột, sàn → móng, cọc → thép, cấu kiện khác), chia 3 đợt: sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng; sheet `LuongTinh` của file danh mục. **Đợt 1** (17 bảng tính) là phạm vi của lộ trình mục 9; đợt 2, đợt 3 làm sau bản đầu.
+Danh mục đủ **90 bảng tính** (gồm thép TCVN cho nhà công nghiệp) theo luồng thiết kế (tải trọng → kiểm tra tổng thể → dầm, cột, sàn → móng, cọc → thép, cấu kiện khác), chia 3 đợt: sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng; sheet `LuongTinh` của file danh mục. **Đợt 1** (17 bảng tính) là phạm vi của lộ trình mục 9; đợt 2, đợt 3 làm sau bản đầu.
 
 **Đầu vào của bảng tính:** bảng nội lực xuất từ ETABS (dán nguyên), kích thước, thép, vật liệu do kỹ sư nhập.
 
@@ -52,12 +52,12 @@ Mỗi bộ tiêu chuẩn là một gói độc lập gồm 4 phần:
 
 | Phần | Thư mục | Ví dụ |
 |---|---|---|
-| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `docs/tinh-toan/TCVN/D01_Dam_01_CongThuc_Uon.md` |
-| Bảng tính mẫu | `templates/<TC>/` | `templates/TCVN/XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx` |
+| Tài liệu phương pháp | `docs/tinh-toan/<TC>/` | `docs/tinh-toan/TCVN/B01_TCVN_01_CongThuc_Uon.md` |
+| Bảng tính mẫu | `templates/<TC>/` | `templates/TCVN/B01_TCVN_RCBeam.xlsx` |
 | Ca kiểm chuẩn | `tests/cases/<TC>/<Mã>/` | `tests/cases/TCVN/C01/C14_Tret_TangLung.json` |
-| Công cụ sinh, vá | `tools/<mã hoặc tc>/` | `tools/c01/`, `tools/d01/`, `tools/aci/` |
+| Công cụ sinh, vá | `tools/<mã hoặc tc>/` | `tools/c01/`, `tools/b01/`, `tools/aci/` |
 
-`<TC>` ∈ `TCVN`, `ACI`, `AISC`. Các gói **không dùng chung công thức**. Dùng chung: file khởi tạo `0001_MauBangTinh`, header, quy ước đơn vị và dấu, định dạng ca kiểm, công cụ kiểm (`tools/kiem/`), quy trình cổng.
+`<TC>` ∈ `TCVN`, `ACI`, `AISC`. Các gói **không dùng chung công thức**. Dùng chung: file khởi tạo `0001_CalcTemplate`, header, quy ước đơn vị và dấu, định dạng ca kiểm, công cụ kiểm (`tools/kiem/`), quy trình cổng.
 
 **Đơn vị:** mọi bộ nhập và hiển thị SI (kN, kN·m, mm, m, MPa, mm², cm²). Công thức Mỹ theo đơn vị Anh được đổi trong cột trung gian có ghi rõ.
 **Dấu:** nội lực nhập theo dấu ETABS (P âm là nén); bảng tính tự đổi dấu ở hàng có ghi rõ.
@@ -80,13 +80,28 @@ T3 = T2 trên cùng ca (gần như tuyệt đối); T3 so T1 trong khoảng lệ
 
 ---
 
-## 5. Đặt tên file theo ISO 19650
+## 5. Đặt tên file
+
+### 5.1. File mẫu trong thư viện (`templates/`)
+
+```
+<Mã>_<Bộ>_<MoTa>.xlsx        B01_TCVN_RCBeam.xlsx   B01_ACI_RCBeam.xlsx   C01_TCVN_RCColumnWall.xlsm
+```
+
+- **Mã**: chữ cái tiếng Anh của nhóm + hai chữ số (QD02): `L` tải trọng, `A` kiểm tra tổng thể, `B` dầm, `C` cột vách, `S` sàn, `F` móng cọc, `M` kết cấu thép, `X` cấu kiện khác.
+- **Bộ**: `TCVN`, `ACI`, `ASCE`, `AISC`.
+- **MoTa**: tiếng Anh, không khoảng trắng, không gạch ngang, viết hoa chữ đầu mỗi từ, ≤ 30 ký tự; **giống nhau ở mọi bộ**, nên hai bộ của cùng một mã chỉ khác phần `<Bộ>`.
+- Bảng chung không có mã (mẫu, thư viện): `<Số>_<MoTa>`, ví dụ `0001_CalcTemplate.xlsx`.
+
+### 5.2. File dự án theo ISO 19650 (làm sau, trong công cụ tự động)
+
+Khi chép mẫu sang dự án, công cụ tự động sẽ ghép tên ISO 19650 từ mã, bộ (đổi ra số 4 chữ số) và thông tin dự án. **Chưa làm**; hiện tại kỹ sư tự đặt khi cần.
 
 ISO 19650-2 không tự quy định mã; cấu trúc theo phụ lục quốc gia Anh bản 2021. Việt Nam chưa có tiêu chuẩn đặt tên riêng (QĐ 348/QĐ-BXD là hướng dẫn chung; TCVN chuyển dịch ISO 19650-2 đang ở dạng dự thảo).
 
 ```
 <Dự án>-<Đơn vị>-<Khối>-<Tầng>-<Loại>-<Bộ môn>-<Số>_<MoTa>.xlsx
-  XXX  -  CC1   -  XX  -  XX  -  CA  -   S    - 1101_DamBTCT.xlsx
+ DHIA  -  CC1   -  T1  -  ZZ  -  CA  -   S    - 1101_RCBeam.xlsx
 ```
 
 | Trường | Giá trị |
@@ -98,7 +113,7 @@ ISO 19650-2 không tự quy định mã; cấu trúc theo phụ lục quốc gia
 | Loại | `CA` bản tính; `SH` bảng danh mục |
 | Bộ môn | `S` kết cấu |
 | Số | 4 chữ số: nhóm (0 chung, 1 dầm, 2 cột vách, 3 sàn, 4 móng cọc, 5 thép, 6 tải trọng, 7 tổng thể, 8 cấu kiện khác) + bộ (0 chung, 1 TCVN, 2 ACI/ASCE, 3 AISC) + số của mã (QD02) |
-| `_MoTa` | Không phải trường ISO. Không dấu, không khoảng trắng, không gạch ngang, viết hoa chữ đầu mỗi từ, ≤ 30 ký tự; TCVN tiếng Việt, ACI/AISC tiếng Anh |
+| `_MoTa` | Không phải trường ISO. Giữ nguyên mô tả tiếng Anh của file mẫu (mục 5.1) |
 
 **Trạng thái và lần sửa không nằm trong tên**, ghi ở `00_ThongTin` (vùng tên `BT_TrangThai`, `BT_Rev`): trạng thái `S0` đang làm, `S3` gửi kiểm, `A1` phê duyệt; lần sửa `P01.01` đang làm, `P01` chia sẻ, `C01` phát hành.
 
@@ -127,11 +142,11 @@ Chưa qua G3 thì không dùng để nộp hồ sơ. Mức báo tiến độ: Pl
 
 | Bộ | Công cụ đối chiếu (có bản quyền) | Phần không có công cụ |
 |---|---|---|
-| TCVN | DCE Pro | Cọc M03: ví dụ tính tay đã công bố hoặc hồ sơ dự án cũ |
+| TCVN | DCE Pro | Cọc F03: ví dụ tính tay đã công bố hoặc hồ sơ dự án cũ |
 | ACI 318-19 | ETABS module thiết kế bê tông (dầm, cột, vách) | Sàn, móng, đài: ví dụ mẫu trong tài liệu ACI đã công bố |
-| AISC 360-22 | ETABS module thiết kế thép (cấu kiện) | Liên kết, bản đế (K04–K06): AISC Design Examples |
+| AISC 360-22 | ETABS module thiết kế thép (cấu kiện) | Liên kết, bản đế (M04–M06): AISC Design Examples |
 
-Không điều khiển tự động, không chép mã, template, macro của công cụ ngoài. Kết quả đối chiếu ghi vào ca kiểm có `nguon = "doi_chieu"` hoặc file `0002_MauDoiChieu`.
+Không điều khiển tự động, không chép mã, template, macro của công cụ ngoài. Kết quả đối chiếu ghi vào ca kiểm có `nguon = "doi_chieu"` hoặc file `0002_ComparisonTemplate`.
 
 ---
 
@@ -150,10 +165,10 @@ Mọi thứ Claude viết phải qua ca kiểm và PR được duyệt. Tài li�
 
 | Giai đoạn | Thời gian | Huy (TCVN) | Đức (ACI, AISC) | Nhân |
 |---|---|---|---|---|
-| **0 – Nền** | 16–31/12/2026 | Sắp xếp repo, đổi tên theo mục 5; `0001_MauBangTinh`; `chay_ca_kiem.ps1` | Mục lục tiêu chuẩn; cài công cụ; `kiem_ten_file.py` | Cài GitHub |
-| **1** | 01/2027 | 1101 D01, 2101 C01: nhập tay, đổi tên sheet, ca kiểm → **G2** | 1201 D01 ACI: G0 → **G1** | Duyệt tuần, duyệt G0 |
-| **2** | 02/2027 | 1101, 2101: đối chiếu DCE → **G3**; `0002_MauDoiChieu` | 1201 → **G2**; 2201 C01 ACI → G0, G1 | Chọn dự án back-test |
-| **3** | 03/2027 | 6104 P04; 3101 S01 → G1 | 2201 → G2; 5302 K02 AISC → G0, G1 | |
+| **0 – Nền** | 16–31/12/2026 | Sắp xếp repo, đổi tên theo mục 5; `0001_CalcTemplate`; `chay_ca_kiem.ps1` | Mục lục tiêu chuẩn; cài công cụ; `kiem_ten_file.py` | Cài GitHub |
+| **1** | 01/2027 | 1101 B01, 2101 C01: nhập tay, đổi tên sheet, ca kiểm → **G2** | 1201 B01 ACI: G0 → **G1** | Duyệt tuần, duyệt G0 |
+| **2** | 02/2027 | 1101, 2101: đối chiếu DCE → **G3**; `0002_ComparisonTemplate` | 1201 → **G2**; 2201 C01 ACI → G0, G1 | Chọn dự án back-test |
+| **3** | 03/2027 | 6104 L04; 3101 S01 → G1 | 2201 → G2; 5302 M02 AISC → G0, G1 | |
 | **4** | Quý 2/2027 | Back-test → **G4, G5**; 4101, 4102, 4103 | 5302 → G2, G3; 5301, 5303; 1201 → G3 | Phát hành bản đầu |
 
 Xem lại nhịp độ sau 3 tuần làm thật (giữa tháng 01/2027).
@@ -170,7 +185,7 @@ CC1_StructuralAutomations/
     XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx (danh mục)
     PhanCong.md  quy-dinh/  mau/  bao-cao-tuan/  tien-do/
     tinh-toan/<TC>/  doi-chieu/  tieu-chuan/  ui-standard/  archive/
-  templates/<TC>/     bảng tính mẫu, tên theo mục 5, một file mỗi số
+  templates/<TC>/     bảng tính mẫu, tên theo mục 5.1, một file mỗi mã
   templates/_nhap/    bản nháp chưa vào cổng
   tests/cases/<TC>/<Mã>/   ca kiểm JSON
   tools/              công cụ sinh, vá; tools/kiem/ dùng chung

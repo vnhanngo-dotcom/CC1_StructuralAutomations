@@ -27,6 +27,7 @@ Hướng dẫn cho người và coding agent (Claude Code, Codex…) khi làm vi
 8. **Màu CC1:** `#106B3C`, `#0A4F2C`, `#E8F5EE`, `#FF3100`, `#3B3838`, `#888884`, `#E0E0DC`, `#F8F8F6`… **Cấm** `#005BAC`, `#F5B82E`.
 9. **Không đưa lên git:** PDF và bản `.md` của tiêu chuẩn, file `~$*`, `.claude/settings.local.json`, `.env`, dữ liệu dự án chưa được phép.
 10. **Script PowerShell lưu UTF-8 có BOM.** Ghi ô Excel qua COM bằng hàm có kiểu (`Set-T [string]`, `Set-N [double]`, `Set-F`). Không sửa file đang mở trong Excel của người dùng; làm trên bản sao.
+11. **Không ghi chú (comment) trong code** — `.py`, `.ps1`, `.bas`, `.vba`, `.js`, `.cs`, phần script trong `.html`. Ghi chú không được kiểm, code đổi mà ghi chú không đổi thì người sau đọc sai. Tên hàm, tên biến phải tự nói ý nghĩa. Công thức, điều khoản tiêu chuẩn, lý do chọn cách tính ghi vào tài liệu phương pháp `docs/tinh-toan/<TC>/`; cách chạy ghi vào README; lý do thay đổi ghi vào commit, PR. Chỉ giữ dòng máy cần: shebang, `#requires`, `Option Explicit`, `Attribute VB_Name`. File đang có ghi chú: xóa ghi chú của file đó khi sửa nó. Không áp cho bảng tính Excel (ghi chú ô theo QD01).
 
 ## Khi sửa bảng tính Excel
 

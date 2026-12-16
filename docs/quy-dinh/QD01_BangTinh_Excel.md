@@ -8,8 +8,8 @@
 | Mục | Quy định |
 |---|---|
 | Định dạng | `.xlsx`. Chỉ dùng `.xlsm` khi có VBA đã được duyệt (mục 6) |
-| Tên file | Theo ISO 19650, kiến trúc mục 5: `XXX-CC1-XX-XX-CA-S-<Số>_<MoTa>.xlsx`, ví dụ `templates/TCVN/XXX-CC1-XX-XX-CA-S-1101_DamBTCT.xlsx`, `templates/ACI/XXX-CC1-XX-XX-CA-S-1201_RCBeam.xlsx`. Số và mô tả lấy đúng theo sheet `DanhMuc_TCVN` hoặc `DanhMuc_ACI_AISC` của file danh mục |
-| Dùng cho dự án | Đổi `XXX` thành mã dự án, `XX` thành khối, tầng: `DHIA-CC1-T1-ZZ-CA-S-1101_DamBTCT.xlsx` |
+| Tên file | Kiến trúc mục 5.1: `<Mã>_<Bộ>_<MoTa>.xlsx`, ví dụ `templates/TCVN/B01_TCVN_RCBeam.xlsx`, `templates/ACI/B01_ACI_RCBeam.xlsx`. Mã và mô tả lấy đúng theo sheet `DanhMuc_TCVN` hoặc `DanhMuc_ACI_AISC` của file danh mục |
+| Dùng cho dự án | Tên ISO 19650 (kiến trúc mục 5.2), sau này công cụ tự động ghép, ví dụ `DHIA-CC1-T1-ZZ-CA-S-1101_RCBeam.xlsx` |
 | Trạng thái, lần sửa | **Không** ghi vào tên file. Ghi ở `00_ThongTin`: `BT_TrangThai` (S0, S3, A1…), `BT_Rev` (P01.01, P01, C01…). File mẫu phát hành gắn git tag (QD04). Bản cũ lấy lại từ tag |
 | Bản nháp | Để ở `templates/_nhap/`, không qua cổng, không dùng cho dự án |
 | Liên kết ngoài | **Cấm** liên kết sang workbook khác. Hệ số được công cụ đẩy giá trị vào |
@@ -27,7 +27,7 @@
 | `TM_*` | Thuyết minh từng bước cho một cấu kiện, một tổ hợp (T2) | Công thức, chỉ lấy số từ `TT_*` |
 | `KT_*` | Bản ghi kiểm tay (cấu kiện, tổ hợp, lệch, người, ngày) | Người nhập |
 
-Sheet hiện có của D01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Report`…) đổi tên theo bảng này khi làm việc **H-06** (dùng Excel để đổi tên, mọi tham chiếu tự cập nhật). Bảng tính mới của ACI, AISC dùng tiền tố ngay từ đầu.
+Sheet hiện có của B01, C01 (`TinhDam`, `TinhCot`, `NoiLuc`, `KetQua`, `Report`…) đổi tên theo bảng này khi làm việc **H-06** (dùng Excel để đổi tên, mọi tham chiếu tự cập nhật). Bảng tính mới của ACI, AISC dùng tiền tố ngay từ đầu.
 
 ## 3. Header và định dạng
 

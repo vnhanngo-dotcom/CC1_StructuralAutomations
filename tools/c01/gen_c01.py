@@ -3,7 +3,7 @@ r"""Sinh spec.json cho bảng tính C01 bản cơ bản (một cặp nội lực
   python -I tools/c01/gen_c01.py <spec.json>
   powershell -File tools/c01/apply_c01.ps1 -SpecPath <spec.json> -Out <file.xlsx> -Logo docs/assets/cc1_logo_header.png
 
-Phương pháp: TCVN 5574:2018, 8.1.2.7 (mô hình biến dạng phi tuyến), xem docs/tinh-toan/C01_CotVach_02_BanCoBan.md.
+Phương pháp: TCVN 5574:2018, 8.1.2.7 (mô hình biến dạng phi tuyến), xem docs/tinh-toan/TCVN/C01_TCVN_02_BanCoBan.md.
 """
 import json
 import sys

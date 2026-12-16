@@ -1,6 +1,6 @@
 # QD03 — Cổng phát triển và kiểm tra bảng tính
 
-> Bản v2.1, 15/12/2026. Áp dụng cho từng cặp (mã, bộ tiêu chuẩn), ví dụ `C01 / TCVN`, `D01 / ACI`.
+> Bản v2.1, 15/12/2026. Áp dụng cho từng cặp (mã, bộ tiêu chuẩn), ví dụ `C01 / TCVN`, `B01 / ACI`.
 > Trạng thái cổng hiện tại của mọi bảng tính ghi ở `PhanCong.md` mục 3 và trên trang theo dõi tiến độ.
 
 ## 1. Cổng G0–G5

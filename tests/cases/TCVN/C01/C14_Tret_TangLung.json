@@ -19,7 +19,7 @@
     "goc_truc_trung_hoa_do": { "gia_tri": 89.17, "don_vi": "độ", "dung_sai": { "tuyet_doi": 0.3 }, "ghi_chu": "" },
     "x_mm": { "gia_tri": 123.0, "don_vi": "mm", "dung_sai": { "tuong_doi": 0.02 }, "ghi_chu": "" }
   },
-  "nguoi_lap": "Claude (từ tài liệu C01_CotVach_01_SoSanhPhuongAn.md và ndm_ref.py)",
+  "nguoi_lap": "Claude (từ tài liệu C01_TCVN_01_SoSanhPhuongAn.md và ndm_ref.py)",
   "ngay": "2026-12-15",
   "nguoi_kiem": "",
   "ghi_chu": "Ca mẫu cho định dạng. Giá trị mong đợi chỉ dùng chính thức sau khi Nhân chốt P1 (phương án C) và Huy kiểm lại."

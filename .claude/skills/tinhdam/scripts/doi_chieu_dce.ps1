@@ -3,7 +3,7 @@
     [string]$Fixture = '',
     [string[]]$Cases = @('mau', 'test2', 'tl')
 )
-# Đối chiếu bảng tính dầm D01 với kết quả DCE trên 3 bộ số (file mẫu, test 2, TL).
+# Đối chiếu bảng tính dầm B01 với kết quả DCE trên 3 bộ số (file mẫu, test 2, TL).
 # Làm trên BẢN SAO trong thư mục tạm: ghi đầu vào của từng bộ vào bản sao, cho Excel tính, rồi so.
 # File gốc không bị đụng tới. Tìm cột TinhDam theo tiêu đề (nhóm hàng 15, tên hàng 16, đơn vị hàng 17),
 # nên chạy được với mọi phiên bản dù cột bị chèn thêm.

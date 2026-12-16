@@ -1,6 +1,6 @@
 ---
 name: pdf-sang-md
-description: Dùng khi cần đổi file PDF sang Markdown (.md), ví dụ tiêu chuẩn, thuyết minh, báo cáo, catalogue. Chạy trên máy bằng MarkItDown; trang quét ảnh hoặc font cũ thì Claude đọc ảnh trang. Không dùng để số hóa bản vẽ kết cấu thành bảng dữ liệu (đó là skill so-hoa-ban-ve).
+description: Dùng khi cần đổi file PDF sang Markdown (.md), ví dụ tiêu chuẩn, thuyết minh, báo cáo, catalogue. Chạy trên máy bằng MarkItDown; trang quét ảnh hoặc font cũ thì Claude đọc ảnh trang. Không dùng để số hóa bản vẽ kết cấu thành bảng dữ liệu.
 ---
 
 # PDF sang Markdown

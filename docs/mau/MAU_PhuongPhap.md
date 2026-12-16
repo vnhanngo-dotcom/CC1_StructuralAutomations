@@ -2,7 +2,7 @@
 
 > Mẫu tài liệu phương pháp. Chép file này sang `docs/tinh-toan/<TC>/<Mã>_<TenNgan>_<nn>_<Phan>.md` rồi điền.
 > Trạng thái: **Nháp / Chờ duyệt G0 / Đã duyệt G0 ngày dd/mm/yyyy**. Người lập: … Người duyệt: Nhân.
-> Bảng tính: `templates/<TC>/<Mã>_<TC>_<TenNgan>.xlsx`, bản b<N>.
+> Bảng tính: `templates/<TC>/<Mã>_<Bộ>_<MoTa>.xlsx`, bản b<N>.
 
 ## 1. Phạm vi
 
