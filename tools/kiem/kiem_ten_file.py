@@ -41,7 +41,9 @@ THU_MUC_THEO_BO = {"TCVN": "TCVN", "ACI": "ACI", "AISC": "AISC"}
 THU_MUC_TIEU_CHUAN = {"TCVN", "ACI", "AISC", "ASCE"}
 DO_DAI_MOTA_TOI_DA = 30
 
-VUNG_BAT_BUOC = ("BT_Ma", "BT_Ten", "BT_TieuChuan", "BT_TrangThai", "BT_Rev", "BT_Ngay", "BT_NguoiLap", "DA_Ma")
+VUNG_DINH_DANH = ("BT_Ma", "BT_Ten", "BT_TieuChuan", "BT_TrangThai", "BT_Rev", "DA_Ma")
+VUNG_NGUOI_NHAP = ("BT_Ngay", "BT_NguoiLap", "DA_Ten")
+VUNG_BAT_BUOC = VUNG_DINH_DANH + VUNG_NGUOI_NHAP
 VUNG_ISO_CHO_H10 = {
     "donvi": "BT_DonVi",
     "khoi": "BT_Khoi",
@@ -73,6 +75,8 @@ class DanhMuc:
 class KetQuaFile:
     duong_dan: str
     dang_ten: str = ""
+    so: str = ""
+    thu_muc: str = ""
     van_de: list = field(default_factory=list)
 
     def them(self, muc, noi_dung):
@@ -132,6 +136,14 @@ def tieu_chuan_goc(tieu_chuan_danh_muc):
     phan_dau = tieu_chuan_danh_muc.split(",")[0].strip()
     khop = RE_TIEU_CHUAN_GOC.match(phan_dau)
     return khop.group(1) if khop else ""
+
+
+def chuan_hoa_tieu_chuan(chuoi):
+    return re.sub(r"\s+", " ", chuoi.replace("ASCE/SEI", "ASCE")).strip()
+
+
+def co_tieu_chuan(bt_tieu_chuan, goc):
+    return chuan_hoa_tieu_chuan(goc) in chuan_hoa_tieu_chuan(bt_tieu_chuan)
 
 
 def kiem_mota(kq, mota):
@@ -236,8 +248,15 @@ def kiem_ten_iso(kq, khop, danh_muc):
     }
 
 
-def gia_tri_vung_ten(wb, ten):
+def tim_vung_ten(wb, ten):
     vung = wb.defined_names.get(ten)
+    if vung is None and "00_ThongTin" in wb.sheetnames:
+        vung = getattr(wb["00_ThongTin"], "defined_names", {}).get(ten)
+    return vung
+
+
+def gia_tri_vung_ten(wb, ten):
+    vung = tim_vung_ten(wb, ten)
     if vung is None:
         return None, False
     dich = list(vung.destinations)
@@ -263,21 +282,30 @@ def kiem_thong_tin(kq, duong_dan, mong_doi):
             return
         gia_tri = {}
         thieu = []
+        o_trong = []
         for ten in VUNG_BAT_BUOC:
             v, co = gia_tri_vung_ten(wb, ten)
-            if co:
-                gia_tri[ten] = chu(v)
-            else:
+            if not co:
                 thieu.append(ten)
+            elif chu(v) == "":
+                o_trong.append(ten)
+            else:
+                gia_tri[ten] = chu(v)
         if thieu:
             kq.them(LOI, f"thiếu vùng tên trỏ một ô: {', '.join(thieu)} (QD01 mục 2–4)")
+        trong_dinh_danh = [t for t in o_trong if t in VUNG_DINH_DANH]
+        trong_nguoi_nhap = [t for t in o_trong if t in VUNG_NGUOI_NHAP]
+        if trong_dinh_danh:
+            kq.them(LOI, f"ô trống: {', '.join(trong_dinh_danh)} (QD01 mục 2)")
+        if trong_nguoi_nhap:
+            kq.them(CANH_BAO, f"ô trống: {', '.join(trong_nguoi_nhap)}, người lập nhập khi dùng (QD01 mục 2, mục 3)")
 
         muc = mong_doi["muc"]
         if "BT_Ma" in gia_tri and mong_doi["ma"] and gia_tri["BT_Ma"] != mong_doi["ma"]:
             kq.them(LOI, f"BT_Ma = '{gia_tri['BT_Ma']}', tên file là mã {mong_doi['ma']}")
         if "BT_TieuChuan" in gia_tri and muc is not None:
             goc = tieu_chuan_goc(muc.tieu_chuan)
-            if goc and goc not in gia_tri["BT_TieuChuan"]:
+            if goc and not co_tieu_chuan(gia_tri["BT_TieuChuan"], goc):
                 kq.them(LOI, f"BT_TieuChuan = '{gia_tri['BT_TieuChuan']}', danh mục ghi {goc} (QD02 mục 3)")
         if "BT_TrangThai" in gia_tri and not RE_TRANG_THAI.match(gia_tri["BT_TrangThai"]):
             kq.them(LOI, f"BT_TrangThai = '{gia_tri['BT_TrangThai']}', phải là S0, S1–S4, A1…, B1…, CR (kiến trúc mục 5.2)")
@@ -333,11 +361,26 @@ def kiem_file(duong_dan, danh_muc, chi_ten=False):
         kq.dang_ten = "khong_ro"
         kq.them(LOI, "tên không theo dạng <Mã>_<Bộ>_<MoTa>, <Số>_<MoTa> hay tên ISO 19650 <DuAn>-CC1-<Khoi>-<Tang>-<Loai>-S-<Số>_<MoTa> (kiến trúc mục 5)")
         return kq
+    kq.so = mong_doi["so"]
+    kq.thu_muc = str(duong_dan.resolve().parent)
     if duong_dan.suffix.lower() == ".xlsm":
         kq.them(CANH_BAO, "file .xlsm: chỉ dùng khi VBA đã được duyệt (QD01 mục 1, mục 6)")
     if not chi_ten:
         kiem_thong_tin(kq, duong_dan, mong_doi)
     return kq
+
+
+def kiem_trung_so(cac_kq):
+    nhom = {}
+    for kq in cac_kq:
+        if kq.dang_ten in ("mau", "chung") and kq.so:
+            nhom.setdefault((kq.thu_muc, kq.so), []).append(kq)
+    for (_, so), cung_so in nhom.items():
+        if len(cung_so) < 2:
+            continue
+        for kq in cung_so:
+            khac = [Path(x.duong_dan).name for x in cung_so if x is not kq]
+            kq.them(LOI, f"cùng thư mục có file khác cùng số {so}: {', '.join(khac)}; mỗi số chỉ giữ một file (QD04 mục 4)")
 
 
 def liet_ke_file(cac_duong_dan):
@@ -353,7 +396,13 @@ def liet_ke_file(cac_duong_dan):
                     ket_qua.append(f)
         else:
             raise LoiKhongChayDuoc(f"không thấy: {dd}")
-    return ket_qua
+    da_co = set()
+    khong_lap = []
+    for f in ket_qua:
+        if f.resolve() not in da_co:
+            da_co.add(f.resolve())
+            khong_lap.append(f)
+    return khong_lap
 
 
 def in_ket_qua(cac_kq, dang_json):
@@ -369,7 +418,7 @@ def in_ket_qua(cac_kq, dang_json):
         }, ensure_ascii=False, indent=2))
         return
     for kq in cac_kq:
-        nhan = "ĐẠT TÊN" if kq.so_loi == 0 else "CÓ LỖI"
+        nhan = "KHÔNG LỖI" if kq.so_loi == 0 else "CÓ LỖI"
         print(f"[{nhan}] {kq.duong_dan}")
         for muc, noi_dung in kq.van_de:
             print(f"    {'LỖI     ' if muc == LOI else 'CẢNH BÁO'}  {noi_dung}")
@@ -396,6 +445,7 @@ def main(argv=None):
         print("Không có file .xlsx, .xlsm nào để kiểm.", file=sys.stderr)
         return 2
     cac_kq = [kiem_file(f, danh_muc, tham_so.chi_ten) for f in cac_file]
+    kiem_trung_so(cac_kq)
     in_ket_qua(cac_kq, tham_so.json)
     return 1 if any(kq.so_loi for kq in cac_kq) else 0
 

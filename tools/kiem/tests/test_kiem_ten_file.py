@@ -31,6 +31,7 @@ THONG_TIN_DUNG = {
     "BT_Ngay": "16/12/2026",
     "BT_NguoiLap": "duc",
     "DA_Ma": "XXX",
+    "DA_Ten": "Thư viện bảng tính",
     "BT_DonVi": "CC1",
     "BT_Khoi": "XX",
     "BT_Tang": "XX",
@@ -211,6 +212,62 @@ class KiemTenFile(unittest.TestCase):
         tao_bang_tinh(thu_muc / "_nhap/L04_TCVN_LoadCombination_nhap.xlsx")
         (thu_muc / "ACI/ghi_chu.txt").write_text("x")
         self.assertEqual([f.name for f in k.liet_ke_file([thu_muc])], ["B01_ACI_RCBeam.xlsx"])
+
+    def test_thieu_da_ten(self):
+        thong_tin = {t: v for t, v in THONG_TIN_DUNG.items() if t != "DA_Ten"}
+        f = tao_bang_tinh(self.goc / "tt11/templates/ACI/B01_ACI_RCBeam.xlsx", thong_tin)
+        self.assertTrue(any("DA_Ten" in n for n in self.loi(k.kiem_file(f, self.danh_muc))))
+
+    def test_o_trong_dinh_danh_la_loi_nguoi_nhap_la_canh_bao(self):
+        thong_tin = dict(THONG_TIN_DUNG, BT_Ten=None, BT_Rev="  ", BT_NguoiLap=None, DA_Ten="")
+        f = tao_bang_tinh(self.goc / "tt12/templates/ACI/B01_ACI_RCBeam.xlsx", thong_tin)
+        kq = k.kiem_file(f, self.danh_muc)
+        loi = " | ".join(self.loi(kq))
+        canh_bao = " | ".join(n for m, n in kq.van_de if m == k.CANH_BAO)
+        self.assertIn("BT_Ten", loi)
+        self.assertIn("BT_Rev", loi)
+        self.assertNotIn("BT_NguoiLap", loi)
+        self.assertIn("BT_NguoiLap", canh_bao)
+        self.assertIn("DA_Ten", canh_bao)
+
+    def test_vung_ten_cap_sheet_thong_tin(self):
+        f = self.goc / "tt13/templates/ACI/B01_ACI_RCBeam.xlsx"
+        f.parent.mkdir(parents=True)
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "00_ThongTin"
+        for hang, (ten, gia_tri) in enumerate(THONG_TIN_DUNG.items(), 1):
+            ws.cell(hang, 3, gia_tri)
+            ws.defined_names[ten] = DefinedName(ten, attr_text=f"'00_ThongTin'!$C${hang}")
+        wb.save(f)
+        self.assertEqual(k.kiem_file(f, self.danh_muc).van_de, [])
+
+    def test_asce_sei_cung_la_asce(self):
+        for ghi in ("ASCE/SEI 7-22", "ASCE 7-22", "ASCE  7-22 §2.3"):
+            with self.subTest(ghi=ghi):
+                thong_tin = dict(THONG_TIN_DUNG, BT_Ma="L04", BT_TieuChuan=ghi, BT_So="6204")
+                f = tao_bang_tinh(self.goc / f"tt14/{len(ghi)}/templates/ACI/L04_ASCE_LoadCombination.xlsx", thong_tin)
+                self.assertEqual(self.loi(k.kiem_file(f, self.danh_muc)), [])
+        thong_tin = dict(THONG_TIN_DUNG, BT_Ma="L04", BT_TieuChuan="ASCE/SEI 7-16", BT_So="6204")
+        f = tao_bang_tinh(self.goc / "tt14/sai/templates/ACI/L04_ASCE_LoadCombination.xlsx", thong_tin)
+        self.assertTrue(any("BT_TieuChuan" in n for n in self.loi(k.kiem_file(f, self.danh_muc))))
+
+    def test_trung_so_trong_mot_thu_muc(self):
+        thu_muc = self.goc / "tt15/templates/ACI"
+        tao_bang_tinh(thu_muc / "B01_ACI_RCBeam.xlsx", THONG_TIN_DUNG)
+        tao_bang_tinh(thu_muc / "B01_ACI_RCBeam.xlsm", THONG_TIN_DUNG)
+        cac_kq = [k.kiem_file(f, self.danh_muc) for f in k.liet_ke_file([thu_muc, thu_muc])]
+        k.kiem_trung_so(cac_kq)
+        self.assertEqual(len(cac_kq), 2)
+        for kq in cac_kq:
+            self.assertTrue(any("cùng số 1201" in n for n in self.loi(kq)), kq.van_de)
+
+    def test_khong_bao_trung_so_khac_thu_muc(self):
+        tao_bang_tinh(self.goc / "tt16/a/B01_ACI_RCBeam.xlsx", THONG_TIN_DUNG)
+        tao_bang_tinh(self.goc / "tt16/b/B01_ACI_RCBeam.xlsx", THONG_TIN_DUNG)
+        cac_kq = [k.kiem_file(f, self.danh_muc) for f in k.liet_ke_file([self.goc / "tt16"])]
+        k.kiem_trung_so(cac_kq)
+        self.assertEqual([self.loi(kq) for kq in cac_kq], [[], []])
 
     def test_ma_thoat(self):
         dm = str(self.goc / "danh_muc.xlsx")
