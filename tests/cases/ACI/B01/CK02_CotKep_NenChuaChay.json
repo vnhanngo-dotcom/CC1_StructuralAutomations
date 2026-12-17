@@ -1,0 +1,399 @@
+{
+ "ma": "B01",
+ "tieu_chuan": "ACI 318-19 (Inch-Pound)",
+ "ten": "CK02_CotKep_NenChuaChay: Dầm 300x600 cốt kép 7Ø25 / 3Ø22, M dương: thép nén chưa chảy (fs' < fy)",
+ "nguon": "doc_lap",
+ "nguon_chi_tiet": "tools/aci/b01_ref.py theo tài liệu docs/tinh-toan/ACI/B01_ACI_00…05 bản b1, các lựa chọn đề xuất L1–L22; chương trình tự kiểm bằng tools/aci/kiem_b01_ref.py",
+ "ca_bien": true,
+ "tham_so_lua_chon": {
+  "L2": "A",
+  "L3": "A",
+  "L4": "A",
+  "L7": "C",
+  "L8": "B",
+  "L9": "C",
+  "L12": "A",
+  "L14": "A",
+  "L15": "A",
+  "L20": "A",
+  "L21": "A",
+  "L22": "A"
+ },
+ "dau_vao": {
+  "vat_lieu": {
+   "fc_MPa": 28,
+   "fy_MPa": 420,
+   "fyt_MPa": 420
+  },
+  "tiet_dien": {
+   "b_mm": 300,
+   "h_mm": 600,
+   "c_tren_mm": 40,
+   "c_duoi_mm": 40,
+   "c_ben_mm": 40,
+   "s_lop_mm": 30,
+   "L_m": 6.0
+  },
+  "cot_thep": {
+   "_quy_uoc": "[số thanh, đường kính mm] theo lớp, lớp 1 sát mép",
+   "tren": [
+    [
+     3,
+     22
+    ]
+   ],
+   "duoi": [
+    [
+     4,
+     25
+    ],
+    [
+     3,
+     25
+    ]
+   ],
+   "dai": {
+    "n_nhanh": 2,
+    "d_mm": 10,
+    "s_mm": 150
+   }
+  },
+  "noi_luc": {
+   "_quy_uoc": "kN, kN·m; dấu ETABS: M3 < 0 thép trên kéo, P < 0 nén; vong: [Start, Mid, End] M3 tải sử dụng",
+   "M3_am_kNm": -100,
+   "M3_duong_kNm": 420,
+   "V2_kN": 250,
+   "T_kNm": 0,
+   "P_kN": 0
+  },
+  "tham_so": {
+   "xi": 2.0,
+   "k_gioi_han": 480,
+   "d_agg_mm": 20,
+   "moi_truong": "khong",
+   "d_gia_dinh_mm": 20
+  }
+ },
+ "ket_qua": {
+  "am_c_mm": {
+   "gia_tri": 87.4304,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
+  },
+  "am_eps_t": {
+   "gia_tri": 0.0154947,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 18"
+  },
+  "am_phi": {
+   "gia_tri": 0.9,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "am_fs_nen_MPa": {
+   "gia_tri": 9.32372,
+   "don_vi": "MPa",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Ứng suất thép nén, 0 khi bỏ thép nén"
+  },
+  "am_phiMn_kNm": {
+   "gia_tri": 218.583,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§9.5.1.1(a)"
+  },
+  "am_FS_M": {
+   "gia_tri": 2.18583,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "φMn/|Mu| (L5)"
+  },
+  "am_As_req_mm2": {
+   "gia_tri": 504.717,
+   "don_vi": "mm²",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Một lớp thép kéo, tham khảo"
+  },
+  "am_As_min_mm2": {
+   "gia_tri": 530.896,
+   "don_vi": "mm²",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§9.6.1.2"
+  },
+  "duong_c_mm": {
+   "gia_tri": 170.492,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
+  },
+  "duong_eps_t": {
+   "gia_tri": 0.00645793,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 18"
+  },
+  "duong_phi": {
+   "gia_tri": 0.9,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "duong_fs_nen_MPa": {
+   "gia_tri": 385.227,
+   "don_vi": "MPa",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Ứng suất thép nén, 0 khi bỏ thép nén"
+  },
+  "duong_phiMn_kNm": {
+   "gia_tri": 577.896,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§9.5.1.1(a)"
+  },
+  "duong_FS_M": {
+   "gia_tri": 1.37594,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "φMn/|Mu| (L5)"
+  },
+  "duong_As_req_mm2": {
+   "gia_tri": 2527.63,
+   "don_vi": "mm²",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Một lớp thép kéo, tham khảo"
+  },
+  "duong_As_min_mm2": {
+   "gia_tri": 506.202,
+   "don_vi": "mm²",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§9.6.1.2"
+  },
+  "d_cat_mm": {
+   "gia_tri": 513.929,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "rho_w": {
+   "gia_tri": 0.00739661,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "lambda_s": {
+   "gia_tri": 0.813339,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.5.5.1.3)"
+  },
+  "Vc_kN": {
+   "gia_tri": 135.485,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 22.5.5.1 (L7)"
+  },
+  "Vs_kN": {
+   "gia_tri": 222.639,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "phiVn_kN": {
+   "gia_tri": 268.593,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§22.5.1.1"
+  },
+  "FS_V": {
+   "gia_tri": 1.07437,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "Av_s_req_mm2_mm": {
+   "gia_tri": 0.93059,
+   "don_vi": "mm²/mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "s_max_doc_mm": {
+   "gia_tri": 256.964,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
+  },
+  "phiTth_kNm": {
+   "gia_tri": 5.93161,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "am_loai": {
+   "gia_tri": "keo",
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "am_KT_tc": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "am_KT_Asmin": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "am_nhan_As": {
+   "gia_tri": "",
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "duong_loai": {
+   "gia_tri": "keo",
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "duong_KT_tc": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "duong_KT_Asmin": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "duong_nhan_As": {
+   "gia_tri": "",
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_Avmin": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "Can_Avmin": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_tiet_dien_V": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_s": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "Can_xoan": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_cover": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_s_ho": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_nut": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "Can_gia": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "vuot_pham_vi_P": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  }
+ },
+ "nguoi_lap": "Claude (chạy tools/aci/b01_ref.py)",
+ "ngay": "2026-12-16",
+ "nguoi_kiem": "",
+ "ghi_chu": "NHÁP. Giá trị mong đợi chỉ dùng chính thức sau khi Nhân chốt G0 cho D-02 (lựa chọn L1–L22) và Đức kiểm lại; ca nào Đức tính tay lại thì đổi nguon thành tinh_tay."
+}

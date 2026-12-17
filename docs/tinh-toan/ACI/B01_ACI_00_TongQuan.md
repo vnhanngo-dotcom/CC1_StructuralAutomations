@@ -15,6 +15,7 @@
 | 3 | `B01_ACI_03_Xoan.md` | Xoắn ngưỡng, cốt đai và cốt dọc chịu xoắn, giới hạn tiết diện |
 | 4 | `B01_ACI_04_Vong.md` | Độ võng tức thời và dài hạn, Ie, giới hạn Bảng 24.2.2 |
 | 5 | `B01_ACI_05_CauTao.md` | Phân bố cốt thép chống nứt, khoảng hở, lớp bảo vệ, thép giá, thép nén |
+| 6 | `B01_ACI_06_SoLieuLuaChon.md` | Phụ lục G0: kết quả 7 ca kiểm nháp theo từng phương án L, sinh bằng `tools/aci/bang_lua_chon_b01.py` |
 
 ## 1. Phạm vi
 
