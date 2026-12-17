@@ -15,11 +15,11 @@
 
 | Ký hiệu | Ý nghĩa | Đơn vị nhập | Đơn vị trong công thức |
 |---|---|---|---|
-| `L` | Nhịp tính võng, lấy Length của phần tử ETABS (`FRAME ASSIGNMENTS SUMMARY`) | m | in |
-| `MA_TT`, `MC_TT`, `MB_TT` | M3 do tải sử dụng toàn phần (D + L) tại Start, Mid, End, dấu ETABS | kN·m | lb·in |
-| `MA_DH`, `MC_DH`, `MB_DH` | Như trên do tải sử dụng dài hạn | kN·m | lb·in |
-| `As`, `d` | Thép dưới và chiều cao làm việc của mặt cắt Mid (thép dưới kéo) | mm², mm | in², in |
-| `As'`, `d'` | Thép trên của mặt cắt Mid | mm², mm | in², in |
+| `L` | Nhịp tính võng, lấy Length của phần tử ETABS (`FRAME ASSIGNMENTS SUMMARY`) | m | mm |
+| `MA_TT`, `MC_TT`, `MB_TT` | M3 do tải sử dụng toàn phần (D + L) tại Start, Mid, End, dấu ETABS | kN·m | N·mm |
+| `MA_DH`, `MC_DH`, `MB_DH` | Như trên do tải sử dụng dài hạn | kN·m | N·mm |
+| `As`, `d` | Thép dưới và chiều cao làm việc của mặt cắt Mid (thép dưới kéo) | mm², mm | mm², mm |
+| `As'`, `d'` | Thép trên của mặt cắt Mid | mm², mm | mm², mm |
 | `xi` | Hệ số thời gian của tải dài hạn | — | tham số, mặc định 2,0 |
 | `k_gioi_han` | Mẫu số giới hạn võng sau khi lắp phần tử không kết cấu | — | tham số 480 hoặc 240 |
 
@@ -29,11 +29,11 @@ MC là mô men dương lớn nhất ở vùng Mid; MA, MB là M3 tại station �
 
 ### 3.1. Đặc trưng tiết diện
 
-| Bước | Đại lượng | Công thức (lb, in, psi) | Điều khoản | Trang |
+| Bước | Đại lượng | Công thức (N, mm, MPa) | Điều khoản | Trang |
 |---|---|---|---|---|
-| 1 | `Ec` | `57 000·√f'c` | (19.2.2.1.b), §24.2.3.4 | 358, 459 |
+| 1 | `Ec` | `4700·√f'c` | (19.2.2.1.b), §24.2.3.4 | 358, 459 |
 | 2 | `n` | `Es/Ec` | | |
-| 3 | `fr` | `7,5·lambda·√f'c` | (19.2.3.1) | 358 |
+| 3 | `fr` | `0,62·lambda·√f'c` | (19.2.3.1) | 358 |
 | 4 | `Ig`, `yt` | `b·h³/12` (tiết diện bê tông nguyên, bỏ qua thép); `h/2` | §24.2.3.5 | 459 |
 | 5 | `Mcr` | `fr·Ig/yt` | (24.2.3.5) | 459 |
 | 6 | `kd` | Trục trung hòa tiết diện nứt quy đổi, nghiệm dương của `(b/2)·kd² + [(n − 1)·As' + n·As]·kd − [(n − 1)·As'·d' + n·As·d] = 0`. Nếu `kd ≤ d'` thì bỏ As', giải lại với `As' = 0` | Cơ học tiết diện đàn hồi, §24.2.3.1 | 458 |
@@ -104,3 +104,4 @@ Dùng L15, L16, L21, L22 ở `B01_ACI_00_TongQuan.md` mục 4.
 | Bản | Ngày | Người | Thay đổi |
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
+| b2 | 17/12/2026 | Đức | Chuyển công thức sang bản hệ SI ACI 318M-19 (L1 = B) |

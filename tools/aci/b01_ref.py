@@ -3,13 +3,11 @@ import math
 import sys
 from pathlib import Path
 
-IN = 25.4
-PSI = 0.006894757
-LB = 0.0044482216
-LBIN = 0.00011298483
-ES = 29000000.0
+KN = 1000.0
+KNM = 1000000.0
+ES = 200000.0
 ECU = 0.003
-NO3, NO4, NO5, NO10 = 9.5 / IN, 12.7 / IN, 15.9 / IN, 32.3 / IN
+NO10, NO13, NO16, NO32 = 9.5, 12.7, 15.9, 32.3
 
 MAC_DINH = {"L2": "A", "L3": "A", "L4": "A", "L7": "C", "L8": "B", "L9": "C", "L12": "A",
             "L14": "A", "L15": "A", "L20": "A", "L21": "A", "L22": "A"}
@@ -36,11 +34,11 @@ def tong(lops):
 
 
 def beta1(fc):
-    if fc <= 4000:
+    if fc <= 28:
         return 0.85
-    if fc >= 8000:
+    if fc >= 55:
         return 0.65
-    return 0.85 - 0.05 * (fc - 4000) / 1000
+    return 0.85 - 0.05 * (fc - 28) / 7
 
 
 def chia_doi(f, a, b, n=200):
@@ -59,21 +57,21 @@ def doc_dau_vao(dv):
     vl, td, ct, nl = dv["vat_lieu"], dv["tiet_dien"], dv["cot_thep"], dv["noi_luc"]
     ts = dv.get("tham_so", {})
     g = {
-        "fc": vl["fc_MPa"] / PSI, "fy": vl["fy_MPa"] / PSI, "fyt": vl["fyt_MPa"] / PSI,
-        "b": td["b_mm"] / IN, "h": td["h_mm"] / IN,
-        "c_tren": td["c_tren_mm"] / IN, "c_duoi": td["c_duoi_mm"] / IN, "c_ben": td["c_ben_mm"] / IN,
-        "s_lop": td["s_lop_mm"] / IN, "L": td.get("L_m", 0) * 1000 / IN,
-        "tren": [(n, d / IN) for n, d in ct["tren"]], "duoi": [(n, d / IN) for n, d in ct["duoi"]],
-        "n_nhanh": ct["dai"]["n_nhanh"], "dw": ct["dai"]["d_mm"] / IN, "s": ct["dai"]["s_mm"] / IN,
+        "fc": vl["fc_MPa"], "fy": vl["fy_MPa"], "fyt": vl["fyt_MPa"],
+        "b": td["b_mm"], "h": td["h_mm"],
+        "c_tren": td["c_tren_mm"], "c_duoi": td["c_duoi_mm"], "c_ben": td["c_ben_mm"],
+        "s_lop": td["s_lop_mm"], "L": td.get("L_m", 0) * 1000,
+        "tren": [(n, d) for n, d in ct["tren"]], "duoi": [(n, d) for n, d in ct["duoi"]],
+        "n_nhanh": ct["dai"]["n_nhanh"], "dw": ct["dai"]["d_mm"], "s": ct["dai"]["s_mm"],
         "dai_kin": ct["dai"].get("kin", True),
-        "n_gia": ct.get("gia", {}).get("n_moi_ben", 0), "d_gia": ct.get("gia", {}).get("d_mm", 0) / IN,
-        "M_am": nl.get("M3_am_kNm", 0) / LBIN, "M_duong": nl.get("M3_duong_kNm", 0) / LBIN,
-        "Vu": abs(nl.get("V2_kN", 0)) / LB, "Tu": abs(nl.get("T_kNm", 0)) / LBIN, "P": nl.get("P_kN", 0) / LB,
-        "vong": {k: [m / LBIN for m in v] for k, v in nl.get("vong", {}).items() if not k.startswith("_")},
+        "n_gia": ct.get("gia", {}).get("n_moi_ben", 0), "d_gia": ct.get("gia", {}).get("d_mm", 0),
+        "M_am": nl.get("M3_am_kNm", 0) * KNM, "M_duong": nl.get("M3_duong_kNm", 0) * KNM,
+        "Vu": abs(nl.get("V2_kN", 0)) * KN, "Tu": abs(nl.get("T_kNm", 0)) * KNM, "P": nl.get("P_kN", 0) * KN,
+        "vong": {k: [m * KNM for m in v] for k, v in nl.get("vong", {}).items() if not k.startswith("_")},
         "xi": ts.get("xi", 2.0), "k_gioi_han": ts.get("k_gioi_han", 480),
-        "d_agg": ts.get("d_agg_mm", 20) / IN, "moi_truong": ts.get("moi_truong", "khong"),
-        "L_giang": ts.get("L_giang_m", td.get("L_m", 0)) * 1000 / IN,
-        "d_gia_dinh": ts.get("d_gia_dinh_mm", 20) / IN,
+        "d_agg": ts.get("d_agg_mm", 20), "moi_truong": ts.get("moi_truong", "khong"),
+        "L_giang": ts.get("L_giang_m", td.get("L_m", 0)) * 1000,
+        "d_gia_dinh": ts.get("d_gia_dinh_mm", 20),
     }
     g["tren_l"] = lop_thep(g["tren"], g["c_tren"], g["dw"], g["s_lop"])
     g["duoi_l"] = lop_thep(g["duoi"], g["c_duoi"], g["dw"], g["s_lop"])
@@ -90,7 +88,7 @@ def uon(g, hang, lc):
     keo, c_keo, nen, _ = phia(g, hang)
     Mu = g["M_am"] if hang == "am" else g["M_duong"]
     fc, b, h = g["fc"], g["b"], g["h"]
-    fy = min(g["fy"], 100000.0)
+    fy = min(g["fy"], 690.0)
     b1 = beta1(fc)
     eps_ty = fy / ES if lc["L4"] == "A" else 0.002
     As, yb = tong(keo)
@@ -138,8 +136,8 @@ def uon(g, hang, lc):
         rho_req = 0.85 * fc / fy * (1 - math.sqrt(can))
         nhan_As = "CAN THEP NEN" if rho_req > rho_tc else ""
     As_req = rho_req * b * d if rho_req is not None and not nhan_As else None
-    fy_min = min(g["fy"], 80000.0)
-    As_min = max(3 * math.sqrt(fc) * b * d / fy_min, 200 * b * d / fy_min)
+    fy_min = min(g["fy"], 550.0)
+    As_min = max(0.25 * math.sqrt(fc) * b * d / fy_min, 1.4 * b * d / fy_min)
     if Mu == 0:
         KT_Asmin = True
     else:
@@ -164,56 +162,56 @@ def cat(g, U, lc):
         hang = "am" if lc["L8"] == "A_am" else "duong"
         d = U[hang]["d"]
         rho_w = U[hang]["As"] / (bw * d)
-    fyt = min(g["fyt"], 60000.0)
+    fyt = min(g["fyt"], 420.0)
     Av = g["n_nhanh"] * dien_tich(g["dw"])
     s = g["s"]
-    Av_min_s = max(0.75 * math.sqrt(fc) * bw / fyt, 50 * bw / fyt)
+    Av_min_s = max(0.062 * math.sqrt(fc) * bw / fyt, 0.35 * bw / fyt)
     KT_Avmin = Av / s >= Av_min_s
-    sq = math.sqrt(fc) if KT_Avmin else min(math.sqrt(fc), 100.0)
+    sq = math.sqrt(fc) if KT_Avmin else min(math.sqrt(fc), 8.3)
     Nu = -g["P"]
     Nu_tinh = {"A": 0.0, "B": Nu, "C": min(Nu, 0.0)}[lc["L9"]]
     tn = min(Nu_tinh / (6 * Ag), 0.05 * fc)
-    lam_s = min(1.0, math.sqrt(2 / (1 + d / 10)))
-    Vc_a = (2 * sq + tn) * bw * d
-    Vc_b = (8 * rho_w ** (1 / 3) * sq + tn) * bw * d
-    Vc_c = (8 * lam_s * rho_w ** (1 / 3) * sq + tn) * bw * d
+    lam_s = min(1.0, math.sqrt(2 / (1 + 0.004 * d)))
+    Vc_a = (0.17 * sq + tn) * bw * d
+    Vc_b = (0.66 * rho_w ** (1 / 3) * sq + tn) * bw * d
+    Vc_c = (0.66 * lam_s * rho_w ** (1 / 3) * sq + tn) * bw * d
     if KT_Avmin:
         Vc = {"A": Vc_a, "B": Vc_b, "C": max(Vc_a, Vc_b)}[lc["L7"]]
     else:
         Vc = Vc_c
-    Vc = min(max(Vc, 0.0), 5 * sq * bw * d)
+    Vc = min(max(Vc, 0.0), 0.42 * sq * bw * d)
     Vs = Av * fyt * d / s
     phi = 0.75
     phiVn = phi * (Vc + Vs)
     Vu = g["Vu"]
     Vs_req = max(0.0, Vu / phi - Vc)
-    Can_Avmin = Vu > phi * math.sqrt(fc) * bw * d
+    Can_Avmin = Vu > 0.083 * phi * math.sqrt(fc) * bw * d
     Av_s_req = max(Vs_req / (fyt * d), Av_min_s if Can_Avmin else 0.0)
-    lon = Vs_req > 4 * math.sqrt(fc) * bw * d
-    s_max_doc = min(d / 4, 12.0) if lon else min(d / 2, 24.0)
-    s_max_ngang = min(d / 2, 12.0) if lon else min(d, 24.0)
+    lon = Vs_req > 0.33 * math.sqrt(fc) * bw * d
+    s_max_doc = min(d / 4, 300.0) if lon else min(d / 2, 600.0)
+    s_max_ngang = min(d / 2, 300.0) if lon else min(d, 600.0)
     s_ngang = (b - 2 * g["c_ben"] - g["dw"]) / (g["n_nhanh"] - 1) if g["n_nhanh"] > 1 else 0.0
     return {"d": d, "rho_w": rho_w, "fyt_tinh": fyt, "Av": Av, "Av_s": Av / s, "Av_min_s": Av_min_s,
             "KT_Avmin": KT_Avmin, "sqrt_fc": sq, "Nu_tinh": Nu_tinh, "lambda_s": lam_s, "Vc_a": Vc_a, "Vc_b": Vc_b,
             "Vc_c": Vc_c, "Vc": Vc, "Vs": Vs, "phiVn": phiVn, "FS_V": phiVn / Vu if Vu else None,
-            "KT_tiet_dien": Vu <= phi * (Vc + 8 * math.sqrt(fc) * bw * d), "Can_Avmin": Can_Avmin,
+            "KT_tiet_dien": Vu <= phi * (Vc + 0.66 * math.sqrt(fc) * bw * d), "Can_Avmin": Can_Avmin,
             "Vs_req": Vs_req, "Av_s_req": Av_s_req, "s_max_doc": s_max_doc, "s_ngang": s_ngang,
             "s_max_ngang": s_max_ngang, "KT_s": s <= s_max_doc and s_ngang <= s_max_ngang,
-            "phiVn1": 0.75 * (2 * math.sqrt(fc) * bw * d + Av * fyt * d / s)}
+            "phiVn1": 0.75 * (0.17 * math.sqrt(fc) * bw * d + Av * fyt * d / s)}
 
 
 def xoan(g, U, V, lc):
     fc, b, h = g["fc"], g["b"], g["h"]
     bw, Ag = b, b * h
     Acp, pcp = b * h, 2 * (b + h)
-    sq = min(math.sqrt(fc), 100.0)
+    sq = min(math.sqrt(fc), 8.3)
     Nu_tinh = V["Nu_tinh"]
-    kN = math.sqrt(1 + Nu_tinh / (4 * Ag * sq)) if Nu_tinh else 1.0
-    Tth = sq * Acp ** 2 / pcp * kN
+    kN = math.sqrt(1 + Nu_tinh / (0.33 * Ag * sq)) if Nu_tinh else 1.0
+    Tth = 0.083 * sq * Acp ** 2 / pcp * kN
     phi = 0.75
     Tu = g["Tu"]
     r = {"Acp": Acp, "pcp": pcp, "k_N": kN, "Tth": Tth, "phiTth": phi * Tth, "Can_xoan": Tu >= phi * Tth}
-    Tcr = 4 * sq * Acp ** 2 / pcp * kN
+    Tcr = 0.33 * sq * Acp ** 2 / pcp * kN
     Tu_tk = min(Tu, phi * Tcr) if lc["L12"] == "B" else Tu
     dw, s = g["dw"], g["s"]
     x1 = b - 2 * g["c_ben"] - dw
@@ -222,16 +220,16 @@ def xoan(g, U, V, lc):
     Ao = 0.85 * Aoh
     d = V["d"]
     trai = math.sqrt((g["Vu"] / (bw * d)) ** 2 + (Tu_tk * ph / (1.7 * Aoh ** 2)) ** 2)
-    phai = phi * (V["Vc"] / (bw * d) + 8 * math.sqrt(fc))
-    fyt_T, fy_T = min(g["fyt"], 60000.0), min(g["fy"], 60000.0)
+    phai = phi * (V["Vc"] / (bw * d) + 0.66 * math.sqrt(fc))
+    fyt_T, fy_T = min(g["fyt"], 420.0), min(g["fy"], 420.0)
     At_s = Tu_tk / (phi * 2 * Ao * fyt_T)
     Av_s_V = V["Vs_req"] / (V["fyt_tinh"] * d)
     mot_nhanh = At_s + Av_s_V / g["n_nhanh"]
     Ab = dien_tich(dw)
-    dai_min = max(0.75 * math.sqrt(fc) * bw / fyt_T, 50 * bw / fyt_T)
+    dai_min = max(0.062 * math.sqrt(fc) * bw / fyt_T, 0.35 * bw / fyt_T)
     Al_req = Tu_tk * ph / (phi * 2 * Ao * fy_T)
-    Al_min = min(5 * math.sqrt(fc) * Acp / fy_T - At_s * ph * fyt_T / fy_T,
-                 5 * math.sqrt(fc) * Acp / fy_T - (25 * bw / fyt_T) * ph * fyt_T / fy_T)
+    Al_min = min(0.42 * math.sqrt(fc) * Acp / fy_T - At_s * ph * fyt_T / fy_T,
+                 0.42 * math.sqrt(fc) * Acp / fy_T - (0.175 * bw / fyt_T) * ph * fyt_T / fy_T)
     Al_can = max(Al_req, Al_min)
     As_ben = 2 * g["n_gia"] * dien_tich(g["d_gia"])
     if lc["L14"] == "A":
@@ -250,11 +248,11 @@ def xoan(g, U, V, lc):
     r.update({"Tcr": Tcr, "Tu_tk": Tu_tk, "x1": x1, "y1": y1, "Aoh": Aoh, "ph": ph, "Ao": Ao,
               "v_trai": trai, "v_phai": phai, "KT_tiet_dien_T": trai <= phai, "At_s_req": At_s,
               "Av_s_V": Av_s_V, "Can_mot_nhanh": mot_nhanh, "FS_dai_TV": (Ab / s) / mot_nhanh if mot_nhanh else None,
-              "KT_dai_min_T": g["n_nhanh"] * Ab / s >= dai_min, "s_max_T": min(ph / 8, 12.0),
-              "KT_s_T": s <= min(ph / 8, 12.0), "Al_req": Al_req, "Al_min": Al_min, "Al_can": Al_can,
+              "KT_dai_min_T": g["n_nhanh"] * Ab / s >= dai_min, "s_max_T": min(ph / 8, 300.0),
+              "KT_s_T": s <= min(ph / 8, 300.0), "Al_req": Al_req, "Al_min": Al_min, "Al_can": Al_can,
               "As_ben": As_ben, "Al_prov": Al_prov, "FS_Al": Al_prov / Al_can if Al_prov is not None and Al_can > 0 else None,
               "s_doc_cao": s_doc_cao, "s_doc_rong": s_doc_rong,
-              "KT_cau_tao_doc": s_doc_cao <= 12 and s_doc_rong <= 12 and d_nho >= max(0.042 * s, 0.375),
+              "KT_cau_tao_doc": s_doc_cao <= 300 and s_doc_rong <= 300 and d_nho >= max(0.042 * s, 10.0),
               "Dai_kin": g["dai_kin"]})
     return r
 
@@ -284,9 +282,9 @@ def vong(g, lc):
     if "TT" not in g["vong"]:
         return None
     fc, b, h, L = g["fc"], g["b"], g["h"], g["L"]
-    Ec = 57000 * math.sqrt(fc)
+    Ec = 4700 * math.sqrt(fc)
     n = ES / Ec
-    fr = 7.5 * math.sqrt(fc)
+    fr = 0.62 * math.sqrt(fc)
     Ig, yt = b * h ** 3 / 12, h / 2
     Mcr = fr * Ig / yt
     As, yb = tong(g["duoi_l"])
@@ -329,10 +327,10 @@ def vong(g, lc):
 
 def cover_yc(moi_truong, d):
     if moi_truong == "dat":
-        return 3.0
+        return 75.0
     if moi_truong == "ngoai_troi":
-        return 1.5 if d <= NO5 + 1e-9 else 2.0
-    return 1.5
+        return 40.0 if d <= NO16 + 1e-9 else 50.0
+    return 40.0
 
 
 def cau_tao(g, U):
@@ -349,7 +347,7 @@ def cau_tao(g, U):
         for i, (n, d) in enumerate(g[ten]):
             if n > 1:
                 sh = (b - 2 * g["c_ben"] - 2 * dw - n * d) / (n - 1)
-                s_ho[f"{ten}_{i + 1}"] = (sh, sh >= max(1.0, d, 4 / 3 * g["d_agg"]))
+                s_ho[f"{ten}_{i + 1}"] = (sh, sh >= max(25.0, d, 4 / 3 * g["d_agg"]))
     nut = {}
     fs = 2 / 3 * g["fy"]
     for hang in ("am", "duong"):
@@ -357,15 +355,15 @@ def cau_tao(g, U):
         if U[hang]["Mu"] == 0 or not keo:
             continue
         cc = c_keo + dw
-        smax = min(15 * (40000 / fs) - 2.5 * cc, 12 * (40000 / fs))
+        smax = min(380 * (280 / fs) - 2.5 * cc, 300 * (280 / fs))
         n1, d1 = keo[0][0], keo[0][1]
         s1 = (b - 2 * g["c_ben"] - 2 * dw - d1) / (n1 - 1) if n1 > 1 else b
         nut[hang] = {"fs": fs, "cc": cc, "s_max_nut": smax, "s_lop1": s1, "KT_nut": s1 <= smax}
-    can_gia = g["h"] > 36.0
+    can_gia = g["h"] > 900.0
     gia = None
     if can_gia:
         cc = g["c_ben"] + dw
-        smax = min(15 * (40000 / fs) - 2.5 * cc, 12 * (40000 / fs))
+        smax = min(380 * (280 / fs) - 2.5 * cc, 300 * (280 / fs))
         sg = (g["h"] - g["c_tren"] - g["c_duoi"] - 2 * dw) / (g["n_gia"] + 1) if g["n_gia"] else None
         gia = {"s_gia": sg, "s_max": smax, "KT_gia": sg is not None and sg <= smax}
     dai_nen = {}
@@ -375,10 +373,10 @@ def cau_tao(g, U):
             _, _, nen, _ = phia(g, hang)
             d_doc = min(d for _, d, _ in nen)
             d_max = max(d for _, d, _ in nen)
-            co = dw >= (NO3 - 1e-9 if d_max <= NO10 + 1e-9 else NO4 - 1e-9)
+            co = dw >= (NO10 - 1e-9 if d_max <= NO32 + 1e-9 else NO13 - 1e-9)
             smax = min(16 * d_doc, 48 * dw, min(b, g["h"]))
             dai_nen[hang] = {"KT_co_dai": co, "s_max": smax, "KT_s": g["s"] <= smax}
-    return {"cover": cover, "s_ho": s_ho, "KT_s_lop": g["s_lop"] >= 1.0, "nut": nut, "Can_gia": can_gia,
+    return {"cover": cover, "s_ho": s_ho, "KT_s_lop": g["s_lop"] >= 25.0, "nut": nut, "Can_gia": can_gia,
             "gia": gia, "dai_nen": dai_nen, "KT_giang": g["L_giang"] <= 50 * b}
 
 
@@ -400,43 +398,43 @@ def ket_qua_si(R):
     k = {}
     for h in ("am", "duong"):
         u = U[h]
-        k[f"{h}_c_mm"] = u["c"] * IN
+        k[f"{h}_c_mm"] = u["c"]
         k[f"{h}_eps_t"] = u["eps_t"]
         k[f"{h}_phi"] = u["phi"]
-        k[f"{h}_fs_nen_MPa"] = u["fs_nen"] * PSI
-        k[f"{h}_phiMn_kNm"] = u["phiMn"] * LBIN
+        k[f"{h}_fs_nen_MPa"] = u["fs_nen"]
+        k[f"{h}_phiMn_kNm"] = u["phiMn"] / KNM
         if u["FS_M"] is not None:
             k[f"{h}_FS_M"] = u["FS_M"]
         if u["As_req"] is not None and u["Mu"]:
-            k[f"{h}_As_req_mm2"] = u["As_req"] * IN * IN
-        k[f"{h}_As_min_mm2"] = u["As_min"] * IN * IN
-    k["d_cat_mm"] = V["d"] * IN
+            k[f"{h}_As_req_mm2"] = u["As_req"]
+        k[f"{h}_As_min_mm2"] = u["As_min"]
+    k["d_cat_mm"] = V["d"]
     k["rho_w"] = V["rho_w"]
     k["lambda_s"] = V["lambda_s"]
-    k["Vc_kN"] = V["Vc"] * LB
-    k["Vs_kN"] = V["Vs"] * LB
-    k["phiVn_kN"] = V["phiVn"] * LB
+    k["Vc_kN"] = V["Vc"] / KN
+    k["Vs_kN"] = V["Vs"] / KN
+    k["phiVn_kN"] = V["phiVn"] / KN
     if V["FS_V"] is not None:
         k["FS_V"] = V["FS_V"]
-    k["Av_s_req_mm2_mm"] = V["Av_s_req"] * IN
-    k["s_max_doc_mm"] = V["s_max_doc"] * IN
-    k["phiTth_kNm"] = T["phiTth"] * LBIN
+    k["Av_s_req_mm2_mm"] = V["Av_s_req"]
+    k["s_max_doc_mm"] = V["s_max_doc"]
+    k["phiTth_kNm"] = T["phiTth"] / KNM
     if T["Can_xoan"]:
-        k["At_s_req_mm2_mm"] = T["At_s_req"] * IN
+        k["At_s_req_mm2_mm"] = T["At_s_req"]
         k["FS_dai_TV"] = T["FS_dai_TV"]
-        k["Al_req_mm2"] = T["Al_req"] * IN * IN
-        k["Al_can_mm2"] = T["Al_can"] * IN * IN
+        k["Al_req_mm2"] = T["Al_req"]
+        k["Al_can_mm2"] = T["Al_can"]
         if T["FS_Al"] is not None:
             k["FS_Al"] = T["FS_Al"]
-        k["v_trai_MPa"] = T["v_trai"] * PSI
-        k["v_phai_MPa"] = T["v_phai"] * PSI
+        k["v_trai_MPa"] = T["v_trai"]
+        k["v_phai_MPa"] = T["v_phai"]
     if D:
-        k["Mcr_kNm"] = D["Mcr"] * LBIN
-        k["Icr_mm4"] = D["Icr"] * IN ** 4
-        k["Ie_mm4"] = D["Ie"] * IN ** 4
-        k["Delta_TT_mm"] = D["Delta_TT"] * IN
-        k["Delta_L_mm"] = D["Delta_L"] * IN
-        k["Delta_sau_mm"] = D["Delta_sau"] * IN
+        k["Mcr_kNm"] = D["Mcr"] / KNM
+        k["Icr_mm4"] = D["Icr"]
+        k["Ie_mm4"] = D["Ie"]
+        k["Delta_TT_mm"] = D["Delta_TT"]
+        k["Delta_L_mm"] = D["Delta_L"]
+        k["Delta_sau_mm"] = D["Delta_sau"]
     return k
 
 

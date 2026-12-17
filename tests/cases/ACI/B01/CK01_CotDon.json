@@ -1,9 +1,9 @@
 {
  "ma": "B01",
- "tieu_chuan": "ACI 318-19 (Inch-Pound)",
+ "tieu_chuan": "ACI 318M-19 (SI)",
  "ten": "CK01_CotDon: Dầm 300x600 cốt đơn, uốn và cắt thường, có võng; P nén 100 kN bị bỏ khi tính Vc (L9)",
  "nguon": "doc_lap",
- "nguon_chi_tiet": "tools/aci/b01_ref.py theo tài liệu docs/tinh-toan/ACI/B01_ACI_00…05 bản b1, các lựa chọn đề xuất L1–L22; chương trình tự kiểm bằng tools/aci/kiem_b01_ref.py",
+ "nguon_chi_tiet": "tools/aci/b01_ref.py theo tài liệu docs/tinh-toan/ACI/B01_ACI_00…05 bản b2 (ACI 318M-19, N, mm, MPa), các lựa chọn đề xuất L1–L22; chương trình tự kiểm bằng tools/aci/kiem_b01_ref.py",
  "ca_bien": false,
  "tham_so_lua_chon": {
   "L2": "A",
@@ -89,7 +89,7 @@
  },
  "ket_qua": {
   "am_c_mm": {
-   "gia_tri": 27.9289,
+   "gia_tri": 27.8286,
    "don_vi": "mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -97,7 +97,7 @@
    "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
   },
   "am_eps_t": {
-   "gia_tri": 0.0552192,
+   "gia_tri": 0.055429,
    "don_vi": "-",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -145,7 +145,7 @@
    "ghi_chu": "Một lớp thép kéo, tham khảo"
   },
   "am_As_min_mm2": {
-   "gia_tri": 533.851,
+   "gia_tri": 542.0,
    "don_vi": "mm²",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -153,7 +153,7 @@
    "ghi_chu": "§9.6.1.2"
   },
   "duong_c_mm": {
-   "gia_tri": 63.5548,
+   "gia_tri": 63.4091,
    "don_vi": "mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -161,7 +161,7 @@
    "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
   },
   "duong_eps_t": {
-   "gia_tri": 0.0224898,
+   "gia_tri": 0.0225484,
    "don_vi": "-",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -177,7 +177,7 @@
    "ghi_chu": "Bảng 21.2.2"
   },
   "duong_fs_nen_MPa": {
-   "gia_tri": 52.4275,
+   "gia_tri": 51.1825,
    "don_vi": "MPa",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -185,7 +185,7 @@
    "ghi_chu": "Ứng suất thép nén, 0 khi bỏ thép nén"
   },
   "duong_phiMn_kNm": {
-   "gia_tri": 182.468,
+   "gia_tri": 182.47,
    "don_vi": "kN·m",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -193,7 +193,7 @@
    "ghi_chu": "§9.5.1.1(a)"
   },
   "duong_FS_M": {
-   "gia_tri": 1.52057,
+   "gia_tri": 1.52058,
    "don_vi": "-",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -209,7 +209,7 @@
    "ghi_chu": "Một lớp thép kéo, tham khảo"
   },
   "duong_As_min_mm2": {
-   "gia_tri": 531.881,
+   "gia_tri": 540.0,
    "don_vi": "mm²",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -233,7 +233,7 @@
    "ghi_chu": ""
   },
   "lambda_s": {
-   "gia_tri": 0.799874,
+   "gia_tri": 0.795557,
    "don_vi": "-",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -241,7 +241,7 @@
    "ghi_chu": "(22.5.5.1.3)"
   },
   "Vc_kN": {
-   "gia_tri": 142.359,
+   "gia_tri": 145.728,
    "don_vi": "kN",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -249,7 +249,7 @@
    "ghi_chu": "Bảng 22.5.5.1 (L7)"
   },
   "Vs_kN": {
-   "gia_tri": 233.934,
+   "gia_tri": 237.504,
    "don_vi": "kN",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -257,7 +257,7 @@
    "ghi_chu": ""
   },
   "phiVn_kN": {
-   "gia_tri": 282.219,
+   "gia_tri": 287.424,
    "don_vi": "kN",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -265,7 +265,7 @@
    "ghi_chu": "§22.5.1.1"
   },
   "FS_V": {
-   "gia_tri": 1.88146,
+   "gia_tri": 1.91616,
    "don_vi": "-",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -273,7 +273,7 @@
    "ghi_chu": ""
   },
   "Av_s_req_mm2_mm": {
-   "gia_tri": 0.25803,
+   "gia_tri": 0.25,
    "don_vi": "mm²/mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -289,7 +289,7 @@
    "ghi_chu": "Trục trung hòa, phần 1 bước 11–14"
   },
   "phiTth_kNm": {
-   "gia_tri": 5.93161,
+   "gia_tri": 5.92913,
    "don_vi": "kN·m",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -297,7 +297,7 @@
    "ghi_chu": ""
   },
   "Mcr_kNm": {
-   "gia_tri": 59.3161,
+   "gia_tri": 59.0532,
    "don_vi": "kN·m",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -305,7 +305,7 @@
    "ghi_chu": ""
   },
   "Icr_mm4": {
-   "gia_tri": 1496700000.0,
+   "gia_tri": 1505740000.0,
    "don_vi": "mm⁴",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -313,7 +313,7 @@
    "ghi_chu": ""
   },
   "Ie_mm4": {
-   "gia_tri": 1739430000.0,
+   "gia_tri": 1746780000.0,
    "don_vi": "mm⁴",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -321,7 +321,7 @@
    "ghi_chu": ""
   },
   "Delta_TT_mm": {
-   "gia_tri": 6.37005,
+   "gia_tri": 6.38777,
    "don_vi": "mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -329,7 +329,7 @@
    "ghi_chu": ""
   },
   "Delta_L_mm": {
-   "gia_tri": 2.15204,
+   "gia_tri": 2.15803,
    "don_vi": "mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -337,7 +337,7 @@
    "ghi_chu": "Δ_TT − Δ_DH (L22)"
   },
   "Delta_sau_mm": {
-   "gia_tri": 9.65664,
+   "gia_tri": 9.6835,
    "don_vi": "mm",
    "dung_sai": {
     "tuong_doi": 0.005
@@ -466,7 +466,7 @@
   }
  },
  "nguoi_lap": "Claude (chạy tools/aci/b01_ref.py)",
- "ngay": "2026-12-16",
+ "ngay": "2026-12-17",
  "nguoi_kiem": "",
  "ghi_chu": "NHÁP. Giá trị mong đợi chỉ dùng chính thức sau khi Nhân chốt G0 cho D-02 (lựa chọn L1–L22) và Đức kiểm lại; ca nào Đức tính tay lại thì đổi nguon thành tinh_tay."
 }
