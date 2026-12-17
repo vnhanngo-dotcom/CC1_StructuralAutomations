@@ -139,7 +139,8 @@ def tieu_chuan_goc(tieu_chuan_danh_muc):
 
 
 def chuan_hoa_tieu_chuan(chuoi):
-    return re.sub(r"\s+", " ", chuoi.replace("ASCE/SEI", "ASCE")).strip()
+    chuoi = re.sub(r"\bACI (\d+)M-", r"ACI \1-", chuoi.replace("ASCE/SEI", "ASCE"))
+    return re.sub(r"\s+", " ", chuoi).strip()
 
 
 def co_tieu_chuan(bt_tieu_chuan, goc):

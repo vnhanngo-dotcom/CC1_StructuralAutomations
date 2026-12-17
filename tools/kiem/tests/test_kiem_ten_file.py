@@ -256,6 +256,18 @@ class KiemTenFile(unittest.TestCase):
         f = tao_bang_tinh(self.goc / "tt14/sai/templates/ASCE/L04_ASCE_LoadCombination.xlsx", thong_tin)
         self.assertTrue(any("BT_TieuChuan" in n for n in self.loi(k.kiem_file(f, self.danh_muc))))
 
+    def test_aci_318m_ban_si_cung_la_aci_318(self):
+        for ghi in ("ACI 318M-19", "ACI 318M-19 (SI)", "ACI 318-19"):
+            with self.subTest(ghi=ghi):
+                thong_tin = dict(THONG_TIN_DUNG, BT_TieuChuan=ghi)
+                f = tao_bang_tinh(self.goc / f"tt20/{len(ghi)}/templates/ACI/B01_ACI_RCBeam.xlsx", thong_tin)
+                self.assertEqual(self.loi(k.kiem_file(f, self.danh_muc)), [])
+        for ghi in ("ACI 318M-14", "ACI 318-14"):
+            with self.subTest(ghi=ghi):
+                thong_tin = dict(THONG_TIN_DUNG, BT_TieuChuan=ghi)
+                f = tao_bang_tinh(self.goc / f"tt20/sai/{len(ghi)}/templates/ACI/B01_ACI_RCBeam.xlsx", thong_tin)
+                self.assertTrue(any("BT_TieuChuan" in n for n in self.loi(k.kiem_file(f, self.danh_muc))))
+
     def test_trung_so_trong_mot_thu_muc(self):
         thu_muc = self.goc / "tt15/templates/ACI"
         tao_bang_tinh(thu_muc / "B01_ACI_RCBeam.xlsx", THONG_TIN_DUNG)

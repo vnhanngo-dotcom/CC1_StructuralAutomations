@@ -35,7 +35,7 @@ Tham số `--danh-muc <file>` để dùng file danh mục khác (mặc định `
 Khi mở file (bỏ qua nếu có `--chi-ten`):
 
 - Có sheet `00_ThongTin` và các vùng tên trỏ một ô, đặt cấp workbook hoặc cấp sheet `00_ThongTin`: `BT_Ma`, `BT_Ten`, `BT_TieuChuan`, `BT_TrangThai`, `BT_Rev`, `DA_Ma` (định danh bảng tính) và `BT_Ngay`, `BT_NguoiLap`, `DA_Ten` (header, QD01 mục 3). Thiếu vùng tên là lỗi. Ô trống: nhóm định danh là lỗi; nhóm header là cảnh báo, vì người lập nhập khi dùng.
-- `BT_Ma` trùng mã trong tên; `BT_TieuChuan` chứa tiêu chuẩn gốc của danh mục (ví dụ `ACI 318-19`, `ASCE 7-22`; `ASCE/SEI 7-22` coi như `ASCE 7-22`); `BT_TrangThai` là `S0`, `S1`–`S4`, `A1`…, `B1`…, `CR`; `BT_Rev` dạng `P01.01`, `P01`, `C01`.
+- `BT_Ma` trùng mã trong tên; `BT_TieuChuan` chứa tiêu chuẩn gốc của danh mục (ví dụ `ACI 318-19`, `ASCE 7-22`; `ASCE/SEI 7-22` coi như `ASCE 7-22`; bản SI `ACI 318M-19` coi như `ACI 318-19`, cùng số điều khoản); `BT_TrangThai` là `S0`, `S1`–`S4`, `A1`…, `B1`…, `CR`; `BT_Rev` dạng `P01.01`, `P01`, `C01`.
 - `DA_Ma`: file dự án phải trùng mã dự án trong tên (lỗi); file mẫu thư viện để `XXX` (cảnh báo).
 - Trường ISO `BT_DonVi`, `BT_Khoi`, `BT_Tang`, `BT_Loai`, `BT_BoMon`, `BT_So`: có thì phải trùng tên file (lỗi); chưa có thì cảnh báo. **Tên các vùng này là đề xuất, chờ H-10 chốt trong `0001_CalcTemplate`**; đổi tên thì sửa `VUNG_ISO_CHO_H10` trong script.
 
