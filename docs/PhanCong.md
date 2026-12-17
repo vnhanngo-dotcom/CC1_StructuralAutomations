@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **Nhân** | Duyệt, merge `main` hằng tuần; chốt phương pháp, quy định | Toàn repo | `nhan/*` |
 | **Huy** (`PTHoanghuy`) | Hoàn thiện bộ **TCVN** | `templates/TCVN`, `docs/tinh-toan/TCVN`, `tests/cases/TCVN`, `tools/c01`, `tools/b01` | `huy/*` |
-| **Đức** | Xây bộ **ACI 318-19**, **AISC 360-22** | `templates/ACI`, `templates/AISC`, `docs/tinh-toan/ACI`, `docs/tinh-toan/AISC`, `tests/cases/ACI`, `tests/cases/AISC`, `tools/aci`, `tools/aisc` | `duc/*` |
+| **Đức** | Xây bộ **ACI 318-19**, **AISC 360-22** | `templates/ACI`, `templates/ASCE`, `templates/AISC`, `docs/tinh-toan/ACI`, `docs/tinh-toan/AISC`, `tests/cases/ACI`, `tests/cases/AISC`, `tools/aci`, `tools/aisc` | `duc/*` |
 
 ## 2. Danh sách việc
 
@@ -28,7 +28,7 @@
 | ID | Việc | Mức | Phụ thuộc |
 |---|---|---|---|
 | H-01 | Sắp xếp theo cấu trúc v2.1. **Đã làm (Nhân, 15/12/2026):** bảng tính vào `templates/TCVN/` (`B01_TCVN_RCBeam.xlsx` = Beam-Rev12, `C01_TCVN_RCColumnWall.xlsm` = Column-Rev06; lấy từ nhánh `claude/bang-tinh-toan-cot-dce-3d67a1` của Huy cùng `tools/c01` và tài liệu C01_02–04), bỏ các bản cũ (tag `B01-TCVN-rev12`, `C01-TCVN-rev06`), cập nhật skill `tinhdam`; tài liệu vào `docs/tinh-toan/TCVN/` (`B01_TCVN_0x_*`, `C01_TCVN_0x_*`); `tools/d01` → `tools/b01`; ô `BT_Ma` của B01 đổi `D01` → `B01`; `run_tests.ps1` mặc định chạy trên file B01 hiện hành. **Huy còn chạy:** sinh lại file danh mục Excel, ca kiểm B01 và C01 trên file tên mới (xem PR #1) | Done, chờ Huy chạy kiểm | Bản cũ đã có tag `D01-TCVN-b15`, `C01-TCVN-b5` |
-| H-10 | Dựng `0001_CalcTemplate`: header, `00_ThongTin` theo ISO 19650, `THDL`, kiểu ô, nhập tay (QD01) | Planned | Giai đoạn 0 |
+| H-10 | Dựng `0001_CalcTemplate`: header, `00_ThongTin` theo ISO 19650 (vùng tên `BT_DonVi`, `BT_Khoi`, `BT_Tang`, `BT_Loai`, `BT_BoMon`, `BT_So` chốt trong việc này, kiến trúc mục 5.2), `THDL`, kiểu ô, nhập tay (QD01) | Planned | Giai đoạn 0 |
 | H-11 | Viết `tools/kiem/chay_ca_kiem.ps1`: chạy mọi ca kiểm JSON qua vùng tên, mã thoát 0/1/2 | Planned | Giai đoạn 0 |
 | H-12 | Viết `tools/kiem/so_khac_excel.py` từ `tools/b01/xl_dump.py`: so từng ô hai bản khi mở PR | Planned | Giai đoạn 1 |
 | H-02 | Đưa ca kiểm vào `tests/cases/TCVN/`: B01 (3 bộ DCE đã có), C01 (từ `ndm_ref.py` và DCE); sửa `tools/b01/run_tests.ps1` bỏ phụ thuộc thư mục tạm | Planned | H-01 |

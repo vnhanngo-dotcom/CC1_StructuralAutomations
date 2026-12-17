@@ -52,7 +52,7 @@ Mỗi ca là một file JSON trong `tests/cases/<TC>/<Mã>/`, theo mẫu `docs/m
 |---|---|
 | Planned | Đã lên kế hoạch |
 | Implemented | Đã làm, chưa tự kiểm |
-| SelfChecked | Đã tự kiểm theo QD01 mục 7, có log ca kiểm |
+| SelfChecked | Bảng tính: đã tự kiểm theo QD01 mục 7, có log ca kiểm. Công cụ (`tools/`): có kiểm thử đơn vị, dán log chạy thật, mọi kiểm thử đạt (chốt 16/12/2026) |
 | Reviewed | Nhân đã duyệt PR |
 | Gx | Đã qua cổng x |
 

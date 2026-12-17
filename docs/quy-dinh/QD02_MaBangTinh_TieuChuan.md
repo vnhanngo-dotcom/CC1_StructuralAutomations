@@ -28,7 +28,7 @@ Mô tả: tiếng Anh, giống nhau ở mọi bộ (cột "Tên file mẫu" tron
 
 ## 2. Danh mục
 
-**Danh mục đầy đủ (90 bảng tính, lần sửa P04):** hai bảng sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng, trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`, gồm nội dung, kiểm tra chính, đầu vào, người phụ trách, đợt, giai đoạn. Sheet `LuongTinh` xếp bảng tính theo luồng thiết kế. Bảng dưới chỉ là tóm tắt mã.
+**Danh mục đầy đủ (93 bảng tính, lần sửa P05):** hai bảng sheet `DanhMuc_TCVN` (Huy) và `DanhMuc_ACI_AISC` (Đức), mỗi bảng có cột tiêu chuẩn sử dụng, trong `docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx`, gồm nội dung, kiểm tra chính, đầu vào, người phụ trách, đợt, giai đoạn. Sheet `LuongTinh` xếp bảng tính theo luồng thiết kế. Bảng dưới chỉ là tóm tắt mã.
 
 | Mã | Việc | TCVN (Huy) | ACI / ASCE / AISC (Đức) |
 |---|---|---|---|
@@ -36,14 +36,15 @@ Mô tả: tiếng Anh, giống nhau ở mọi bộ (cột "Tên file mẫu" tron
 | A01–A08 | Chuyển vị ngang, P-Delta, tính đều đặn, kiểm tra mô hình, lật trượt, gia tốc đỉnh, sơ bộ tiết diện; chuyển vị khung nhà công nghiệp | TCVN 5574, 9386-1, 2737, 5575 | ASCE 7-22, ACI 318-19 (không có A06, A08) |
 | B01–B04 | Dầm; dầm cao; console ngắn; dầm có lỗ mở | TCVN 5574:2018 | ACI 318-19 |
 | C01–C03 | Cột vách; vách lõi chịu cắt; nút khung | TCVN 5574:2018, 9386-1:2025 | ACI 318-19 (Ch.18 kháng chấn để v3) |
-| S01–S03 | Sàn có dầm; sàn phẳng, chọc thủng; sàn liên hợp tôn sàn | TCVN 5574:2018 (S03 thêm 5575:2024) | ACI 318-19 (không có S03) |
+| S01–S03 | Sàn có dầm; sàn phẳng, chọc thủng; sàn liên hợp tôn sàn | TCVN 5574:2018 (S03 thêm 5575:2024, EN 1994-1-1) | ACI 318-19 (không có S03) |
 | F01–F07 | Móng nông; đài cọc; sức chịu tải cọc; móng bè; lún; cọc chịu tải ngang; thân cọc | TCVN 5574, 9362:2026, 10304:2025 | ACI 318-19 cho F01, F02, F04, F07 |
-| M01–M14 | Kéo nén; dầm; nén uốn; bu lông; hàn; chân cột, bản đế; dầm liên hợp; liên kết mô men; liên kết chịu cắt; xà gồ; dầm cầu trục; giàn; giằng; chịu lửa | TCVN 5575:2024 cho M01–M06, M08–M14 (nhà công nghiệp khung thép) | AISC 360-22 cho M01–M07 |
-| X01–X05 | Cầu thang; tường tầng hầm; tường chắn; bể chứa; neo trong bê tông | TCVN 5574, 9362 (X01–X04) | ACI 318-19 (X01–X03, X05) |
+| M01–M14 | Kéo nén; dầm; nén uốn; bu lông; hàn; chân cột, bản đế; dầm liên hợp; liên kết mô men; liên kết chịu cắt; xà gồ; dầm cầu trục; giàn; giằng; chịu lửa | TCVN 5575:2024 cho M01–M06, M08–M14 (nhà công nghiệp khung thép); M10 thêm EN 1993-1-3, M14 thêm EN 1993-1-2 | AISC 360-22 cho M01–M07 |
+| X01–X06 | Cầu thang; tường tầng hầm; tường chắn; bể chứa; neo trong bê tông; lanh tô, ô văng | TCVN 5574, 9362 (X01–X04, X06) | ACI 318-19 (X01–X03, X05) |
+| 0001–0005 | Dùng chung: mẫu bảng tính, mẫu đối chiếu, thư viện vật liệu, cơ sở thiết kế, chỉ số vật liệu | Huy | Đức dùng lại |
 
-**Đợt:** Đợt 1 = kế hoạch đã chốt đến quý 2/2027 (17 bảng tính). Đợt 2 = sau bản đầu (47). Đợt 3 = khi dự án cần (26). Thép TCVN cho nhà công nghiệp đưa từ v3 vào đợt 2, đợt 3 ngày 16/12/2026 (đối chiếu bộ file DCE). Thứ tự trong đợt 2 chốt khi phát hành bản đầu.
+**Đợt:** Đợt 1 = kế hoạch đã chốt đến quý 2/2027 (17 bảng tính). Đợt 2 = sau bản đầu (51). Đợt 3 = khi dự án cần (25). Thép TCVN cho nhà công nghiệp đưa từ v3 vào đợt 2, đợt 3 ngày 16/12/2026 (đối chiếu bộ file DCE); cùng ngày thêm 0004, 0005, X06, đưa A05 lên đợt 2. Thép thành mỏng, chịu lửa, sàn liên hợp tham chiếu Eurocode (TCVN chưa có mục riêng). Thứ tự trong đợt 2 chốt khi phát hành bản đầu.
 
-Thêm, bỏ hay đổi đợt của một bảng tính: sửa mảng `ITEMS` trong `tools/danh_muc_bang_tinh.py`, chạy lại, nộp PR. Script sinh lại file Excel và danh sách bảng tính trên trang tiến độ (`docs/tien-do/index.html`); tiến độ từng bảng tính ghi ở mục `TIENDO` của trang đó.
+Thêm, bỏ hay đổi đợt của một bảng tính: sửa mảng `ITEMS` trong `tools/danh_muc_bang_tinh.py` (mỗi dòng: số, mã, mô tả file, tiêu chuẩn, nội dung, kiểm tra chính, đầu vào, đợt, giai đoạn, bản hiện có, ghi chú), chạy `python -P tools/danh_muc_bang_tinh.py docs/XXX-CC1-XX-XX-SH-S-0001_DanhMucBangTinh.xlsx docs/assets/cc1_logo_header.png`, nộp PR. Script sinh lại file Excel và danh sách bảng tính trên trang tiến độ (`docs/tien-do/index.html`); tiến độ từng bảng tính ghi ở mục `TIENDO` của trang đó.
 
 ## 3. Phiên bản tiêu chuẩn
 

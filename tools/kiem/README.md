@@ -26,7 +26,7 @@ Tham số `--danh-muc <file>` để dùng file danh mục khác (mặc định `
 
 | Dạng tên | Ví dụ | Kiểm |
 |---|---|---|
-| File mẫu `<Mã>_<Bộ>_<MoTa>` | `B01_ACI_RCBeam.xlsx` | Mã (chữ L A B C S F M X + 2 số), bộ (TCVN, ACI, ASCE, AISC), mô tả (chữ không dấu, viết hoa chữ đầu, ≤ 30 ký tự); tên có trong danh mục; file bộ TCVN, ACI, AISC nằm đúng `templates/<Bộ>/` |
+| File mẫu `<Mã>_<Bộ>_<MoTa>` | `B01_ACI_RCBeam.xlsx` | Mã (chữ L A B C S F M X + 2 số), bộ (TCVN, ACI, ASCE, AISC), mô tả (chữ không dấu, viết hoa chữ đầu, ≤ 30 ký tự); tên có trong danh mục; file bộ TCVN, ACI, ASCE, AISC nằm đúng `templates/<Bộ>/` |
 | Bảng chung `<Số>_<MoTa>` | `0001_CalcTemplate.xlsx` | Số và mô tả khớp danh mục |
 | Tên ISO 19650 | `DHIA-CC1-T1-ZZ-CA-S-1201_RCBeam.xlsx` | Mã dự án 2–6 ký tự in hoa, đơn vị `CC1`, khối và tầng 2 ký tự, loại `CA`/`SH`, bộ môn `S`, số 4 chữ số; với `CA`: số có trong danh mục và mô tả trùng mô tả của số đó |
 | Mọi dạng | `B01_ACI_RCBeam_P01.xlsx` | Không có trạng thái, lần sửa, `_nhap`… trong tên; đuôi `.xlsx` (`.xlsm` thì cảnh báo); không phải file tạm `~$` |

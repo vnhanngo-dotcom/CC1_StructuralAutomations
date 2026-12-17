@@ -100,9 +100,13 @@ class KiemTenFile(unittest.TestCase):
         kq = self.kiem_ten("B01_ACI_RCBeam.xlsx", "templates/TCVN")
         self.assertTrue(any("templates/ACI/" in n for n in self.loi(kq)))
 
-    def test_asce_khong_kiem_thu_muc(self):
-        kq = self.kiem_ten("L04_ASCE_LoadCombination.xlsx")
+    def test_asce_dung_thu_muc(self):
+        kq = self.kiem_ten("L04_ASCE_LoadCombination.xlsx", "templates/ASCE")
         self.assertEqual(self.loi(kq), [])
+
+    def test_asce_sai_thu_muc(self):
+        kq = self.kiem_ten("L04_ASCE_LoadCombination.xlsx", "templates/ACI")
+        self.assertTrue(any("templates/ASCE/" in n for n in self.loi(kq)))
 
     def test_hau_to_lan_sua_trong_ten(self):
         for ten in ("B01_ACI_RCBeam_P01.xlsx", "B01_ACI_RCBeam_Rev12.xlsx", "B01_ACI_RCBeam_nhap.xlsx"):
@@ -186,7 +190,7 @@ class KiemTenFile(unittest.TestCase):
 
     def test_tieu_chuan_bo_my_lay_goc_bo_dieu_khoan(self):
         thong_tin = dict(THONG_TIN_DUNG, BT_Ma="L04", BT_TieuChuan="ASCE 7-22", BT_So="6204")
-        f = tao_bang_tinh(self.goc / "tt5/templates/ACI/L04_ASCE_LoadCombination.xlsx", thong_tin)
+        f = tao_bang_tinh(self.goc / "tt5/templates/ASCE/L04_ASCE_LoadCombination.xlsx", thong_tin)
         self.assertEqual(self.loi(k.kiem_file(f, self.danh_muc)), [])
 
     def test_thieu_vung_ten_bat_buoc_va_vung_iso(self):
@@ -246,10 +250,10 @@ class KiemTenFile(unittest.TestCase):
         for ghi in ("ASCE/SEI 7-22", "ASCE 7-22", "ASCE  7-22 §2.3"):
             with self.subTest(ghi=ghi):
                 thong_tin = dict(THONG_TIN_DUNG, BT_Ma="L04", BT_TieuChuan=ghi, BT_So="6204")
-                f = tao_bang_tinh(self.goc / f"tt14/{len(ghi)}/templates/ACI/L04_ASCE_LoadCombination.xlsx", thong_tin)
+                f = tao_bang_tinh(self.goc / f"tt14/{len(ghi)}/templates/ASCE/L04_ASCE_LoadCombination.xlsx", thong_tin)
                 self.assertEqual(self.loi(k.kiem_file(f, self.danh_muc)), [])
         thong_tin = dict(THONG_TIN_DUNG, BT_Ma="L04", BT_TieuChuan="ASCE/SEI 7-16", BT_So="6204")
-        f = tao_bang_tinh(self.goc / "tt14/sai/templates/ACI/L04_ASCE_LoadCombination.xlsx", thong_tin)
+        f = tao_bang_tinh(self.goc / "tt14/sai/templates/ASCE/L04_ASCE_LoadCombination.xlsx", thong_tin)
         self.assertTrue(any("BT_TieuChuan" in n for n in self.loi(k.kiem_file(f, self.danh_muc))))
 
     def test_trung_so_trong_mot_thu_muc(self):

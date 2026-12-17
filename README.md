@@ -6,6 +6,7 @@ Bộ bảng tính kết cấu của CC1 theo nhiều bộ tiêu chuẩn, kiểm 
 |---|---|---|
 | TCVN (5574:2018, 2737:2023, 10304:2025) | Huy | `templates/` → `templates/TCVN/` |
 | ACI 318-19 | Đức | `templates/ACI/` |
+| ASCE 7-22 | Đức | `templates/ASCE/` |
 | AISC 360-22 | Đức | `templates/AISC/` |
 
 Người duyệt và merge `main`: Nhân, hằng tuần.
