@@ -7,6 +7,7 @@ Chương trình tính độc lập cho bộ ACI. Python chuẩn, không cần th
 | `b01_ref.py` | Tính dầm B01 theo `docs/tinh-toan/ACI/B01_ACI_00…05` (uốn, cắt, xoắn, võng, cấu tạo). Nguồn `doc_lap` cho ca kiểm `tests/cases/ACI/B01/` |
 | `kiem_b01_ref.py` | Tự kiểm `b01_ref.py` với tính tay và lời giải giải tích (22 phép so) |
 | `bang_lua_chon_b01.py` | Sinh `docs/tinh-toan/ACI/B01_ACI_06_SoLieuLuaChon.md`: kết quả các ca theo từng phương án L1–L22 |
+| `dien_giai_b01.py` | Phần "Công thức" của phụ lục: công thức, điều khoản, trang PDF, thay số một ca cho mỗi lựa chọn |
 
 ```powershell
 python -I tools/aci/kiem_b01_ref.py

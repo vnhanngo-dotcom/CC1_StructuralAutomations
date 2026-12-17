@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import b01_ref as r
+import dien_giai_b01 as dg
 
 GOC = Path(__file__).resolve().parents[2]
 CA = {p.stem.split("_")[0]: json.loads(p.read_text(encoding="utf-8"))["dau_vao"]
@@ -42,6 +43,7 @@ def main():
 > Sinh tự động bởi `python -I tools/aci/bang_lua_chon_b01.py` từ đầu vào các ca kiểm nháp `tests/cases/ACI/B01/CK*.json`.
 > Mục đích: giúp Nhân chốt L1–L22 (`B01_ACI_00_TongQuan.md` mục 4) bằng con số. Không phải kết luận thiết kế.
 > Cột "Đề xuất" là phương án trong cột "Chọn" của tài liệu. Chênh lệch tính so với phương án đề xuất.
+> Mỗi lựa chọn có mục "Công thức": công thức Inch-Pound, điều khoản, trang file PDF ACI 318-19 (bản Inch-Pound, trang PDF = trang in + 2) và thay số cho một ca, đủ để kiểm tay. Diễn giải sinh bằng `tools/aci/dien_giai_b01.py` từ cùng kết quả của chương trình.
 > Chương trình tính: `tools/aci/b01_ref.py`, tự kiểm bằng `tools/aci/kiem_b01_ref.py` (22 phép so với tính tay và lời giải giải tích).
 
 ## Các ca dùng để so
@@ -65,6 +67,7 @@ def main():
     p.append(bang("## L2 — Thép nén khi tính Mn (hàng M dương)\n\nA: tương thích biến dạng; B: giả thiết thép nén chảy; C: bỏ thép nén.",
                   ["Ca", "Phương án", "c (mm)", "fs' (MPa)", "φMn (kN·m)", "Lệch", "Loại"], hang))
     p.append("Nhận xét: CK02 (thép nén chưa chảy) là ca phân biệt A với B. Phương án C chỉ khác A khi thép nén thực sự làm việc.\n")
+    p.append(dg.dg_L2(R("CK02"), R("CK02", L2="B"), R("CK02", L2="C")))
 
     hang = []
     for k3 in "AB":
@@ -75,6 +78,7 @@ def main():
     p.append(bang("## L3, L4 — Hệ số φ vùng chuyển tiếp và εty (CK06, hàng M dương)\n\nL3 A: nội suy theo εt; B: lấy 0,65. L4 A: εty = fy/Es; B: 0,002.",
                   ["L3", "L4", "εty", "εt", "Loại", "φ", "φMn (kN·m)", "§9.3.3.1"], hang))
     p.append("Nhận xét: hàng này đã không đạt §9.3.3.1 nên L3 chỉ đổi con số báo cáo. L4 chỉ đổi εty khoảng 5 % với thép 420 MPa.\n")
+    p.append(dg.dg_L3(R("CK06"), R("CK06", L4="B")))
 
     hang = []
     for ma in CA:
@@ -89,6 +93,7 @@ def main():
     p.append(bang("## L7 — Vc khi Av ≥ Av,min\n\nA: Bảng 22.5.5.1(a); B: (b); C: lớn hơn của (a), (b) (đề xuất). Khi Av < Av,min (CK07) cả ba dùng (c).",
                   ["Ca", "ρw", "Av ≥ Av,min", "Vc A (kN)", "Vc B (kN)", "Vc C (kN)", "FS_V C", "FS_V A"], hang))
     p.append("Nhận xét: (b) chỉ lớn hơn (a) khi `8·ρw^(1/3) > 2`, tức **ρw > 1/64 = 1,5625 %**. Dầm thường có ρw dưới mức này nên C cho kết quả bằng A; C chỉ khác A ở dầm rất nhiều thép. Nếu Nhân chọn A thì bảng tính bớt một cột và không đổi kết quả ở các ca trên.\n")
+    p.append(dg.dg_L7(R("CK04"), R("CK07")))
 
     hang = []
     for ma in CA:
@@ -100,6 +105,7 @@ def main():
     p.append(bang("## L8 — d và ρw khi tính cắt\n\nB (đề xuất): d = min(d_trên, d_dưới), ρw theo thép ít hơn. A_am: theo thép trên kéo. A_duong: theo thép dưới kéo.",
                   ["Ca", "d B (mm)", "Vc B (kN)", "d A_am", "Vc A_am", "d A_duong", "Vc A_duong"], hang))
     p.append("Nhận xét: B luôn cho Vc nhỏ nhất. L8 và L7 liên quan nhau: theo A, ρw lấy theo thép kéo nhiều hơn nên có thể vượt 1,5625 % (CK02, CK06, CK07 hàng dương), khi đó Bảng 22.5.5.1(b), (c) cho Vc lớn hơn rõ rệt. Theo B, ρw lấy thép ít hơn nên L7 gần như không đổi kết quả.\n")
+    p.append(dg.dg_L8(R("CK02")))
 
     hang = []
     for ma in ("CK01", "CK05"):
@@ -112,6 +118,7 @@ def main():
     p.append(bang("## L9 — Lực dọc trong Vc, Tth\n\nA: bỏ qua; B: lấy P của hàng; C: chỉ lấy khi kéo (đề xuất). P theo dấu ETABS, âm là nén.",
                   ["Ca", "P (kN)", "Phương án", "Vc (kN)", "FS_V", "φTth (kN·m)"], hang))
     p.append("Nhận xét: CK01 nén 100 kN: B cho Vc lớn hơn, C bỏ phần có lợi. CK05 kéo 80 kN: A bỏ phần bất lợi, C giữ lại.\n")
+    p.append(dg.dg_L9(R("CK01", L9="B"), R("CK05")))
 
     hang = []
     for k12 in "AB":
@@ -122,6 +129,7 @@ def main():
     p.append(bang("## L12, L14 — Xoắn (CK05)\n\nL12 A: thiết kế cho Tu; B: giảm về φTcr. L14 A: Al đã có = tổng thép dọc trừ thép uốn yêu cầu; B: chỉ thép giá.",
                   ["L12", "L14", "Tu tính (kN·m)", "FS đai", "Al cần (mm²)", "Al có (mm²)", "FS_Al"], hang))
     p.append("Nhận xét: L14 quyết định FS_Al. B rất an toàn: chỉ tính thép giá, bỏ phần dư của thép trên, dưới mà §9.5.4.3 cho cộng.\n")
+    p.append(dg.dg_xoan(R("CK05"), R("CK05", L12="B"), R("CK05", L14="B")))
 
     hang = []
     for k15 in "AB":
@@ -138,6 +146,7 @@ def main():
              "- **L15:** Ie giữa nhịp (A, đề xuất) cho độ võng **nhỏ hơn** cách lấy trung bình (B) khoảng 30 % ở ca này, vì mặt cắt gối nứt nhiều. Tiêu chuẩn cho phép A với dầm lăng trụ (§24.2.3.7), nhưng A không thiên an toàn. B ở đây dùng cùng bố trí thép cho hai gối.\n"
              "- **L21:** Ie riêng cho tải dài hạn (B) làm Δ_DH, Δ_sau nhỏ hơn (kém an toàn như tài liệu ghi), nhưng làm Δ_L theo L22 A lớn hơn. A nhất quán hơn.\n"
              "- **L22:** A cho Δ_L nhỏ hơn B vì phần L dài hạn nằm trong DH; mức chênh phụ thuộc tỉ lệ L dài hạn trong tổ hợp DH (CK01 giả định D chiếm khoảng 83 % DH).\n")
+    p.append(dg.dg_vong(R("CK01"), R("CK01", L15="B"), R("CK01", L21="B"), R("CK01", L22="B")))
 
     v = R("CK01")["vong"]
     fs_a = v["fs_2_3fy"]
@@ -149,6 +158,7 @@ def main():
         hang.append([ten, s(fs * r.PSI, 1), s(smax * r.IN, 0)])
     p.append(bang("## L17 — fs khi kiểm phân bố thép (CK01, thép dưới)", ["Phương án", "fs (MPa)", "s_max (mm)"], hang))
     p.append("Nhận xét: A thường cho fs lớn hơn ứng suất sử dụng thực nên s_max nhỏ hơn, thiên an toàn.\n")
+    p.append(dg.dg_L17(R("CK01")))
 
     hang = []
     for ma in CA:
@@ -159,6 +169,7 @@ def main():
                              s(ua["As_req"] * r.IN ** 2 if ua["As_req"] is not None else None, 0), s(ua["KT_Asmin"]), s(ub["KT_Asmin"])])
     p.append(bang("## L20 — §9.6.1.3 (As ≥ 4/3·As,req thay cho As,min)\n\nChỉ liệt kê hàng có As < As,min.",
                   ["Ca", "Hàng", "As (mm²)", "As,min (mm²)", "As,req (mm²)", "A (đề xuất)", "B"], hang or [["—"] * 7]))
+    p.append(dg.dg_L20(R("CK01")))
     p.append("""## Lựa chọn không có số để so
 
 | # | Lý do |
@@ -173,6 +184,7 @@ def main():
 | Bản | Ngày | Người | Thay đổi |
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, sinh từ 7 ca kiểm nháp |
+| b2 | 17/12/2026 | Đức | Thêm mục "Công thức" cho từng lựa chọn: công thức, điều khoản, trang PDF, thay số một ca |
 """)
     return "\n".join(p)
 
