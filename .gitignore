@@ -30,3 +30,4 @@ __pycache__/
 docs/tieu-chuan/**/*.pdf
 docs/tieu-chuan/**/*.md
 !docs/tieu-chuan/README.md
+!docs/tieu-chuan/ACI_AISC.md
