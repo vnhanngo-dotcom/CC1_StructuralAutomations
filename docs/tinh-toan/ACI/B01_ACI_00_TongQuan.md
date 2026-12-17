@@ -69,7 +69,7 @@ Mỗi chỗ tiêu chuẩn cho phép nhiều cách hoặc không nói rõ. Cột 
 | L4 | Biến dạng chảy εty | (A) `fy/Es`; (B) 0,002 cho Grade 420 (§21.2.2.1) | A | Dùng được cho mọi cấp thép, kể cả 280, 420, 520 MPa | |
 | L5 | Hệ số an toàn uốn hiển thị | (A) `FS = φMn/|Mu|` theo thép đã chọn, kèm `As,req` để tham khảo; (B) `FS = As,prov/As,req` | A | ACI viết điều kiện thiết kế dạng `φMn ≥ Mu` (§9.5.1.1). As,req một lớp thép chỉ đúng khi không cần thép nén; dầm cốt kép thì (B) không có nghĩa | |
 | L6 | Mặt cắt tính cắt, xoắn gần gối | (A) lấy Vu, Tu tại mép gối; (B) lấy tại d từ mép gối khi thỏa §9.4.3.2 | A | (B) cần biết vị trí tải tập trung và kiểu gối, bảng tính không có dữ liệu này. (A) thiên an toàn | |
-| L7 | Vc khi `Av ≥ Av,min` | (A) Bảng 22.5.5.1(a): `2λ√f'c·bw·d`; (B) Bảng 22.5.5.1(b) có `ρw^(1/3)`; (C) lớn hơn của (a), (b) | C | Bảng ghi "Either of" nên dùng bên nào cũng được, lấy lớn hơn vẫn đúng tiêu chuẩn. Cần Nhân chốt vì (C) kém an toàn hơn (A) khi ρw lớn | |
+| L7 | Vc khi `Av ≥ Av,min` | (A) Bảng 22.5.5.1(a): `0,17·λ·√f'c·bw·d`; (B) Bảng 22.5.5.1(b): `0,66·λ·ρw^(1/3)·√f'c·bw·d`; (C) lớn hơn của (a), (b) | C | Bảng ghi "Either of" nên dùng bên nào cũng được, lấy lớn hơn vẫn đúng tiêu chuẩn. Cần Nhân chốt vì (C) kém an toàn hơn (A) khi ρw lớn | |
 | L8 | ρw và d khi tính cắt, xoắn | (A) thép kéo, d theo dấu mô men của hàng tính; (B) mỗi mặt cắt một hàng cắt, `d = min(d_tren, d_duoi)`, `ρw = min(As_tren, As_duoi)/(bw·d)` | B | Lực cắt và mô men bao không xảy ra đồng thời (giống ghi chú ở `B01_TCVN_06` mục 2); lấy nhỏ hơn thì thiên an toàn và không phải ghép V với M | |
 | L9 | Lực dọc Nu trong Vc, Tth | (A) bỏ qua (Nu = 0); (B) lấy P cùng hàng ETABS; (C) chỉ lấy khi kéo, bỏ qua khi nén | C | Nén làm tăng Vc, kéo làm giảm. Dầm trong sàn có thể chịu kéo; lấy kéo, bỏ nén là thiên an toàn | |
 | L10 | Ngoại lệ Bảng 9.6.3.1 (không cần Av,min) | (A) không áp dụng; (B) áp dụng khi h ≤ 250 mm, hoặc dầm liền sàn thỏa điều kiện | A | Bảng tính không biết dầm có liền sàn hay không; thiên an toàn | |
@@ -131,3 +131,4 @@ Dung sai đề xuất: tương đối 0,5 % cho kết quả trung gian và cuố
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
 | b2 | 17/12/2026 | Đức | Chuyển sang bản hệ SI ACI 318M-19 (L1 = B): mục 2 đơn vị, hệ số trong công thức, giới hạn L18, L19, T1 |
+| b3 | 17/12/2026 | Đức | L7: phương án (A), (B) ghi lại công thức bản SI (còn sót công thức Inch-Pound `2λ√f'c`) |
