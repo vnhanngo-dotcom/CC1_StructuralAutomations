@@ -390,7 +390,8 @@ Ca kiểm vẫn là bản nháp cho tới khi Nhân chốt G0. Thép Việt Nam 
                   font=font, fontsize=7.5)
         tw.write_text(p, color=(0.35, 0.35, 0.35))
     doc.set_metadata({"title": "B01 ACI — Tính tay tự kiểm ca kiểm nháp", "author": "Đức"})
-    doc.save(str(RA))
+    doc.subset_fonts()
+    doc.save(str(RA), garbage=4, deflate=True)
     doc.close()
 
     print(f"{RA} · {DEM['khop']} khớp, {DEM['lech']} lệch")
