@@ -1,0 +1,864 @@
+{
+ "ma": "C01",
+ "tieu_chuan": "ACI 318M-19 (SI)",
+ "ten": "CK01_Vuong_MotPhuong_Tran: Cột 500x500 12Ø25, f'c 30 (β1 nội suy): U1 nén uốn một phương M3, cột ngắn cong hai chiều; U2 lực nén lớn, FS bị chặn ở φPn,max",
+ "nguon": "doc_lap",
+ "nguon_chi_tiet": "tools/aci/c01_ref.py theo tài liệu docs/tinh-toan/ACI/C01_ACI_00…04 (ACI 318M-19, N, mm, MPa), các lựa chọn đề xuất L1–L25; chương trình tự kiểm bằng tools/aci/kiem_c01_ref.py, tính tay tự kiểm docs/tinh-toan/ACI/C01_ACI_06_TinhTay_TuKiem.pdf",
+ "ca_bien": true,
+ "tham_so_lua_chon": {
+  "L2": "A",
+  "L3": "A",
+  "L5": "A",
+  "L6": "A",
+  "L8": "A",
+  "L9": "A",
+  "L10": "B",
+  "L11": "A",
+  "L12": "A",
+  "L13": "A",
+  "L14": "A",
+  "L15": "A",
+  "L16": "A",
+  "L17": "A",
+  "L18": "A",
+  "L19": "C",
+  "L21": "A"
+ },
+ "dau_vao": {
+  "vat_lieu": {
+   "fc_MPa": 30,
+   "fy_MPa": 420,
+   "fyt_MPa": 420
+  },
+  "tiet_dien": {
+   "loai": "chu_nhat",
+   "t3_mm": 500,
+   "t2_mm": 500,
+   "c_mm": 40
+  },
+  "cot_thep": {
+   "d_mm": 25,
+   "n_theo_t3": 4,
+   "n_theo_t2": 4,
+   "dai": {
+    "d_mm": 10,
+    "s_mm": 300,
+    "n_nhanh_2": 2,
+    "n_nhanh_3": 2
+   }
+  },
+  "tham_so": {
+   "lu_mm": 3000,
+   "beta_dns": 0.6,
+   "d_agg_mm": 20
+  },
+  "noi_luc": [
+   {
+    "_quy_uoc": "kN, kN·m; dấu ETABS: P < 0 nén; M3, M2 nội lực ETABS ở chân (Bottom) và đầu (Top) cột",
+    "ten": "U1",
+    "P_chan_kN": -2500,
+    "P_dau_kN": -2480,
+    "M3_chan_kNm": 250,
+    "M3_dau_kNm": -150,
+    "M2_chan_kNm": 0,
+    "M2_dau_kNm": 0,
+    "V2_chan_kN": 150,
+    "V2_dau_kN": 150,
+    "V3_chan_kN": 0,
+    "V3_dau_kN": 0,
+    "T_chan_kNm": 0,
+    "T_dau_kNm": 0
+   },
+   {
+    "_quy_uoc": "kN, kN·m; dấu ETABS: P < 0 nén; M3, M2 nội lực ETABS ở chân (Bottom) và đầu (Top) cột",
+    "ten": "U2",
+    "P_chan_kN": -5500,
+    "P_dau_kN": -5480,
+    "M3_chan_kNm": 20,
+    "M3_dau_kNm": -20,
+    "M2_chan_kNm": 10,
+    "M2_dau_kNm": -10,
+    "V2_chan_kN": 10,
+    "V2_dau_kN": 10,
+    "V3_chan_kN": 10,
+    "V3_dau_kN": 10,
+    "T_chan_kNm": 0,
+    "T_dau_kNm": 0
+   }
+  ]
+ },
+ "ket_qua": {
+  "Po_kN": {
+   "gia_tri": 8698.8,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.4.2.2)"
+  },
+  "phiPn_max_kN": {
+   "gia_tri": 4523.37,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "0,65·0,80·Po, Bảng 22.4.2.1"
+  },
+  "FS_nho_nhat": {
+   "gia_tri": 0.822432,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "rho": {
+   "gia_tri": 0.0235619,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§10.6.1.1"
+  },
+  "Ast_mm2": {
+   "gia_tri": 5890.49,
+   "don_vi": "mm²",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "khe_min_mm": {
+   "gia_tri": 100.0,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "s_dai_max_mm": {
+   "gia_tri": 400.0,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": ""
+  },
+  "khe_dai_mm": {
+   "gia_tri": 290.0,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "s − dw, §25.7.2.1(a)"
+  },
+  "n_giu_yc_2": {
+   "gia_tri": 3.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Số thanh trên mỗi mặt phải có nhánh đai giữ, §25.7.2.3"
+  },
+  "n_giu_yc_3": {
+   "gia_tri": 3.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Số thanh trên mỗi mặt phải có nhánh đai giữ, §25.7.2.3"
+  },
+  "U1.FS": {
+   "gia_tri": 1.3811,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 25–26: FS theo tia"
+  },
+  "U1.theta_deg": {
+   "gia_tri": 0.0,
+   "don_vi": "độ",
+   "dung_sai": {
+    "tuyet_doi": 1e-06
+   },
+   "ghi_chu": "Góc pháp tuyến trục trung hòa, phần 1 bước 24"
+  },
+  "U1.c_mm": {
+   "gia_tri": 399.613,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Chiều sâu trục trung hòa, phần 1 bước 23"
+  },
+  "U1.eps_t": {
+   "gia_tri": 0.00028443,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 16"
+  },
+  "U1.phi": {
+   "gia_tri": 0.65,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.phiPn_kN": {
+   "gia_tri": 3452.75,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.phiMn3_kNm": {
+   "gia_tri": 345.275,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.phiMn2_kNm": {
+   "gia_tri": 0.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuyet_doi": 1e-06
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.Mu3_kNm": {
+   "gia_tri": 250.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Mô men phương 3 của lần kiểm khống chế"
+  },
+  "U1.Mu2_kNm": {
+   "gia_tri": 0.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuyet_doi": 1e-06
+   },
+   "ghi_chu": "Mô men phương 2 của lần kiểm khống chế"
+  },
+  "U1.klu_r_3": {
+   "gia_tri": 20.7846,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§6.2.5.1"
+  },
+  "U1.delta_3": {
+   "gia_tri": 1.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(6.6.4.5.2)"
+  },
+  "U1.Mc_3_kNm": {
+   "gia_tri": 250.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "δ·|M2|"
+  },
+  "U1.klu_r_2": {
+   "gia_tri": 20.7846,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§6.2.5.1"
+  },
+  "U1.delta_2": {
+   "gia_tri": 1.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(6.6.4.5.2)"
+  },
+  "U1.Mc_2_kNm": {
+   "gia_tri": 0.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuyet_doi": 1e-06
+   },
+   "ghi_chu": "δ·|M2|"
+  },
+  "U1.Vc2_kN": {
+   "gia_tri": 460.087,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 22.5.5.1"
+  },
+  "U1.Vs2_kN": {
+   "gia_tri": 87.9646,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.5.8.5.3)"
+  },
+  "U1.phiVn2_kN": {
+   "gia_tri": 411.039,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.tiso_V2": {
+   "gia_tri": 0.364929,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Vu/φVn"
+  },
+  "U1.Vc3_kN": {
+   "gia_tri": 460.087,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 22.5.5.1"
+  },
+  "U1.Vs3_kN": {
+   "gia_tri": 87.9646,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.5.8.5.3)"
+  },
+  "U1.phiVn3_kN": {
+   "gia_tri": 411.039,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U1.tiso_V3": {
+   "gia_tri": 0.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuyet_doi": 1e-06
+   },
+   "ghi_chu": "Vu/φVn"
+  },
+  "U1.phiTth_kNm": {
+   "gia_tri": 27.2327,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.FS": {
+   "gia_tri": 0.822432,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 25–26: FS theo tia"
+  },
+  "U2.theta_deg": {
+   "gia_tri": 26.5651,
+   "don_vi": "độ",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Góc pháp tuyến trục trung hòa, phần 1 bước 24"
+  },
+  "U2.c_mm": {
+   "gia_tri": 1164.47,
+   "don_vi": "mm",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Chiều sâu trục trung hòa, phần 1 bước 23"
+  },
+  "U2.eps_t": {
+   "gia_tri": -0.0014878,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Phần 1 bước 16"
+  },
+  "U2.phi": {
+   "gia_tri": 0.65,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.phiPn_kN": {
+   "gia_tri": 5530.1,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.phiMn3_kNm": {
+   "gia_tri": 20.1095,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.phiMn2_kNm": {
+   "gia_tri": 10.0547,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.Mu3_kNm": {
+   "gia_tri": 20.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Mô men phương 3 của lần kiểm khống chế"
+  },
+  "U2.Mu2_kNm": {
+   "gia_tri": 10.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Mô men phương 2 của lần kiểm khống chế"
+  },
+  "U2.klu_r_3": {
+   "gia_tri": 20.7846,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§6.2.5.1"
+  },
+  "U2.delta_3": {
+   "gia_tri": 1.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(6.6.4.5.2)"
+  },
+  "U2.Mc_3_kNm": {
+   "gia_tri": 20.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "δ·|M2|"
+  },
+  "U2.klu_r_2": {
+   "gia_tri": 20.7846,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "§6.2.5.1"
+  },
+  "U2.delta_2": {
+   "gia_tri": 1.0,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(6.6.4.5.2)"
+  },
+  "U2.Mc_2_kNm": {
+   "gia_tri": 10.0,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "δ·|M2|"
+  },
+  "U2.Vc2_kN": {
+   "gia_tri": 460.087,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 22.5.5.1"
+  },
+  "U2.Vs2_kN": {
+   "gia_tri": 87.9646,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.5.8.5.3)"
+  },
+  "U2.phiVn2_kN": {
+   "gia_tri": 411.039,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.tiso_V2": {
+   "gia_tri": 0.0243286,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Vu/φVn"
+  },
+  "U2.Vc3_kN": {
+   "gia_tri": 460.087,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 22.5.5.1"
+  },
+  "U2.Vs3_kN": {
+   "gia_tri": 87.9646,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "(22.5.8.5.3)"
+  },
+  "U2.phiVn3_kN": {
+   "gia_tri": 411.039,
+   "don_vi": "kN",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "U2.tiso_V3": {
+   "gia_tri": 0.0243286,
+   "don_vi": "-",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Vu/φVn"
+  },
+  "U2.phiTth_kNm": {
+   "gia_tri": 38.6696,
+   "don_vi": "kN·m",
+   "dung_sai": {
+    "tuong_doi": 0.005
+   },
+   "ghi_chu": "Bảng 21.2.2"
+  },
+  "KT_rho": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_khe": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_s_dai": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_dw": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_c": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "can_dai_moi_thanh": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_khe_dai": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_fy": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "vuot_pham_vi": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_giu_thanh_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_giu_thanh_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "KT_so_thanh": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.chan_tran": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.mat_on_dinh": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.bo_qua_3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.bo_qua_2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.vuot_1_4_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.vuot_1_4_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.xet_tuong_tac_V": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_Cat2P": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_Cat": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.can_Avmin_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_Avmin_2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_tiet_dien_V2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_s_cat_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.can_Avmin_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_Avmin_3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_tiet_dien_V3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.KT_s_cat_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U1.can_xet_xoan": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.chan_tran": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.mat_on_dinh": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.bo_qua_3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.bo_qua_2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.vuot_1_4_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.vuot_1_4_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.xet_tuong_tac_V": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_Cat2P": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_Cat": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.can_Avmin_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_Avmin_2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_tiet_dien_V2": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_s_cat_2": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.can_Avmin_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_Avmin_3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_tiet_dien_V3": {
+   "gia_tri": true,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.KT_s_cat_3": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  },
+  "U2.can_xet_xoan": {
+   "gia_tri": false,
+   "don_vi": "nhãn",
+   "dung_sai": {},
+   "ghi_chu": "Khớp đúng"
+  }
+ },
+ "nguoi_lap": "Claude (chạy tools/aci/c01_ref.py)",
+ "ngay": "2026-12-18",
+ "nguoi_kiem": "",
+ "ghi_chu": "NHÁP. Giá trị mong đợi chỉ dùng chính thức sau khi Nhân chốt G0 cho D-05 (lựa chọn L1–L25) và Đức kiểm lại; ca nào Đức tính tay lại thì đổi nguon thành tinh_tay."
+}
