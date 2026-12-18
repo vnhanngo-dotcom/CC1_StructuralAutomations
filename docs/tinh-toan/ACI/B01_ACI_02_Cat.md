@@ -39,7 +39,7 @@
 | 12 | `Vc` | Bước 4 đạt: `max(Vc_a; Vc_b)` (L7). Không đạt: `Vc_c`. Sau đó `Vc = min(max(Vc; 0); 0,42·lambda·sqrt_fc·bw·d)` | Bảng 22.5.5.1, chú thích 2; §22.5.5.1.1 | 406–407 |
 | 13 | `Vs` | `Av·fyt_tinh·d/s` | (22.5.8.5.3) | 412 |
 | 14 | `phi_V` | 0,75 | Bảng 21.2.1(b) | 393 |
-| 15 | `phiVn` | `phi_V·(Vc + Vs)` | §22.5.1.1, §9.5.1.1(b) | 404, 135 |
+| 15 | `phiVn` | `phi_V·(Vc + Vs)` | §22.5.1.1, §9.5.1.1(b) | 403, 135 |
 | 16 | `FS_V` | `phiVn / Vu`. `Vu = 0`: hiện "—" | §9.5.1.1 | 135 |
 | 17 | `KT_tiet_dien` | `Vu ≤ phi_V·(Vc + 0,66·√f'c·bw·d)` | (22.5.1.2) | 404 |
 | 18 | `Can_Avmin` | Cần Av,min khi `Vu > 0,083·phi_V·lambda·√f'c·bw·d` (không áp dụng ngoại lệ Bảng 9.6.3.1, L10) | §9.6.3.1 | 138 |
@@ -76,3 +76,4 @@ Dùng L6, L7, L8, L9, L10, L19 ở `B01_ACI_00_TongQuan.md` mục 4.
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
 | b2 | 17/12/2026 | Đức | Chuyển công thức sang bản hệ SI ACI 318M-19 (L1 = B) |
+| b3 | 18/12/2026 | Đức | Bước 15: sửa trang §22.5.1.1 thành 403 |

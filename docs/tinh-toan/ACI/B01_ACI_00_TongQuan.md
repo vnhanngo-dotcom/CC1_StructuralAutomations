@@ -15,7 +15,7 @@
 | 3 | `B01_ACI_03_Xoan.md` | Xoắn ngưỡng, cốt đai và cốt dọc chịu xoắn, giới hạn tiết diện |
 | 4 | `B01_ACI_04_Vong.md` | Độ võng tức thời và dài hạn, Ie, giới hạn Bảng 24.2.2 |
 | 5 | `B01_ACI_05_CauTao.md` | Phân bố cốt thép chống nứt, khoảng hở, lớp bảo vệ, thép giá, thép nén |
-| 6 | `B01_ACI_06_SoLieuLuaChon.md` | Phụ lục G0: kết quả 7 ca kiểm nháp theo từng phương án L, sinh bằng `tools/aci/bang_lua_chon_b01.py` |
+| 6 | `B01_ACI_06_SoLieuLuaChon.md` | Phụ lục G0: kết quả 10 ca kiểm nháp theo từng phương án L, sinh bằng `tools/aci/bang_lua_chon_b01.py` |
 
 ## 1. Phạm vi
 
@@ -111,6 +111,9 @@ Bảng tính hiện T3/T1 từng hàng; ngoài khoảng thì gắn nhãn **XEM L
 | Có xoắn, `Tu > φTth` | Ca biên | `doc_lap` |
 | Vùng chuyển tiếp φ, `εt < εty + 0,003` | Ca biên riêng của ACI | `doc_lap` |
 | `Av < Av,min`, d lớn (λs < 1) | Ca biên riêng của ACI | `tinh_tay` |
+| Xoắn với đai 4 nhánh (phần 3 bước 18) | Ca biên | `tinh_tay` |
+| Một thanh ở mép kéo (§24.3.3); As < As,min nhưng ≥ (4/3)·As,req (§9.6.1.3) | Ca biên | `tinh_tay` |
+| Võng khi `Ma ≤ (2/3)·Mcr` (Ie = Ig) | Ca biên | `tinh_tay` |
 
 Dung sai đề xuất: tương đối 0,5 % cho kết quả trung gian và cuối. Nhân chốt cùng các ca.
 
@@ -132,3 +135,4 @@ Dung sai đề xuất: tương đối 0,5 % cho kết quả trung gian và cuố
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
 | b2 | 17/12/2026 | Đức | Chuyển sang bản hệ SI ACI 318M-19 (L1 = B): mục 2 đơn vị, hệ số trong công thức, giới hạn L18, L19, T1 |
 | b3 | 17/12/2026 | Đức | L7: phương án (A), (B) ghi lại công thức bản SI (còn sót công thức Inch-Pound `2λ√f'c`) |
+| b4 | 18/12/2026 | Đức | Mục 5: thêm 3 ca biên (xoắn đai 4 nhánh, một thanh ở mép kéo, võng Ie = Ig) |

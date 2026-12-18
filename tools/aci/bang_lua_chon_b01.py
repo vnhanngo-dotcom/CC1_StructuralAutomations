@@ -186,6 +186,7 @@ def main():
 | b1 | 16/12/2026 | Đức | Bản đầu, sinh từ 7 ca kiểm nháp |
 | b2 | 17/12/2026 | Đức | Thêm mục "Công thức" cho từng lựa chọn: công thức, điều khoản, trang PDF, thay số một ca |
 | b3 | 17/12/2026 | Đức | Chuyển sang ACI 318M-19 (hệ SI): chương trình, công thức, thay số tính trực tiếp bằng N, mm, MPa; ngưỡng L7 đổi 1,5625 % → 1,709 % |
+| b4 | 18/12/2026 | Đức | Thêm CK08–CK10 vào bảng các ca |
 """)
     return "\n".join(p)
 

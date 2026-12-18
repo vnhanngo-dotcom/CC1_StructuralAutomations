@@ -57,8 +57,8 @@ Giả thiết: biến dạng bê tông mép nén 0,003 (§22.2.2.1); bỏ qua c�
 | Bước | Đại lượng | Công thức (N, mm, MPa) | Điều khoản | Trang |
 |---|---|---|---|---|
 | 11 | `c_Y` | Giả thiết thép nén chảy: `c_Y = [As·fy − As'·(fy − 0,85·f'c)] / (0,85·f'c·beta1·b)` | §22.2 | 400–401 |
-| 12 | `eps_s'_Y` | `0,003·(c_Y − d')/c_Y`. Nếu `≥ eps_ty` thì dùng `c = c_Y`, `fs' = fy` | §22.2.2.1 | 400 |
-| 13 | `c_E` | Thép nén chưa chảy, `fs' = Es·0,003·(c − d')/c = 600·(c − d')/c`. Giải `A·c² + B·c + C = 0` với `A = 0,85·f'c·beta1·b`; `B = As'·(600 − 0,85·f'c) − As·fy`; `C = −600·As'·d'`; `c_E = [−B + √(B² − 4·A·C)] / (2·A)` | §22.2, §20.2.2.1 | 400 |
+| 12 | `eps_s'_Y` | Chỉ khi `c_Y > d'`: `0,003·(c_Y − d')/c_Y`. Nếu `c_Y > d'` **và** `eps_s'_Y ≥ eps_ty` thì dùng `c = c_Y`, `fs' = fy`. Ngược lại (kể cả `c_Y ≤ 0` khi thép nén nhiều hơn thép kéo) sang bước 13 | §22.2.2.1 | 400 |
+| 13 | `c_E` | Thép nén chưa chảy, `fs' = Es·0,003·(c − d')/c = 600·(c − d')/c`. Giải `A·c² + B·c + C = 0` với `A = 0,85·f'c·beta1·b`; `B = As'·(600 − 0,85·f'c) − As·fy`; `C = −600·As'·d'`; `c_E = [−B + √(B² − 4·A·C)] / (2·A)` | §22.2, §20.2.2.1 | 400, 375 |
 | 14 | `c` khi `As' = 0` hoặc `c_E ≤ d'` | Thép nén nằm ở vùng kéo hoặc trên trục trung hòa: bỏ thép nén, `c = As·fy / (0,85·f'c·beta1·b)` | L2 | |
 | 15 | `a` | `beta1·c` | (22.2.2.4.1) | 400 |
 | 16 | `fs'` | `min(fy; 600·(c − d')/c)` | §20.2.2.1 | |
@@ -119,3 +119,4 @@ Dùng L2, L3, L4, L5, L19, L20 ở `B01_ACI_00_TongQuan.md` mục 4.
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
 | b2 | 17/12/2026 | Đức | Chuyển công thức sang bản hệ SI ACI 318M-19 (L1 = B) |
+| b3 | 18/12/2026 | Đức | Bước 12: ghi rõ trường hợp `c_Y ≤ d'` (kể cả c_Y âm) chuyển sang bước 13; bước 13 thêm trang 375 của §20.2.2.1 |

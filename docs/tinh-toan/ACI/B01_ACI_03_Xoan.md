@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | 1 | `Acp`, `pcp` | `b·h`; `2·(b + h)` | §22.7.4.1, ký hiệu | 425 |
 | 2 | `sqrt_fc_T` | `min(√f'c; 8,3)` (MPa) | §22.7.2.1 | 423 |
-| 3 | `k_N` | `√(1 + Nu_tinh/(0,33·Ag·lambda·sqrt_fc_T))`, `Nu_tinh` như phần 2 bước 7 (chỉ kéo, L9). `Nu_tinh = 0` thì `k_N = 1` | Bảng 22.7.4.1(a)(c), Bảng 22.7.5.1(c) | 426 |
+| 3 | `k_N` | `√(1 + Nu_tinh/(0,33·Ag·lambda·sqrt_fc_T))`, `Nu_tinh` như phần 2 bước 7 (chỉ kéo, L9). `Nu_tinh = 0` thì `k_N = 1`. Biểu thức dưới căn ≤ 0 (ứng suất kéo dọc trục vượt `0,33·sqrt_fc`, tiết diện đã nứt do kéo) thì `k_N = 0`, `Tth = Tcr = 0`: luôn xét xoắn | Bảng 22.7.4.1(a)(c), Bảng 22.7.5.1(c) | 426 |
 | 4 | `Tth` | `0,083·lambda·sqrt_fc_T·(Acp²/pcp)·k_N` | Bảng 22.7.4.1(a)(a), (c) | 426 |
 | 5 | `phi_T` | 0,75 | Bảng 21.2.1(c) | 393 |
 | 6 | `Can_xoan` | Có khi `Tu ≥ phi_T·Tth`. Không thì bỏ qua xoắn, bước 7–27 hiện "—" | §22.7.1.1, §9.5.4.1 | 423, 135 |
@@ -104,3 +104,4 @@ Dùng L9, L12, L13, L14, L19 ở `B01_ACI_00_TongQuan.md` mục 4.
 |---|---|---|---|
 | b1 | 16/12/2026 | Đức | Bản đầu, chờ duyệt G0 |
 | b2 | 17/12/2026 | Đức | Chuyển công thức sang bản hệ SI ACI 318M-19 (L1 = B) |
+| b3 | 18/12/2026 | Đức | Bước 3: ghi cách xử lý khi lực kéo làm biểu thức dưới căn của k_N âm |

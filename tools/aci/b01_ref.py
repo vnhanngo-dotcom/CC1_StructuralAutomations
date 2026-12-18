@@ -206,7 +206,7 @@ def xoan(g, U, V, lc):
     Acp, pcp = b * h, 2 * (b + h)
     sq = min(math.sqrt(fc), 8.3)
     Nu_tinh = V["Nu_tinh"]
-    kN = math.sqrt(1 + Nu_tinh / (0.33 * Ag * sq)) if Nu_tinh else 1.0
+    kN = math.sqrt(max(1 + Nu_tinh / (0.33 * Ag * sq), 0.0)) if Nu_tinh else 1.0
     Tth = 0.083 * sq * Acp ** 2 / pcp * kN
     phi = 0.75
     Tu = g["Tu"]

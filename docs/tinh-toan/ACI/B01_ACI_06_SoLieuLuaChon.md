@@ -17,6 +17,9 @@
 | CK05 | Dầm 400x700, T = 60 kN·m > φTth, đai kín Ø12 a100, thép giá 2Ø14 mỗi bên; P kéo 80 kN giảm Vc, Tth |
 | CK06 | Dầm 250x500 5Ø25 hai lớp, f'c 25: εt trong vùng chuyển tiếp, φ nội suy, không đạt §9.3.3.1 |
 | CK07 | Dầm 300x1000, đai Ø6 a250 fyt 240 MPa: Av < Av,min, Vc theo Bảng 22.5.5.1(c) có λs < 1; h > 900 mm cần thép giá |
+| CK08 | Dầm 400x700, T = 45 kN·m > φTth, V = 350 kN, đai kín 4 nhánh Ø12 a100: chỉ hai nhánh ngoài chịu xoắn, mỗi nhánh nhận 1/4 phần cắt (phần 3 bước 18) |
+| CK09 | Dầm 250x400, M dương: một thanh Ø22 ở mép kéo, kiểm phân bố thép theo bề rộng mặt kéo (§24.3.3); M âm: As < As,min nhưng ≥ (4/3)·As,req (§9.6.1.3) |
+| CK10 | Dầm 300x600, Ma = 35 kN·m ≤ (2/3)·Mcr: Ie = Ig (Bảng 24.2.3.5(a)), tải nhỏ |
 
 ## L2 — Thép nén khi tính Mn (hàng M dương)
 
@@ -110,6 +113,9 @@ A: Bảng 22.5.5.1(a); B: (b); C: lớn hơn của (a), (b) (đề xuất). Khi 
 | CK05 | 0,60 % | Đạt | 217,1 | 149,3 | 217,1 | 3,083 | 3,083 |
 | CK06 | 0,30 % | Đạt | 88,3 | 49,2 | 88,3 | 1,694 | 1,694 |
 | CK07 | 0,33 % | Không đạt | 95,5 | 95,5 | 95,5 | 0,916 | 0,916 |
+| CK08 | 0,60 % | Đạt | 229,2 | 161,4 | 229,2 | 3,085 | 3,085 |
+| CK09 | 0,27 % | Đạt | 76,2 | 41,1 | 76,2 | 4,225 | 4,225 |
+| CK10 | 0,25 % | Đạt | 146,0 | 76,7 | 146,0 | 4,867 | 4,867 |
 
 Nhận xét: (b) chỉ lớn hơn (a) khi `0,66·ρw^(1/3) > 0,17`, tức **ρw > (0,17/0,66)³ = 1,709 %** (bản Inch-Pound: 1,5625 %). Dầm thường có ρw dưới mức này nên C cho kết quả bằng A; C chỉ khác A ở dầm rất nhiều thép. Nếu Nhân chọn A thì bảng tính bớt một cột và không đổi kết quả ở các ca trên.
 
@@ -150,6 +156,9 @@ B (đề xuất): d = min(d_trên, d_dưới), ρw theo thép ít hơn. A_am: th
 | CK05 | 637,0 | 217,1 | 637,0 | 217,1 | 637,0 | 217,1 |
 | CK06 | 415,5 | 88,3 | 443,0 | 94,1 | 415,5 | 98,4 |
 | CK07 | 941,5 | 95,5 | 944,0 | 95,6 | 941,5 | 122,0 |
+| CK08 | 637,0 | 229,2 | 637,0 | 229,2 | 637,0 | 229,2 |
+| CK09 | 339,0 | 76,2 | 344,0 | 77,4 | 339,0 | 76,2 |
+| CK10 | 541,0 | 146,0 | 542,0 | 146,3 | 541,0 | 146,0 |
 
 Nhận xét: B luôn cho Vc nhỏ nhất. L8 và L7 liên quan nhau: theo A, ρw lấy theo thép kéo nhiều hơn nên có thể vượt 1,709 % (CK02, CK06 hàng dương), khi đó Bảng 22.5.5.1(b) lớn hơn (a) và Vc tăng rõ rệt. CK07 (Av < Av,min) dùng (c) có ρw^(1/3) nên Vc tăng theo ρw dù ρw dưới 1,709 %. Theo B, ρw lấy thép ít hơn nên L7 gần như không đổi kết quả.
 
@@ -332,6 +341,8 @@ Chỉ liệt kê hàng có As < As,min.
 | CK01 | am | 402 | 542 | 298 | Đạt | Không đạt |
 | CK06 | am | 308 | 369 | 182 | Đạt | Không đạt |
 | CK07 | am | 942 | 944 | 571 | Đạt | Không đạt |
+| CK09 | am | 226 | 287 | 117 | Đạt | Không đạt |
+| CK10 | am | 402 | 542 | 148 | Đạt | Không đạt |
 
 ### Công thức L20 — thay số CK01, hàng M âm
 
@@ -366,3 +377,4 @@ Thay số:
 | b1 | 16/12/2026 | Đức | Bản đầu, sinh từ 7 ca kiểm nháp |
 | b2 | 17/12/2026 | Đức | Thêm mục "Công thức" cho từng lựa chọn: công thức, điều khoản, trang PDF, thay số một ca |
 | b3 | 17/12/2026 | Đức | Chuyển sang ACI 318M-19 (hệ SI): chương trình, công thức, thay số tính trực tiếp bằng N, mm, MPa; ngưỡng L7 đổi 1,5625 % → 1,709 % |
+| b4 | 18/12/2026 | Đức | Thêm CK08–CK10 vào bảng các ca |

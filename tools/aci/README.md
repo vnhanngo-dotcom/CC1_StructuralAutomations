@@ -8,8 +8,8 @@ Chương trình tính độc lập cho bộ ACI. Python chuẩn, không cần th
 | `kiem_b01_ref.py` | Tự kiểm `b01_ref.py` với tính tay, lời giải giải tích và hệ số bản Inch-Pound quy đổi (46 phép so) |
 | `bang_lua_chon_b01.py` | Sinh `docs/tinh-toan/ACI/B01_ACI_06_SoLieuLuaChon.md`: kết quả các ca theo từng phương án L1–L22 |
 | `dien_giai_b01.py` | Phần "Công thức" của phụ lục: công thức, điều khoản, trang PDF, thay số một ca cho mỗi lựa chọn |
-| `sinh_ca_b01.py` | Sinh 7 ca kiểm nháp `tests/cases/ACI/B01/CK01…CK07` (đầu vào cố định, giá trị mong đợi từ `b01_ref.py`) |
-| `tinh_tay_b01_pdf.py` | Sinh `docs/tinh-toan/ACI/B01_ACI_07_TinhTay_TuKiem.pdf`: tính tay độc lập CK01, CK04, CK05, CK07 (viết lại công thức, không gọi `b01_ref.py`), so với giá trị trong ca kiểm. Cần thư viện `pymupdf` và font Arial của Windows |
+| `sinh_ca_b01.py` | Sinh 10 ca kiểm nháp `tests/cases/ACI/B01/CK01…CK10` (đầu vào cố định, giá trị mong đợi từ `b01_ref.py`) |
+| `tinh_tay_b01_pdf.py` | Sinh `docs/tinh-toan/ACI/B01_ACI_07_TinhTay_TuKiem.pdf`: tính tay độc lập cả 10 ca CK01…CK10 (viết lại công thức, không gọi `b01_ref.py`), so với giá trị trong ca kiểm. Cần thư viện `pymupdf` và font Arial của Windows |
 
 ```powershell
 python -I tools/aci/kiem_b01_ref.py

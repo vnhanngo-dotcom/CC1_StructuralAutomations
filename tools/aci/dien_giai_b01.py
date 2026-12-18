@@ -62,7 +62,8 @@ def dg_L2(R2, RB, RC):
     As, Asp, dp, d = u["As"], u["As_nen_nhap"], u["d_nen"], u["d"]
     k = 0.85 * fc * b1 * b
     cY = (As * fy - Asp * (fy - 0.85 * fc)) / k
-    eY = 0.003 * (cY - dp) / cY
+    eY = 0.003 * (cY - dp) / cY if cY > dp else None
+    chay = eY is not None and eY >= u["eps_ty"]
     A, B, C = k, Asp * (600 - 0.85 * fc) - As * fy, -600 * Asp * dp
     cE = (-B + math.sqrt(B * B - 4 * A * C)) / (2 * A)
     fsp = min(fy, 600 * (cE - dp) / cE)
@@ -84,8 +85,9 @@ def dg_L2(R2, RB, RC):
         dau_vao_uon(g, u, "dưới, kéo", "trên, nén"),
         f"β1 = {s(b1, 3)}; εty = {s(fy, 0)}/200 000 = {s(u['eps_ty'], 5)}",
         f"**A, bước 11:** c_Y = [{s(As, 1)}·{s(fy, 0)} − {s(Asp, 1)}·({s(fy, 0)} − 0,85·{s(fc, 0)})] / (0,85·{s(fc, 0)}·{s(b1, 3)}·{s(b, 0)}) = {Ld(cY, 2)}",
-        f"**A, bước 12:** εs' = 0,003·({s(cY, 2)} − {s(dp, 2)})/{s(cY, 2)} = {s(eY, 5)} {'≥' if eY >= u['eps_ty'] else '<'} εty = {s(u['eps_ty'], 5)} → "
-        + ("thép nén chảy, dùng c_Y" if eY >= u["eps_ty"] else "thép nén chưa chảy, giải bước 13"),
+        (f"**A, bước 12:** εs' = 0,003·({s(cY, 2)} − {s(dp, 2)})/{s(cY, 2)} = {s(eY, 5)} {'≥' if chay else '<'} εty = {s(u['eps_ty'], 5)} → "
+         if eY is not None else f"**A, bước 12:** c_Y = {s(cY, 2)} ≤ d' = {s(dp, 2)} → ")
+        + ("thép nén chảy, dùng c_Y" if chay else "thép nén chưa chảy, giải bước 13"),
         f"**A, bước 13:** A = {s(A, 1)}; B = {s(B, 0)}; C = {s(C, 0)} → c = [−B + √(B² − 4·A·C)]/(2·A) = {Ld(cE, 2)}. Chương trình (chia đôi): {Ld(u['c'], 2)}",
         f"**A, bước 16:** fs' = 600·({s(cE, 2)} − {s(dp, 2)})/{s(cE, 2)} = {St(fsp)}",
         f"**A, bước 15, 17:** a = {s(b1, 3)}·{s(cE, 2)} = {Ld(a, 2)}; Mn = 0,85·{s(fc, 0)}·{s(b, 0)}·{s(a, 2)}·({s(d, 2)} − {s(a, 2)}/2) + {s(Asp, 1)}·({s(fsp, 2)} − 0,85·{s(fc, 0)})·({s(d, 2)} − {s(dp, 2)}) = {s(M1, 0)} + {s(M2, 0)} = {Mo(M1 + M2)}",
