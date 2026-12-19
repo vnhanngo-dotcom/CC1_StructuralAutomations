@@ -28,45 +28,47 @@ Nhánh D-05 tách từ một bản cũ của nhánh D-02, nên gộp D-02 trư�
 
 ## Bảng trả lời nhanh
 
+> **Nhân đã trả lời ngày 19/12/2026.** Chọn khác đề xuất: B6, C8, E4. Câu có điều kiện: A1, A6, C5, C7. Đức đồng bộ tài liệu, chương trình tham chiếu, ca kiểm theo các câu này rồi mở PR (xem `docs/huong-dan/D02_D05_GopY_Duc.md`).
+
 | Câu | Nội dung | Đề xuất | Nhân chọn | Ghi chú của Nhân | Nguồn |
 |---|---|---|---|---|---|
 | **A. Nguyên tắc chung bộ ACI (B01 và C01 cùng dùng)** | | | | | |
-| A1 | Hệ đơn vị khi tính (L1) | B | | | B01 c.1; D-01 |
-| A2 | `BT_TieuChuan` của bảng tính ACI | A | | | B01 c.14 |
-| A3 | Xếp thép Việt Nam vào cỡ ASTM (L18) | B | | | B01 c.6 |
-| A4 | Lực dọc Nu khi tính Vc: dầm và cột cách khác nhau | A | | | B01 c.3; C01 c.8 |
-| A5 | Dung sai ca kiểm và khoảng T3/T1 | A | | | B01 c.15; C01 c.11 |
-| A6 | Phạm vi bản đầu | A | | | B01 c.16; C01 c.5 |
+| A1 | Hệ đơn vị khi tính (L1) | B | **B** | Đổi quyết định 16/12. Cập nhật danh mục, `ACI_AISC.md`; gộp `e261ea9` và nhánh `duc/D-02-04-aci318m` | B01 c.1; D-01 |
+| A2 | `BT_TieuChuan` của bảng tính ACI | A | **A** | Ghi `ACI 318M-19`; sửa cột tiêu chuẩn trong danh mục cho khớp | B01 c.14 |
+| A3 | Xếp thép Việt Nam vào cỡ ASTM (L18) | B | **B** |  | B01 c.6 |
+| A4 | Lực dọc Nu khi tính Vc: dầm và cột cách khác nhau | A | **A** |  | B01 c.3; C01 c.8 |
+| A5 | Dung sai ca kiểm và khoảng T3/T1 | A | **A** |  | B01 c.15; C01 c.11 |
+| A6 | Phạm vi bản đầu | A | **A** | Điều kiện: C01 có phần cấu tạo vách theo chương 11 (hàm lượng thép tối thiểu vách) | B01 c.16; C01 c.5 |
 | **B. Dầm B01 (D-02)** | | | | | |
-| B1 | Vc khi đủ Av,min (L7) | C | | | B01 c.2 |
-| B2 | Cốt dọc chịu xoắn đã có (L14) | A | | | B01 c.4 |
-| B3 | Hiển thị khi không xét xoắn, Al,min âm | A | | | B01 c.13 |
-| B4 | Ie khi tính võng (L15) | B | | | B01 c.5 |
-| B5 | Ie cho tải dài hạn (L21) | A | | | B01 c.7 |
-| B6 | Võng tức thời do hoạt tải (L22) | A | | | B01 c.8 |
-| B7 | Lấy mô men võng từ bao ETABS | A | | | B01 c.9 |
-| B8 | Tải dài hạn khi tính võng | C | | | B01 c.10 |
-| B9 | Giới hạn võng sau khi lắp | C | | | B01 c.11 |
-| B10 | Nhịp ℓ khi tính võng | A | | | B01 c.12 |
-| B11 | Các lựa chọn B01 còn lại | A | | | B01 c.17 |
+| B1 | Vc khi đủ Av,min (L7) | C | **C** |  | B01 c.2 |
+| B2 | Cốt dọc chịu xoắn đã có (L14) | A | **A** |  | B01 c.4 |
+| B3 | Hiển thị khi không xét xoắn, Al,min âm | A | **A** |  | B01 c.13 |
+| B4 | Ie khi tính võng (L15) | B | **B** |  | B01 c.5 |
+| B5 | Ie cho tải dài hạn (L21) | A | **A** |  | B01 c.7 |
+| B6 | Võng tức thời do hoạt tải (L22) | A | **B** | Khác đề xuất: thêm sheet nội lực tĩnh tải, Δ_L = Δ(D+L) − Δ(D). Cách A chỉ ra võng của khoảng 65 % hoạt tải khi DH có 0,35L (B8), kiểm ℓ/360 thiếu an toàn | B01 c.8 |
+| B7 | Lấy mô men võng từ bao ETABS | A | **A** | Không dùng C (thiếu an toàn) | B01 c.9 |
+| B8 | Tải dài hạn khi tính võng | C | **C** |  | B01 c.10 |
+| B9 | Giới hạn võng sau khi lắp | C | **C** |  | B01 c.11 |
+| B10 | Nhịp ℓ khi tính võng | A | **A** |  | B01 c.12 |
+| B11 | Các lựa chọn B01 còn lại | A | **A** |  | B01 c.17 |
 | **C. Cột C01 (D-05)** | | | | | |
-| C1 | Cách tính nén uốn hai phương (L2) | A | | | C01 c.1 |
-| C2 | Định nghĩa FS (L3) | A | | | C01 c.2 |
-| C3 | Dựng C1 trong Excel không VBA (L23) | E2 | | | C01 c.3 |
-| C4 | FS khi tia tải rơi đúng chỗ mặt khả năng nhảy | A | | | C01 c.13 |
-| C5 | Ảnh hưởng lệch tầng, sway (L8) | A | | | C01 c.4 |
-| C6 | M2,min khi uốn hai phương (L14) | A | | | C01 c.6 |
-| C7 | Cm (L13) | A | | | C01 c.7 |
-| C8 | Chiều cao có ích d khi tính cắt (L17) | A | | | C01 c.9 |
-| C9 | Các lựa chọn C01 còn lại | A | | | C01 c.10 |
+| C1 | Cách tính nén uốn hai phương (L2) | A | **A** |  | C01 c.1 |
+| C2 | Định nghĩa FS (L3) | A | **A** |  | C01 c.2 |
+| C3 | Dựng C1 trong Excel không VBA (L23) | E2 | **E2** | Bắt buộc: QD01 yêu cầu Excel 2016; E1 cần Excel 365 | C01 c.3 |
+| C4 | FS khi tia tải rơi đúng chỗ mặt khả năng nhảy | A | **A** |  | C01 c.13 |
+| C5 | Ảnh hưởng lệch tầng, sway (L8) | A | **A** | Điều kiện: hướng dẫn dùng ghi mô hình ETABS bật P-Δ, độ cứng giảm theo §6.6.3.1 | C01 c.4 |
+| C6 | M2,min khi uốn hai phương (L14) | A | **A** |  | C01 c.6 |
+| C7 | Cm (L13) | A | **A** | Điều kiện: cột có tải ngang giữa hai gối lấy Cm = 1,0 (§6.6.4.5.3) | C01 c.7 |
+| C8 | Chiều cao có ích d khi tính cắt (L17) | A | **Khác** | d = min(0,8h; d tới hàng thép ngoài cùng). §22.5.2.2(a) chỉ cho 0,8D với tiết diện tròn; CK08 (h = 200) cách A cao hơn khoảng 11 % | C01 c.9 |
+| C9 | Các lựa chọn C01 còn lại | A | **A** | Đã xem L5 (trừ thép trong vùng nén), L6 (nội suy φ theo Bảng 21.2.2) | C01 c.10 |
 | **D. Kiểm tra và đối chiếu** | | | | | |
-| D1 | Người kiểm ca kiểm B01 và C01 (G2) | — | | | B01 c.18 |
-| D2 | Đối chiếu ngoài với ETABS (G3) | B | | | B01 c.19 |
+| D1 | Người kiểm ca kiểm B01 và C01 (G2) | — | **C** | Huy kiểm C01, Nhân kiểm B01 | B01 c.18 |
+| D2 | Đối chiếu ngoài với ETABS (G3) | B | **B** |  | B01 c.19 |
 | **E. Kế hoạch và phân công** | | | | | |
-| E1 | Chấp nhận D-05 đã làm trước khi D-02 qua G0 | A | | | Mới |
-| E2 | ID việc cho bảng tính, ca kiểm C01 ACI | A | | | C01 c.12 |
-| E3 | Phần vật liệu Mỹ của `0003_MaterialLibrary` | A | | | Mới |
-| E4 | Làm trước D-06 (AISC M02) khi D-03, D-04 bị chặn | A | | | Mới |
+| E1 | Chấp nhận D-05 đã làm trước khi D-02 qua G0 | A | **A** |  | Mới |
+| E2 | ID việc cho bảng tính, ca kiểm C01 ACI | A | **A** | Thêm ID G1, G2 cho C01 ACI; chỉ bắt đầu sau khi D-05 qua G0 | C01 c.12 |
+| E3 | Phần vật liệu Mỹ của `0003_MaterialLibrary` | A | **A** | Làm trước D-03 | Mới |
+| E4 | Làm trước D-06 (AISC M02) khi D-03, D-04 bị chặn | A | **B** | Khác đề xuất: làm E3 trước; D-06 sau D-04 để không dồn thêm G0 chờ duyệt | Mới |
 
 ---
 
