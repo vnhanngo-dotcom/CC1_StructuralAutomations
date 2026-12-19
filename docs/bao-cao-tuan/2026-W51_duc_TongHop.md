@@ -35,7 +35,7 @@ Nhánh D-05 tách từ một bản cũ của nhánh D-02, nên gộp D-02 trư�
 | **A. Nguyên tắc chung bộ ACI (B01 và C01 cùng dùng)** | | | | | |
 | A1 | Hệ đơn vị khi tính (L1) | B | **B** | Đổi quyết định 16/12. Cập nhật danh mục, `ACI_AISC.md`; gộp `e261ea9` và nhánh `duc/D-02-04-aci318m` | B01 c.1; D-01 |
 | A2 | `BT_TieuChuan` của bảng tính ACI | A | **A** | Ghi `ACI 318M-19`; sửa cột tiêu chuẩn trong danh mục cho khớp | B01 c.14 |
-| A3 | Xếp thép Việt Nam vào cỡ ASTM (L18) | B | **B** |  | B01 c.6 |
+| A3 | Xếp thép Việt Nam vào cỡ ASTM (L18) | B | **B** | Dùng thép Việt Nam (TCVN 1651, mác CB, đường kính Ø), chỉ đổi sang cỡ ACI cho điều khoản phụ thuộc cỡ thanh. Xem góp ý mục 6 | B01 c.6 |
 | A4 | Lực dọc Nu khi tính Vc: dầm và cột cách khác nhau | A | **A** |  | B01 c.3; C01 c.8 |
 | A5 | Dung sai ca kiểm và khoảng T3/T1 | A | **A** |  | B01 c.15; C01 c.11 |
 | A6 | Phạm vi bản đầu | A | **A** | Điều kiện: C01 có phần cấu tạo vách theo chương 11 (hàm lượng thép tối thiểu vách) | B01 c.16; C01 c.5 |
@@ -67,7 +67,7 @@ Nhánh D-05 tách từ một bản cũ của nhánh D-02, nên gộp D-02 trư�
 | **E. Kế hoạch và phân công** | | | | | |
 | E1 | Chấp nhận D-05 đã làm trước khi D-02 qua G0 | A | **A** |  | Mới |
 | E2 | ID việc cho bảng tính, ca kiểm C01 ACI | A | **A** | Thêm ID G1, G2 cho C01 ACI; chỉ bắt đầu sau khi D-05 qua G0 | C01 c.12 |
-| E3 | Phần vật liệu Mỹ của `0003_MaterialLibrary` | A | **A** | Làm trước D-03 | Mới |
+| E3 | Phần vật liệu Mỹ của `0003_MaterialLibrary` | A | **A** | Làm trước D-03. Chỉ bê tông theo f'c; thép dùng chung bảng thép Việt Nam của bộ TCVN | Mới |
 | E4 | Làm trước D-06 (AISC M02) khi D-03, D-04 bị chặn | A | **B** | Khác đề xuất: làm E3 trước; D-06 sau D-04 để không dồn thêm G0 chờ duyệt | Mới |
 
 ---

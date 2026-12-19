@@ -34,24 +34,48 @@ Chưa kiểm: PDF tính tay (máy thiếu `pymupdf`), số trang trích dẫn, p
 
 | # | Mức | Chỗ | Vấn đề | Đề xuất | Xong |
 |---|---|---|---|---|---|
-| K1 | Cần sửa | `tools/aci/b01_ref.py` (hàm cắt, `phiVn`, `FS_V`); `B01_ACI_02_Cat.md` bước 13, 15 | `φVn = φ(Vc + Vs)` dùng nguyên Vs khi Vs > 0,66√f'c·bw·d. Kết luận đạt/không đạt vẫn đúng vì có `KT_tiet_dien_V` (§22.5.1.2), nhưng **FS_V hiển thị lạc quan**: CK04 Vs = 709 kN > 563 kN, FS_V = 1,281 trong khi giới hạn thật φ(Vc + 0,66√f'c·bw·d) = 531 kN, tức khoảng 1,06. | FS_V tính với `min(Vs; 0,66√f'c·bw·d)`, hoặc đưa thành lựa chọn L mới để Nhân chọn. Sửa tài liệu, code, sinh lại CK04 (thay giá trị mong đợi trong PR riêng có lý do, QD03). | [ ] |
-| K2 | Cần sửa | `B01_ACI_00_TongQuan.md` L15, L18; `b01_ref.py` `MAC_DINH`; các ca | Báo cáo đề xuất L15 = B, L18 = B; tài liệu G0, `MAC_DINH`, các ca đang dùng A. | Sau khi Nhân trả lời: đồng bộ một phương án ở cả ba nơi. | [ ] |
+> **Cập nhật 19/12:** Nhân tra lại trong ACI 318-19 (bản Inch-Pound trong thư viện công ty, cùng số điều khoản và số trang với bản SI; "tr." là trang file PDF). K1 hạ mức, K5 và K8 rút lại (Đức làm đúng), K7 đảo chiều. Thêm K10–K11 cho B01 và mục 4 cho C01, mục 6 về thép Việt Nam. Đức xem xét từng mục; chỗ nào thấy tiêu chuẩn ghi khác thì ghi số trang vào cột "Xong" và trao đổi lại.
+
+| K1 | Góp ý (hạ mức) | `tools/aci/b01_ref.py` (`FS_V`); `B01_ACI_02_Cat.md` bước 13, 15 | Tra lại: §22.5.1.2 (tr. 404) là **kiểm kích thước tiết diện** Vu ≤ φ(Vc + 0,66√f'c·bw·d); §22.5.8 (tr. 404–405) không chặn Vs khi tính Vn (câu chặn Vs ≤ 8√f'c·bw·d là của bản 318-14). Code đúng theo bản 2019 vì đã có `KT_tiet_dien_V`. Chỉ là FS_V ở CK04 = 1,281 trong khi tiết diện chỉ cho tối đa φ(Vc + 0,66√f'c·bw·d) = 531 kN (khoảng 1,06). | Không bắt buộc sửa công thức. Bảng tính hiện thêm dòng "FS giới hạn bởi kích thước tiết diện" = φ(Vc + 0,66√f'c·bw·d)/Vu cạnh FS_V. | [ ] |
+| K2 | Cần sửa | `B01_ACI_00_TongQuan.md` L15, L18; `b01_ref.py` `MAC_DINH`; các ca | Nhân đã chọn L15 = B, L18 = B (A3, B4); tài liệu G0, `MAC_DINH`, các ca đang dùng A. L15: §24.2.3.6 (trung bình) và §24.2.3.7 (giữa nhịp), tr. 459, **đều là "được phép"** — chọn B vì thận trọng hơn với dầm liên tục, không phải A sai. | Đồng bộ B ở cả ba nơi; sinh lại ca (PR riêng có lý do, QD03). | [ ] |
 | K3 | Cần sửa | `tests/cases/ACI/B01/` | Thiếu ca **cốt kép thật** (QD03 §3: αm > αR). CK02 có thép nén nhưng tiết diện không cần thép nén (`duong_nhan_As` rỗng); CK06 cần thép nén nhưng rơi vào vùng chuyển tiếp. | Thêm ca: Mu vượt sức kháng cốt đơn ở trạng thái kéo khống chế, thép nén đưa εt về ≥ εty + 0,003. Làm sau Q2. | [ ] |
 | K4 | Góp ý | Giá trị mong đợi mọi ca | Chỉ lấy từ `b01_ref.py`; "tính tay" (PDF 07) và `kiem_b01_ref.py` là code viết lại cùng công thức, cùng người — chứng minh nhất quán, chưa độc lập. | Thêm ít nhất một ví dụ có lời giải đã công bố (sách ví dụ thiết kế theo ACI 318-19 có lời giải), ghi nguồn, trang. | [ ] |
-| K5 | Góp ý | `b01_ref.py` (As,min); `B01_ACI_01_Uon.md` bước 27 | Giới hạn fy ≤ 550 MPa khi tính As,min: chưa thấy trong §9.6.1.2. | Trích trang ACI 318M-19 cụ thể, hoặc bỏ nếu không có. | [ ] |
+| K5 | Rút lại | `b01_ref.py` (As,min) | §9.6.1.2 (tr. 137) có giới hạn fy ≤ 80 000 psi (550 MPa). **Đức làm đúng.** | Ghi số trang vào bước 27 nếu chưa có. | [x] |
 | K6 | Góp ý | `b01_ref.py` (thép nén, L2 = B) | L2 = B (giả thiết thép nén chảy) không kiểm εs' ≥ εty; tài liệu bước 12 có kiểm. | Ghi rõ B là "không kiểm" hoặc bỏ phương án B. | [ ] |
-| K7 | Góp ý | `b01_ref.py` (thép giá); `B01_ACI_05_CauTao.md` bước 13 | Tài liệu: khoảng cách thép giá trong vùng h/2; code: chia đều toàn chiều cao. | Sửa câu chữ tài liệu cho khớp code. | [ ] |
-| K8 | Góp ý | `b01_ref.py` (22.7.7.1a) | Vế phải 0,66√f'c không giới hạn √f'c ≤ 8,3 MPa (chỉ ảnh hưởng f'c > 69 MPa). | Dùng cùng biến √f'c đã giới hạn cho nhất quán. | [ ] |
+| K7 | Cần sửa (đảo chiều) | `b01_ref.py` (thép giá) | §9.7.2.3 (tr. 141): dầm h > 900 mm đặt thép giá đều hai mặt bên **trong đoạn h/2 tính từ mép chịu kéo**, khoảng cách theo §24.3.2. **Tài liệu bước 13 đúng**; code chia đều toàn chiều cao là chỗ lệch. | Sửa code theo tài liệu: chỉ tính thép giá trong h/2 phía chịu kéo khi kiểm khoảng cách. | [ ] |
+| K8 | Rút lại | `b01_ref.py` (22.7.7.1a) | §22.7.2.1 (tr. 423) chỉ giới hạn √f'c khi tính **Tth, Tcr**; §22.7.7.1 (tr. 429) không giới hạn. **Code đúng.** | Không sửa. | [x] |
 | K9 | Góp ý | Báo cáo tuần, câu L7 | "Chỉ khác A ở CK02, CK06" chỉ đúng khi L8 = A; với L8 = B mặc định, L7 không đổi kết quả ca nào. | Ghi rõ điều kiện. | [ ] |
+| K10 | Cần sửa | `B01_ACI_04_Vong.md` bước 12; `b01_ref.py` (`Delta_L`) | Bảng 24.2.2 (tr. 458): dòng sàn ℓ/360 kiểm **võng tức thời do L** (toàn bộ hoạt tải); dòng ℓ/480, ℓ/240 kiểm phần võng sau khi lắp = võng theo thời gian do tải dài hạn + võng tức thời do **phần hoạt tải thêm**. `Δ_TT − Δ_DH` đúng cho dòng ℓ/480 nhưng **thiếu cho dòng ℓ/360** khi tải dài hạn có ψ·L (B8: ψ mặc định 0,35 → chỉ còn khoảng 65 % L). | Theo câu B6: thêm nội lực tĩnh tải, ℓ/360 dùng Δ(D+L) − Δ(D); ℓ/480, ℓ/240 giữ cách hiện tại. | [ ] |
+| K11 | Cần sửa | `b01_ref.py` (fy, fyt); `B01_ACI_00_TongQuan.md` L4 | Code đã chặn fy ≤ 550 MPa (uốn) và fyt ≤ 420 MPa (cắt, xoắn) đúng Bảng 20.2.2.4(a) (tr. 378). Tài liệu L4 còn nói "Grade 420", "280, 420, 520 MPa" (mác ASTM). | Đổi theo mục 6 (thép Việt Nam); giữ nguyên hai giới hạn trên. | [ ] |
 | — | Đã sửa | `b01_ref.py` Tth khi kéo lớn | Căn âm làm dừng chương trình — đã sửa ở `ea29c15` (k_N = 0, Tth = 0). | | [x] |
 
 ## 4. C01 (cột)
 
-Chưa rà công thức. Bộ tự kiểm đạt (35/35, 10/10). Áp cùng Q1–Q4 cho C01: chờ Nhân trả lời nhóm C trong bản tổng hợp, giữ 10 ca ở dạng nháp, ghi `nguoi_lap` là Đức, thêm ít nhất một ví dụ có lời giải công bố (biểu đồ tương tác, cột mảnh). Nhân sẽ rà công thức C01 khi có PR D-05.
+Chưa rà toàn bộ công thức nén uốn hai phương, độ mảnh. Bộ tự kiểm đạt (35/35, 10/10). Áp cùng Q1–Q4. Các mục đã tra trong tiêu chuẩn:
+
+| # | Mức | Chỗ | Vấn đề, căn cứ | Đề xuất | Xong |
+|---|---|---|---|---|---|
+| C-1 | Cần sửa | `C01_ACI_03_Cat.md` bước 2; `c01_ref.py` (d cắt), L17 | §22.5.2.2(a) (tr. 405) chỉ cho phép d = 0,8 lần **đường kính** với **tiết diện tròn**; (b), (c) cũng chỉ nói tiết diện tròn. Tiết diện chữ nhật không có quy định tương tự → d theo định nghĩa (tới trọng tâm thép chịu kéo). CK08 (h = 200): cách hiện tại cho φVn cao hơn khoảng 11 %. | Theo câu C8: d = min(0,8h; d tới hàng thép ngoài cùng); sinh lại ca (PR riêng). | [ ] |
+| C-2 | Cần sửa | `C01_ACI_02_DoManh.md`; `c01_ref.py` (Cm), L13 | §6.6.4.5.3 (tr. 82): (a) Cm = 0,6 − 0,4·M1/M2 chỉ cho cột **không có tải ngang giữa hai gối**; (b) có tải ngang thì Cm = 1,0. | Thêm ô nhập "có tải ngang giữa hai gối" (mặc định Không); Có → Cm = 1,0. | [ ] |
+| C-3 | Cần sửa | `C01_ACI_02_DoManh.md` (L8, sway); hướng dẫn dùng | Coi δs = 1 vì ETABS đã chạy bậc hai: §6.6.4.6.2(c) (tr. 83) cho phép, nhưng mô hình phải dùng độ cứng theo §6.6.3.1.1 (tr. 78), có tải ngang dài hạn thì chia thêm cho (1 + βds). | Ghi điều kiện này vào tài liệu và hướng dẫn dùng (bật P-Δ, hệ số độ cứng cột, dầm, vách theo Bảng 6.6.3.1.1); không đạt thì nhãn VƯỢT PHẠM VI. | [ ] |
+| C-4 | Cần sửa | `C01_ACI_04_CauTao.md` (vách) | A6: C01 nhận vách chữ nhật. Vách có hàm lượng thép dọc, ngang tối thiểu theo §11.6.1, Bảng 11.6.1 (tr. 172), khác cột (§10.6). | Thêm kiểm ρℓ, ρt tối thiểu của vách và khoảng cách thép vách (chương 11) khi tiết diện là vách. | [ ] |
+| C-5 | Cần sửa | `c01_ref.py` (bộ giải FS) | C4 = A: lấy giao điểm cho FS nhỏ hơn khi tia tải cắt mặt khả năng hai lần (chưa làm). Chuyện thuật toán, không phải điều khoản. | Sửa bộ giải; thêm ca có hàng thép lớn ở cột f'c cao. | [ ] |
+| C-6 | Góp ý | Giá trị mong đợi | Như K4: thêm ít nhất một ví dụ có lời giải công bố (biểu đồ tương tác, cột mảnh). | | [ ] |
 
 ## 5. Thứ tự làm
 
 1. `git pull` nhánh này.
 2. Chờ Nhân trả lời `2026-W51_duc_TongHop.md` (ưu tiên nhóm A: hệ đơn vị, `BT_TieuChuan`).
 3. Mở PR D-01 (commit `e261ea9`) ngay; PR D-02, D-05 sau khi sửa Q4, K1, K2 và đồng bộ theo câu trả lời.
-4. K3–K9 làm trong cùng PR D-02 hoặc PR sau, ghi rõ trong mô tả PR.
+4. K3–K11, C-1–C-6 làm trong cùng PR D-02/D-05 hoặc PR sau, ghi rõ trong mô tả PR. Đổi giá trị mong đợi của ca kiểm thì PR riêng có lý do (AGENTS quy tắc 5).
+
+## 6. Thép: dùng thép Việt Nam (Nhân quyết 19/12)
+
+Công trình ở Việt Nam dùng thép sản xuất theo TCVN 1651 (CB240-T, CB300-V, CB400-V, CB500-V), đường kính Ø6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40. Bảng tính ACI **nhập mác và đường kính thép Việt Nam**, không nhập mác ASTM (Grade 280/420/520) hay cỡ No.
+
+- fy, fyt lấy theo mác TCVN; Es = 200 000 MPa (§20.2.2.2, tr. 376).
+- Giới hạn fy dùng trong tính toán vẫn theo Bảng 20.2.2.4(a) (tr. 378): uốn, nén ≤ 550 MPa; cắt, xoắn ≤ 420 MPa. CB500-V làm đai thì tính với 420 MPa.
+- §20.2.1.3 (tr. 373) yêu cầu thép theo ASTM A615/A706… Thép TCVN không thuộc danh sách này: ghi rõ trong tài liệu G0 (phần phạm vi, giới hạn) là **dùng thép TCVN 1651 thay ASTM theo quyết định của CC1**, kỹ sư chịu trách nhiệm khi áp dụng.
+- Điều khoản phụ thuộc cỡ thanh (lớp bảo vệ Bảng 20.5.1.3.1 tr. 384, cỡ đai bao thép dọc chịu nén §9.7.6.4 và §25.7.2.2 tr. 501…): đổi đường kính Việt Nam sang cỡ ACI gần nhất (A3 = B: Ø10 → No. 10, Ø16 → No. 16), ghi bảng đổi trong tài liệu.
+- E3 (phần vật liệu của `0003_MaterialLibrary` cho bộ ACI): chỉ cần bê tông theo f'c; **thép dùng chung bảng thép Việt Nam** của bộ TCVN, không làm bảng thép ASTM.
+- Sửa: `B01_ACI_00_TongQuan.md` (L4, L18, phạm vi), `C01_ACI_00_TongQuan.md` (phần dùng chung), các ca kiểm ghi mác thép TCVN.
